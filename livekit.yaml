@@ -1,0 +1,35 @@
+# LiveKit server configuration used by docker-compose.
+# API keys are injected via the LIVEKIT_KEYS env var (see docker-compose.yml).
+# Full reference: https://docs.livekit.io/home/self-hosting/deployment/
+port: 7880
+log_level: info
+
+# Required by Egress (recording): livekit and egress talk to each other over this Redis.
+redis:
+    address: redis:6379
+
+rtc:
+    # ICE over TCP fallback (for restrictive networks)
+    tcp_port: 7881
+    # Single UDP port multiplexing all WebRTC traffic
+    udp_port: 7882
+    # When running on a cloud VM, set LIVEKIT_NODE_IP to your public IP
+    # (passed as --node-ip) or set use_external_ip: true
+    use_external_ip: false
+    # Also advertise the container's internal IP, so services on the Docker network (egress) can
+    # reach LiveKit's media directly instead of hairpinning through the public/node IP.
+    advertise_internal_ip: true
+
+room:
+    empty_timeout: 300
+    departure_timeout: 20
+    max_participants: 100
+
+# Room, participant and recording events for the app, which forwards them to WEBHOOK_URLS (see README "Webhooks")
+# and keeps the attendance report from the participant ones.
+# The signing key comes from LIVEKIT_WEBHOOK_API_KEY (docker-compose.yml). If you change PORT, change it here too.
+webhook:
+    urls:
+        - http://app:3030/api/webhooks/livekit
+    filter_params:
+        include_events: [room_started, room_finished, participant_joined, participant_left, egress_ended]

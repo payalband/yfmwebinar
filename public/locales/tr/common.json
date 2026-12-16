@@ -1,0 +1,33 @@
+{
+  "description": "MiroTalk LK - LiveKit destekli basit ve güvenli görüntülü toplantılar.",
+  "close": "Kapat",
+  "cancel": "İptal",
+  "confirm": "Onayla",
+  "dismiss": "Yoksay",
+  "optional": "(isteğe bağlı)",
+  "you": "Siz",
+  "youTag": "(Siz)",
+  "host": "Toplantı sahibi",
+  "cohost": "Ortak sahip",
+  "attendee": "İzleyici",
+  "participant": "Katılımcı",
+  "language": "Dil",
+  "theme": {
+    "toLight": "Açık temaya geç",
+    "toDark": "Koyu temaya geç"
+  },
+  "camera": {
+    "off": "Kamera kapalı",
+    "switch": "Kamerayı değiştir"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} ve diğer {{count, number}} kişi",
+    "andOthers_other": "{{first}}, {{second}} ve diğer {{count, number}} kişi"
+  },
+  "offline": {
+    "title": "Çevrimdışısınız",
+    "message": "İnternet bağlantınızı kontrol edin. Tekrar çevrimiçi olduğunuzda sayfa yeniden yüklenecek.",
+    "retry": "Tekrar dene"
+  }
+}

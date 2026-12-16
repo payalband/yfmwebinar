@@ -1,0 +1,64 @@
+{
+  "title": "Чат",
+  "titleUnread_one": "Чат ({{count, number}} непрочитане повідомлення)",
+  "titleUnread_few": "Чат ({{count, number}} непрочитані повідомлення)",
+  "titleUnread_many": "Чат ({{count, number}} непрочитаних повідомлень)",
+  "titleUnread_other": "Чат ({{count, number}} непрочитаного повідомлення)",
+  "download": "Завантажити чат",
+  "close": "Закрити чат",
+  "everyone": "Усі",
+  "message": "Повідомлення",
+  "send": "Надіслати",
+  "placeholder": {
+    "everyone": "Повідомлення для всіх...",
+    "private": "Особисте повідомлення для {{name}}...",
+    "off": "Організатор вимкнув чат",
+    "left": "{{name}} залишає зустріч",
+    "privateOff": "Організатор вимкнув особисті повідомлення"
+  },
+  "attach": {
+    "everyone": "Надіслати файл усім",
+    "private": "Надіслати файл {{name}}"
+  },
+  "empty": "Повідомлень ще немає. Привітайтеся!",
+  "private": "Особисто",
+  "replyPrivately": "Відповісти {{name}} особисто",
+  "dm": {
+    "searchLabel": "Знайти учасника для особистого повідомлення",
+    "back": "Усі особисті чати",
+    "empty": "Повідомлення тут бачите лише ви та {{name}}.",
+    "left": "Залишив(ла) зустріч",
+    "you": "Ви: {{text}}",
+    "nobody": "Тут ще нікого немає."
+  },
+  "emoji": {
+    "open": "Вставити емодзі",
+    "title": "Емодзі"
+  },
+  "presence": {
+    "joined": "{{names}}: вхід",
+    "left": "{{names}}: вихід"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (особисто): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (особисто): {{file}}"
+  },
+  "notSent": "Повідомлення не надіслано: {{message}}",
+  "file": {
+    "download": "Завантажити {{name}}",
+    "sending": "Надсилання… {{percent}}",
+    "notSent": "Не надіслано",
+    "tooLarge": "Розмір файлу — не більше {{size}}.",
+    "empty": "Цей файл порожній.",
+    "failed": "Файл не надіслано: {{message}}"
+  },
+  "nothingToDownload": "Ще немає повідомлень для завантаження.",
+  "transcript": {
+    "title": "Чат · {{room}} · {{date}}",
+    "joined": "{{name}} приєднується",
+    "left": "{{name}} виходить",
+    "private": "{{from}} → {{to}} (особисто)"
+  }
+}

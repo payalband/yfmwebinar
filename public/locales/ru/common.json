@@ -1,0 +1,35 @@
+{
+  "description": "MiroTalk LK — простые и безопасные видеовстречи на базе LiveKit.",
+  "close": "Закрыть",
+  "cancel": "Отмена",
+  "confirm": "Подтвердить",
+  "dismiss": "Скрыть",
+  "optional": "(необязательно)",
+  "you": "Вы",
+  "youTag": "(Вы)",
+  "host": "Организатор",
+  "cohost": "Соорганизатор",
+  "attendee": "Слушатель",
+  "participant": "Участник",
+  "language": "Язык",
+  "theme": {
+    "toLight": "Переключить на светлую тему",
+    "toDark": "Переключить на тёмную тему"
+  },
+  "camera": {
+    "off": "Камера выключена",
+    "switch": "Переключить камеру"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} и ещё {{count, number}} участник",
+    "andOthers_few": "{{first}}, {{second}} и ещё {{count, number}} участника",
+    "andOthers_many": "{{first}}, {{second}} и ещё {{count, number}} участников",
+    "andOthers_other": "{{first}}, {{second}} и ещё {{count, number}} участника"
+  },
+  "offline": {
+    "title": "Нет подключения к сети",
+    "message": "Проверьте подключение к интернету. Страница перезагрузится, когда связь восстановится.",
+    "retry": "Повторить"
+  }
+}

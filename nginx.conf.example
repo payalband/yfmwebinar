@@ -1,0 +1,88 @@
+# Example Nginx site for MiroTalk LK, the same one scripts/lk-install.sh writes.
+# Replace the domains, point DNS A records at your server, get a certificate for both, e.g.
+#   certbot certonly --webroot -w /var/www/letsencrypt --cert-name meet.example.com \
+#       -d meet.example.com -d livekit.example.com --deploy-hook "systemctl reload nginx"
+# then save this as /etc/nginx/sites-available/mirotalk-lk and enable it.
+# Browsers require HTTPS for camera / microphone / screen sharing.
+#
+# In .env set:
+#   LIVEKIT_URL=wss://livekit.example.com
+#   TRUST_PROXY=loopback, uniquelocal
+
+map $http_upgrade $mirotalk_lk_connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+# HTTP: Let's Encrypt challenges, everything else redirects to HTTPS
+server {
+    listen 80;
+    listen [::]:80;
+    server_name meet.example.com livekit.example.com;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/letsencrypt;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# MiroTalk LK app
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name meet.example.com;
+
+    ssl_certificate /etc/letsencrypt/live/meet.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/meet.example.com/privkey.pem;
+
+    # In-browser recordings are uploaded in 16 MB chunks.
+    client_max_body_size 20m;
+
+    # Prometheus metrics (METRICS_ENABLED) are for your monitoring network, not the internet.
+    location = /metrics {
+        return 404;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3030;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $mirotalk_lk_connection_upgrade;
+
+        # Large headers/cookies from some single sign-on providers.
+        proxy_buffer_size       128k;
+        proxy_buffers         8 256k;
+        proxy_busy_buffers_size 512k;
+    }
+}
+
+# LiveKit signalling (WebSocket). Media goes directly to 7881/tcp and 7882/udp, TURN to coturn (3478, 5349).
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name livekit.example.com;
+
+    ssl_certificate /etc/letsencrypt/live/meet.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/meet.example.com/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:7880;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $mirotalk_lk_connection_upgrade;
+        proxy_buffering off;
+        proxy_read_timeout 86400s;
+        proxy_send_timeout 86400s;
+    }
+}

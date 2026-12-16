@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Richiesta non riuscita (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Autorizzazione al dispositivo negata. Controlla le impostazioni del browser.",
+    "notAllowed_camera": "Autorizzazione alla videocamera negata. Controlla le impostazioni del browser.",
+    "notAllowed_microphone": "Autorizzazione al microfono negata. Controlla le impostazioni del browser.",
+    "notAllowed_speaker": "Autorizzazione all'altoparlante negata. Controlla le impostazioni del browser.",
+    "notFound": "Nessun dispositivo trovato.",
+    "notFound_camera": "Nessuna videocamera trovata.",
+    "notFound_microphone": "Nessun microfono trovato.",
+    "notFound_speaker": "Nessun altoparlante trovato.",
+    "notReadable": "Il dispositivo è in uso da un'altra applicazione.",
+    "notReadable_camera": "La videocamera è in uso da un'altra applicazione.",
+    "notReadable_microphone": "Il microfono è in uso da un'altra applicazione.",
+    "notReadable_speaker": "L'altoparlante è in uso da un'altra applicazione.",
+    "failed": "Errore del dispositivo: {{message}}",
+    "failed_camera": "Errore della videocamera: {{message}}",
+    "failed_microphone": "Errore del microfono: {{message}}",
+    "failed_speaker": "Errore dell'altoparlante: {{message}}"
+  },
+  "join": {
+    "mediaServer": "Impossibile raggiungere il server multimediale (LiveKit). Verifica che sia in esecuzione e che LIVEKIT_URL sia corretto.",
+    "network": "Errore di rete. Controlla la connessione e riprova.",
+    "failed": "Impossibile connettersi. Riprova."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Puoi conservare fino a {{max, number}} sfondi caricati.",
+    "badType": "Scegli un'immagine JPG, PNG o WebP.",
+    "tooLarge": "L'immagine deve essere inferiore a {{size}}.",
+    "unreadable": "Impossibile leggere l'immagine.",
+    "storageFull": "Impossibile salvare l'immagine. Lo spazio di archiviazione del browser potrebbe essere pieno o disattivato.",
+    "noBackend": "Gli sfondi virtuali non sono supportati su questo dispositivo.",
+    "backgroundLoad": "Impossibile caricare l'immagine di sfondo.",
+    "videoStopped": "Sfondo virtuale interrotto. La videocamera viene mostrata senza sfondo.",
+    "denoiseUnavailable": "La riduzione del rumore non è disponibile al momento. Il microfono viene inviato senza modifiche.",
+    "applyBackground": "Impossibile applicare l'effetto sfondo.",
+    "applyDenoise": "Impossibile applicare la riduzione del rumore."
+  }
+}

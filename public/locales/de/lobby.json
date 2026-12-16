@@ -1,0 +1,123 @@
+{
+  "tagline": "Einfache, sichere Videobesprechungen",
+  "home": "Zur Startseite",
+  "toggleMic": "Mikrofon ein-/ausschalten",
+  "toggleCam": "Kamera ein-/ausschalten",
+  "toggleScreen": "Bildschirm beim Beitreten freigeben",
+  "name": "Ihr Name",
+  "namePlaceholder": "z. B. Alex",
+  "room": "Raum",
+  "randomRoom": "Zufälligen Raum erstellen",
+  "password": "Passwort",
+  "passwordPlaceholder": "Neuen Raum sperren oder gesperrtem Raum beitreten",
+  "e2ee": {
+    "label": "Ende-zu-Ende-Verschlüsselung",
+    "text": "Nur Personen mit dem Link können eine neue Besprechung sehen und hören. Keine Aufzeichnung auf dem Server, keine Untertitel.",
+    "unsupported": "Dieser Browser kann nicht an Ende-zu-Ende-verschlüsselten Besprechungen teilnehmen. Versuche ein aktuelles Chrome, Edge, Firefox oder Safari.",
+    "keyMissing": "Diese Besprechung ist Ende-zu-Ende-verschlüsselt. Öffne den vollständigen Einladungslink mit seinem Schlüssel, um teilzunehmen.",
+    "notEncrypted": "Diese Besprechung ist nicht Ende-zu-Ende-verschlüsselt. Schalte die Ende-zu-Ende-Verschlüsselung aus, um teilzunehmen."
+  },
+  "security": {
+    "title": "Sicherheitsoptionen",
+    "hint": "Passwort, Ende-zu-Ende-Verschlüsselung"
+  },
+  "join": "Besprechung beitreten",
+  "schedule": "Für später planen",
+  "install": {
+    "button": "Installieren",
+    "ios": "Um die App zu installieren, tippen Sie auf „Teilen“ und dann auf „Zum Home-Bildschirm“."
+  },
+  "joining": "Beitritt läuft...",
+  "poweredBy": "Bereitgestellt von",
+  "sourceCode": "Quellcode",
+  "wait": {
+    "host": "Warten, bis der Host der Besprechung beitritt. Sie werden automatisch hinzugefügt.",
+    "knock": "Beitrittsanfrage gesendet… Sie werden hinzugefügt, sobald der Host Sie einlässt."
+  },
+  "nameRequired": "Bitte geben Sie Ihren Namen ein.",
+  "roomInvalid": "Der Raumname darf nur Buchstaben, Zahlen, „-“ und „_“ enthalten (max. {{max}}).",
+  "passwordNotApplied": "Diese Besprechung lief bereits, daher wurde Ihr Passwort nicht übernommen. Nur der Host kann sie sperren.",
+  "preview": {
+    "permissionDenied": "Kamerazugriff verweigert",
+    "unavailable": "Kamera nicht verfügbar"
+  },
+  "auth": {
+    "signedInAs": "Angemeldet als {{user}}.",
+    "hostsOnly": "Nur Hosts können neue Besprechungen starten.",
+    "signIn": "Host-Anmeldung",
+    "signOut": "Abmelden",
+    "signedIn": "Angemeldet als {{user}}",
+    "signedOut": "Abgemeldet",
+    "ssoFailed": "Die Anmeldung per Single Sign-on hat nicht funktioniert. Bitte versuchen Sie es erneut.",
+    "ssoNotAllowed": "Dieses Konto darf keine Besprechungen leiten."
+  },
+  "login": {
+    "title": "Host-Anmeldung",
+    "hint": "Melden Sie sich an, um neue Besprechungen zu starten. Gäste benötigen kein Konto.",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "submit": "Anmelden",
+    "missing": "Bitte geben Sie Benutzername und Passwort ein.",
+    "sso": "Mit {{provider}} anmelden",
+    "or": "oder"
+  },
+  "netcheck": {
+    "open": "Verbindung testen",
+    "title": "Verbindungstest",
+    "intro": "Prüft, wie gut du den Meeting-Server aus diesem Netzwerk erreichst. Das dauert etwa 10 Sekunden.",
+    "checking": "Wird geprüft…",
+    "measuring": "Wird gemessen…",
+    "again": "Erneut testen",
+    "report": {
+      "copy": "Diagnosebericht kopieren",
+      "copied": "Diagnosebericht in die Zwischenablage kopiert.",
+      "copyFailed": "Der Diagnosebericht konnte nicht kopiert werden.",
+      "skipped": "Nicht geprüft",
+      "missing": "Nicht verfügbar"
+    },
+    "server": {
+      "title": "Meeting-Server",
+      "ok": "Erreichbar",
+      "failed": "Nicht erreichbar"
+    },
+    "media": {
+      "title": "Audio- und Videoverbindung",
+      "ok": "Verbunden (Transportprotokoll unbekannt)",
+      "udp": "Direkte Verbindung (UDP)",
+      "tcp": "Über TCP (UDP scheint blockiert zu sein)",
+      "relay": "Über den Relay-Server (TURN über {{protocol}})",
+      "relayUnknown": "Über den Relay-Server (TURN, Protokoll unbekannt)",
+      "failed": "Keine Verbindung möglich"
+    },
+    "turn": {
+      "title": "Relay-Server (TURN)",
+      "notNeeded": "Nicht nötig",
+      "inUse": "Wird verwendet",
+      "ok": "Funktioniert",
+      "failed": "Blockiert",
+      "blockedNotNeeded": "Blockiert, aber in diesem Netzwerk nicht nötig",
+      "unavailable": "Auf diesem Server nicht eingerichtet"
+    },
+    "quality": {
+      "title": "Verbindungsqualität",
+      "detail": "Upload {{upload}} · Verzögerung {{rtt}} · Paketverlust {{loss}}"
+    },
+    "verdict": {
+      "good": "Alles bereit für deine Meetings.",
+      "fair": "Du kannst teilnehmen, aber die Anrufqualität kann leiden.",
+      "poor": "Deine Verbindung könnte in einem Meeting Probleme haben.",
+      "failed": "Aus diesem Netzwerk kannst du gerade keinen Meetings beitreten.",
+      "error": "Der Test konnte nicht ausgeführt werden."
+    },
+    "hint": {
+      "server": "Dein Browser erreicht den Meeting-Server nicht. Prüfe deine Internetverbindung: Eine Firewall, ein Proxy oder VPN blockiert ihn vielleicht. Oder versuche es in einem anderen Netzwerk.",
+      "blocked": "Dein Netzwerk blockiert die Verbindungen, die Anrufe brauchen, auch den Relay-Server. Versuche es in einem anderen Netzwerk (z. B. dem Hotspot deines Handys) oder schalte VPN oder Proxy aus.",
+      "noTurn": "Dein Netzwerk blockiert die Ports, die Anrufe brauchen, und dieser Server hat kein Relay (TURN), um das zu umgehen. Versuche es in einem anderen Netzwerk oder bitte den Admin des Servers, TURN über TLS auf Port 443 einzurichten.",
+      "tcp": "UDP ist in deinem Netzwerk blockiert, daher laufen Audio und Video über TCP. Anrufe funktionieren, können bei schwacher Verbindung aber verzögern oder einfrieren. Mit freigegebenem UDP-Verkehr ist die Qualität am besten.",
+      "relay": "Direkte Verbindungen sind in deinem Netzwerk blockiert, daher laufen Audio und Video über den Relay-Server (TURN). Anrufe funktionieren, mit etwas mehr Verzögerung.",
+      "upload": "Deine Upload-Geschwindigkeit ist niedrig, andere sehen dein Video daher vielleicht in geringerer Qualität. Schließe Apps, die das Netzwerk nutzen, geh näher an deinen WLAN-Router oder schalte deine Kamera aus.",
+      "latency": "Die Verzögerung zum Server ist hoch, Gespräche können sich daher träge anfühlen. Eine Kabelverbindung oder stärkeres WLAN hilft.",
+      "loss": "Ein Teil der Daten geht unterwegs verloren, Audio und Video können daher abgehackt sein. Eine Kabelverbindung oder stärkeres WLAN hilft."
+    }
+  }
+}

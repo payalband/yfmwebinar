@@ -1,0 +1,125 @@
+{
+  "title": "MiroTalk LK - Họp video đơn giản, an toàn",
+  "description": "Họp video miễn phí, mã nguồn mở ngay trong trình duyệt, chạy trên LiveKit. Không cần đăng ký, có mã hóa đầu cuối, ghi hình, phụ đề trực tiếp và nhiều hơn nữa.",
+  "skip": "Chuyển đến nội dung",
+  "nav": {
+    "label": "Các mục",
+    "features": "Tính năng",
+    "how": "Cách hoạt động",
+    "selfHost": "Tự triển khai",
+    "faq": "Hỏi đáp",
+    "start": "Bắt đầu họp"
+  },
+  "hero": {
+    "badge": "Mã nguồn mở · Chạy trên LiveKit",
+    "title": "Họp video",
+    "titleAccent": "đơn giản và an toàn",
+    "lead": "Video HD, chia sẻ màn hình, trò chuyện và bảng trắng dùng chung, ngay trong trình duyệt. Không cần đăng ký, không cần cài đặt.",
+    "start": "Bắt đầu cuộc họp",
+    "codeLabel": "Tên cuộc họp hoặc liên kết mời",
+    "codePlaceholder": "Nhập tên cuộc họp hoặc liên kết",
+    "join": "Tham gia",
+    "codeInvalid": "Nhập tên cuộc họp (chữ cái, chữ số, - và _) hoặc liên kết mời từ trang này.",
+    "noSignup": "Không cần đăng ký",
+    "browser": "Chạy trên mọi trình duyệt hiện đại",
+    "e2ee": "Mã hóa đầu cuối tùy chọn",
+    "screenshot": "Cuộc họp sáu người ở chế độ lưới"
+  },
+  "features": {
+    "title": "Mọi thứ một cuộc họp cần",
+    "lead": "Xây dựng trên máy chủ media của LiveKit, nên cuộc gọi luôn mượt mà, từ hai người đến cả một hội thảo trực tuyến.",
+    "video": {
+      "title": "Video HD và chia sẻ màn hình",
+      "text": "Video tự điều chỉnh theo từng kết nối, chia sẻ màn hình kèm âm thanh và vẽ trên màn hình chia sẻ."
+    },
+    "chat": {
+      "title": "Trò chuyện và tệp",
+      "text": "Tin nhắn nhóm và riêng tư, chia sẻ tệp, biểu cảm emoji và giơ tay."
+    },
+    "whiteboard": {
+      "title": "Bảng trắng dùng chung",
+      "text": "Cùng nhau phác thảo ý tưởng trên bảng trắng mà ai cũng vẽ được."
+    },
+    "e2ee": {
+      "title": "Mã hóa đầu cuối",
+      "text": "Bật ở sảnh chờ: khóa chỉ nằm trong liên kết mời, nên ngay cả máy chủ cũng không thể xem hay nghe cuộc họp."
+    },
+    "recording": {
+      "title": "Ghi hình và phát trực tiếp",
+      "text": "Ghi hình trên máy chủ hoặc trong trình duyệt, hoặc phát trực tiếp lên YouTube, Twitch, Facebook hay bất kỳ máy chủ RTMP nào."
+    },
+    "captions": {
+      "title": "Phụ đề trực tiếp",
+      "text": "Phụ đề theo thời gian thực, với Whisper tự triển khai hoặc dịch vụ chuyển giọng nói thành văn bản trên đám mây."
+    },
+    "host": {
+      "title": "Công cụ cho người chủ trì",
+      "text": "Phòng chờ, mật khẩu phòng, đồng chủ trì, kiểm duyệt và làm nổi bật cho mọi người."
+    },
+    "webinar": {
+      "title": "Chế độ hội thảo trực tuyến",
+      "text": "Người xem theo dõi và lắng nghe; đến lượt họ, người chủ trì sẽ mời họ lên sân khấu."
+    },
+    "everywhere": {
+      "title": "Cho mọi người, ở mọi nơi",
+      "text": "19 ngôn ngữ, giao diện sáng và tối, hỗ trợ trình đọc màn hình, cùng ứng dụng cài được trên máy tính và điện thoại."
+    }
+  },
+  "how": {
+    "title": "Họp chỉ với ba bước",
+    "start": {
+      "title": "Bắt đầu cuộc họp",
+      "text": "Đặt tên, hoặc dùng luôn tên được gợi ý."
+    },
+    "check": {
+      "title": "Kiểm tra camera và micrô",
+      "text": "Sảnh chờ hiển thị hình xem trước và có thể kiểm tra kết nối trước khi bạn tham gia."
+    },
+    "invite": {
+      "title": "Mời mọi người",
+      "text": "Chia sẻ liên kết hoặc mã QR của liên kết, hoặc thêm cuộc họp vào lịch."
+    }
+  },
+  "selfHost": {
+    "title": "Tự triển khai",
+    "lead": "Chạy MiroTalk LK trên máy chủ của riêng bạn bằng Docker, cùng với máy chủ LiveKit của bạn. Cuộc họp của bạn, dữ liệu của bạn, thương hiệu của bạn.",
+    "docker": "Cấu hình Docker, có TURN và tùy chọn mở rộng theo chiều ngang",
+    "auth": "Người chủ trì đăng nhập bằng mật khẩu hoặc đăng nhập một lần (OIDC)",
+    "ops": "Webhook, số liệu Prometheus và theo dõi lỗi",
+    "license": "Mã nguồn mở theo giấy phép AGPL-3.0",
+    "github": "Xem trên GitHub",
+    "docs": "Đọc tài liệu"
+  },
+  "faq": {
+    "title": "Câu hỏi thường gặp",
+    "free": {
+      "q": "Có miễn phí không?",
+      "a": "Có. MiroTalk LK là phần mềm miễn phí, mã nguồn mở theo giấy phép AGPL-3.0."
+    },
+    "account": {
+      "q": "Tôi có cần tài khoản không?",
+      "a": "Không. Chỉ cần nhập tên và tham gia. Một số trang có thể yêu cầu người chủ trì đăng nhập trước khi bắt đầu cuộc họp; khách thì không bao giờ cần tài khoản."
+    },
+    "privacy": {
+      "q": "Cuộc họp của tôi riêng tư đến mức nào?",
+      "a": "Âm thanh, video và tin nhắn được mã hóa khi truyền đi, và không có gì được ghi lại trừ khi người chủ trì bắt đầu ghi hình. Khi bật mã hóa đầu cuối, chỉ những người có liên kết mời mới xem và nghe được cuộc họp."
+    },
+    "devices": {
+      "q": "Dùng được trên thiết bị và trình duyệt nào?",
+      "a": "Các phiên bản mới của Chrome, Edge, Firefox và Safari, trên máy tính, máy tính bảng và điện thoại. Bạn cũng có thể cài đặt nó như một ứng dụng."
+    },
+    "selfHost": {
+      "q": "Tôi có thể chạy trên máy chủ riêng không?",
+      "a": "Có. Bạn chỉ cần Docker và một máy chủ LiveKit; tài liệu sẽ hướng dẫn bạn từng bước."
+    }
+  },
+  "cta": {
+    "title": "Sẵn sàng họp chưa?",
+    "text": "Bắt đầu cuộc họp ngay và chia sẻ liên kết. Chỉ mất vài giây."
+  },
+  "footer": {
+    "poweredBy": "Được hỗ trợ bởi",
+    "sourceCode": "Mã nguồn",
+    "docs": "Tài liệu"
+  }
+}

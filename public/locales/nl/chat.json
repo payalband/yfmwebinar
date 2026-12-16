@@ -1,0 +1,62 @@
+{
+  "title": "Chat",
+  "titleUnread_one": "Chat ({{count, number}} ongelezen bericht)",
+  "titleUnread_other": "Chat ({{count, number}} ongelezen berichten)",
+  "download": "Chat downloaden",
+  "close": "Chat sluiten",
+  "everyone": "Iedereen",
+  "message": "Bericht",
+  "send": "Versturen",
+  "placeholder": {
+    "everyone": "Bericht aan iedereen...",
+    "private": "Privébericht aan {{name}}...",
+    "off": "De host heeft de chat uitgezet",
+    "left": "{{name}} heeft de vergadering verlaten",
+    "privateOff": "De host heeft privéberichten uitgezet"
+  },
+  "attach": {
+    "everyone": "Bestand naar iedereen sturen",
+    "private": "Bestand naar {{name}} sturen"
+  },
+  "empty": "Nog geen berichten. Zeg hallo!",
+  "private": "Privé",
+  "replyPrivately": "Privé antwoorden aan {{name}}",
+  "dm": {
+    "searchLabel": "Zoek iemand voor een privébericht",
+    "back": "Alle privéchats",
+    "empty": "Alleen jij en {{name}} kunnen berichten hier zien.",
+    "left": "Heeft de vergadering verlaten",
+    "you": "Jij: {{text}}",
+    "nobody": "Er is nog niemand anders."
+  },
+  "emoji": {
+    "open": "Emoji invoegen",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "{{names}} doet mee",
+    "left": "{{names}} is vertrokken"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (privé): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (privé): {{file}}"
+  },
+  "notSent": "Bericht niet verstuurd: {{message}}",
+  "file": {
+    "download": "{{name}} downloaden",
+    "sending": "Versturen… {{percent}}",
+    "notSent": "Niet verstuurd",
+    "tooLarge": "Bestanden mogen maximaal {{size}} zijn.",
+    "empty": "Dit bestand is leeg.",
+    "failed": "Bestand niet verstuurd: {{message}}"
+  },
+  "nothingToDownload": "Er zijn nog geen berichten om te downloaden.",
+  "transcript": {
+    "title": "Chat · {{room}} · {{date}}",
+    "joined": "{{name}} doet mee",
+    "left": "{{name}} is vertrokken",
+    "private": "{{from}} → {{to}} (privé)"
+  }
+}

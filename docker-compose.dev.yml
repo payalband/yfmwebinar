@@ -1,0 +1,101 @@
+# Local LiveKit + Redis + Egress for developing recording. Run the app on the host with `npm run dev`
+# and RECORDING_ENABLED=true. Start with `npm run recording:dev` (instead of `npm run livekit:dev`).
+# For live captions, `npm run captions:dev` starts LiveKit with the captions agent and a self-hosted Whisper
+# server instead (set CAPTIONS_ENABLED=true for the app).
+#
+# LiveKit also advertises its internal Docker IP (advertise_internal_ip), so the egress recorder reaches it
+# over the Docker network while browsers keep using LIVEKIT_NODE_IP (127.0.0.1 locally).
+services:
+    redis:
+        image: redis:7.4-alpine
+        command: redis-server --save '' --appendonly no
+
+    livekit:
+        image: livekit/livekit-server:v1.13.11
+        command: --dev --bind 0.0.0.0 --node-ip ${LIVEKIT_NODE_IP:-127.0.0.1}
+        # Webhooks go to the app running on the host (`npm run dev`).
+        extra_hosts:
+            - host.docker.internal:host-gateway
+        environment:
+            LIVEKIT_CONFIG: |
+                rtc:
+                    advertise_internal_ip: true
+                redis:
+                    address: redis:6379
+                webhook:
+                    api_key: devkey
+                    urls:
+                        - http://host.docker.internal:${PORT:-3030}/api/webhooks/livekit
+                    filter_params:
+                        include_events: [room_started, room_finished, participant_joined, participant_left, egress_ended]
+        depends_on:
+            - redis
+        ports:
+            - '7880:7880'
+            - '7881:7881'
+            - '7882:7882/udp'
+
+    egress:
+        image: livekit/egress:v1.15.0
+        environment:
+            EGRESS_CONFIG_BODY: |
+                api_key: devkey
+                api_secret: secret
+                ws_url: ws://livekit:7880
+                insecure: true
+                redis:
+                    address: redis:6379
+        volumes:
+            - ./recordings:/out
+        depends_on:
+            - livekit
+            - redis
+
+    # Captions agent and Whisper (only with `--profile captions`, see `npm run captions:dev`). The STT_* settings
+    # come from .env; without them it uses the whisper service below.
+    agent:
+        build: ./agent
+        profiles: [captions]
+        environment:
+            LIVEKIT_URL: ws://livekit:7880
+            LIVEKIT_API_KEY: devkey
+            LIVEKIT_API_SECRET: secret
+            CAPTIONS_AGENT_NAME: ${CAPTIONS_AGENT_NAME:-mirotalk-lk-captions}
+            STT_PROVIDER: ${STT_PROVIDER:-whisper}
+            STT_BASE_URL: ${STT_BASE_URL:-}
+            STT_API_KEY: ${STT_API_KEY:-}
+            STT_MODEL: ${STT_MODEL:-}
+            STT_LANGUAGE: ${STT_LANGUAGE:-en}
+            WHISPER_INTERIM_S: ${WHISPER_INTERIM_S:-2}
+        depends_on:
+            - livekit
+
+    whisper:
+        image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+        profiles: [captions]
+        environment:
+            STT_MODEL_TTL: -1
+            ENABLE_UI: 'false'
+        ports:
+            - '8000:8000'
+        volumes:
+            - whisper-models:/home/ubuntu/.cache/huggingface/hub
+        healthcheck:
+            test: ['CMD', 'curl', '--fail', 'http://127.0.0.1:8000/health']
+            interval: 5s
+            timeout: 5s
+            start_period: 30s
+            retries: 5
+
+    whisper-model:
+        image: ghcr.io/speaches-ai/speaches:0.8.3-cpu
+        profiles: [captions]
+        restart: 'no'
+        entrypoint:
+            ['curl', '-fsS', '-X', 'POST', 'http://whisper:8000/v1/models/${STT_MODEL:-Systran/faster-whisper-small}']
+        depends_on:
+            whisper:
+                condition: service_healthy
+
+volumes:
+    whisper-models:

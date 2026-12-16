@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Permintaan gagal (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Izin perangkat ditolak. Periksa pengaturan browser Anda.",
+    "notAllowed_camera": "Izin kamera ditolak. Periksa pengaturan browser Anda.",
+    "notAllowed_microphone": "Izin mikrofon ditolak. Periksa pengaturan browser Anda.",
+    "notAllowed_speaker": "Izin speaker ditolak. Periksa pengaturan browser Anda.",
+    "notFound": "Perangkat tidak ditemukan.",
+    "notFound_camera": "Kamera tidak ditemukan.",
+    "notFound_microphone": "Mikrofon tidak ditemukan.",
+    "notFound_speaker": "Speaker tidak ditemukan.",
+    "notReadable": "Perangkat sedang digunakan oleh aplikasi lain.",
+    "notReadable_camera": "Kamera sedang digunakan oleh aplikasi lain.",
+    "notReadable_microphone": "Mikrofon sedang digunakan oleh aplikasi lain.",
+    "notReadable_speaker": "Speaker sedang digunakan oleh aplikasi lain.",
+    "failed": "Kesalahan perangkat: {{message}}",
+    "failed_camera": "Kesalahan kamera: {{message}}",
+    "failed_microphone": "Kesalahan mikrofon: {{message}}",
+    "failed_speaker": "Kesalahan speaker: {{message}}"
+  },
+  "join": {
+    "mediaServer": "Tidak dapat terhubung ke server media (LiveKit). Pastikan server berjalan dan LIVEKIT_URL sudah benar.",
+    "network": "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi.",
+    "failed": "Tidak dapat terhubung. Silakan coba lagi."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Anda dapat menyimpan hingga {{max, number}} latar belakang yang diunggah.",
+    "badType": "Pilih gambar JPG, PNG, atau WebP.",
+    "tooLarge": "Gambar harus lebih kecil dari {{size}}.",
+    "unreadable": "Gambar tersebut tidak dapat dibaca.",
+    "storageFull": "Tidak dapat menyimpan gambar. Penyimpanan browser Anda mungkin penuh atau dinonaktifkan.",
+    "noBackend": "Latar belakang virtual tidak didukung di perangkat ini.",
+    "backgroundLoad": "Tidak dapat memuat gambar latar belakang.",
+    "videoStopped": "Latar belakang virtual dihentikan. Kamera Anda ditampilkan tanpa latar belakang virtual.",
+    "denoiseUnavailable": "Peredam bising tidak tersedia saat ini. Mikrofon Anda dikirim apa adanya.",
+    "applyBackground": "Tidak dapat menerapkan efek latar belakang.",
+    "applyDenoise": "Tidak dapat menerapkan peredam bising."
+  }
+}

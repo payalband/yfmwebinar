@@ -1,0 +1,62 @@
+{
+  "title": "चैट",
+  "titleUnread_one": "चैट ({{count, number}} अपठित मैसेज)",
+  "titleUnread_other": "चैट ({{count, number}} अपठित मैसेज)",
+  "download": "चैट डाउनलोड करें",
+  "close": "चैट बंद करें",
+  "everyone": "सभी",
+  "message": "मैसेज",
+  "send": "भेजें",
+  "placeholder": {
+    "everyone": "सभी को मैसेज करें...",
+    "private": "{{name}} को निजी मैसेज करें...",
+    "off": "होस्ट ने चैट बंद कर दी है",
+    "left": "{{name}} मीटिंग से चले गए",
+    "privateOff": "होस्ट ने निजी मैसेज बंद कर दिए हैं"
+  },
+  "attach": {
+    "everyone": "सभी को फ़ाइल भेजें",
+    "private": "{{name}} को फ़ाइल भेजें"
+  },
+  "empty": "अभी कोई मैसेज नहीं। नमस्ते कहें!",
+  "private": "निजी",
+  "replyPrivately": "{{name}} को निजी जवाब दें",
+  "dm": {
+    "searchLabel": "निजी मैसेज के लिए लोगों को खोजें",
+    "back": "सभी निजी चैट",
+    "empty": "यहां के मैसेज सिर्फ़ आप और {{name}} देख सकते हैं।",
+    "left": "मीटिंग से चले गए",
+    "you": "आप: {{text}}",
+    "nobody": "अभी यहां कोई और नहीं है।"
+  },
+  "emoji": {
+    "open": "इमोजी डालें",
+    "title": "इमोजी"
+  },
+  "presence": {
+    "joined": "{{names}} जुड़े",
+    "left": "{{names}} चले गए"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (निजी): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (निजी): {{file}}"
+  },
+  "notSent": "मैसेज नहीं भेजा गया: {{message}}",
+  "file": {
+    "download": "{{name}} डाउनलोड करें",
+    "sending": "भेजा जा रहा है… {{percent}}",
+    "notSent": "नहीं भेजा गया",
+    "tooLarge": "फ़ाइलें अधिकतम {{size}} की हो सकती हैं।",
+    "empty": "यह फ़ाइल खाली है।",
+    "failed": "फ़ाइल नहीं भेजी गई: {{message}}"
+  },
+  "nothingToDownload": "अभी डाउनलोड करने के लिए कोई मैसेज नहीं है।",
+  "transcript": {
+    "title": "चैट · {{room}} · {{date}}",
+    "joined": "{{name}} जुड़े",
+    "left": "{{name}} चले गए",
+    "private": "{{from}} → {{to}} (निजी)"
+  }
+}

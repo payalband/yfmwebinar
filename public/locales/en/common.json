@@ -1,0 +1,33 @@
+{
+  "description": "MiroTalk LK - simple, secure video meetings powered by LiveKit.",
+  "close": "Close",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "dismiss": "Dismiss",
+  "optional": "(optional)",
+  "you": "You",
+  "youTag": "(You)",
+  "host": "Host",
+  "cohost": "Co-host",
+  "attendee": "Attendee",
+  "participant": "Participant",
+  "language": "Language",
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "camera": {
+    "off": "Camera is off",
+    "switch": "Switch camera"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} and {{count, number}} other",
+    "andOthers_other": "{{first}}, {{second}} and {{count, number}} others"
+  },
+  "offline": {
+    "title": "You're offline",
+    "message": "Check your internet connection. The page will reload when you're back online.",
+    "retry": "Try again"
+  }
+}

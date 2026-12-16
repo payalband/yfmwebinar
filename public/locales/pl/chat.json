@@ -1,0 +1,64 @@
+{
+  "title": "Czat",
+  "titleUnread_one": "Czat ({{count, number}} nieprzeczytana wiadomość)",
+  "titleUnread_few": "Czat ({{count, number}} nieprzeczytane wiadomości)",
+  "titleUnread_many": "Czat ({{count, number}} nieprzeczytanych wiadomości)",
+  "titleUnread_other": "Czat ({{count, number}} nieprzeczytanej wiadomości)",
+  "download": "Pobierz czat",
+  "close": "Zamknij czat",
+  "everyone": "Wszyscy",
+  "message": "Wiadomość",
+  "send": "Wyślij",
+  "placeholder": {
+    "everyone": "Wiadomość do wszystkich...",
+    "private": "Prywatna wiadomość do {{name}}...",
+    "off": "Gospodarz wyłączył czat",
+    "left": "{{name}} opuszcza spotkanie",
+    "privateOff": "Gospodarz wyłączył prywatne wiadomości"
+  },
+  "attach": {
+    "everyone": "Wyślij plik do wszystkich",
+    "private": "Wyślij plik do {{name}}"
+  },
+  "empty": "Brak wiadomości. Przywitaj się!",
+  "private": "Prywatnie",
+  "replyPrivately": "Odpowiedz prywatnie {{name}}",
+  "dm": {
+    "searchLabel": "Szukaj osób, aby napisać prywatnie",
+    "back": "Wszystkie prywatne czaty",
+    "empty": "Tylko Ty i {{name}} widzicie tutaj wiadomości.",
+    "left": "Opuścił(a) spotkanie",
+    "you": "Ty: {{text}}",
+    "nobody": "Nikogo innego jeszcze tu nie ma."
+  },
+  "emoji": {
+    "open": "Wstaw emoji",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "Dołączenie: {{names}}",
+    "left": "Wyjście: {{names}}"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (prywatnie): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (prywatnie): {{file}}"
+  },
+  "notSent": "Wiadomość nie została wysłana: {{message}}",
+  "file": {
+    "download": "Pobierz {{name}}",
+    "sending": "Wysyłanie… {{percent}}",
+    "notSent": "Nie wysłano",
+    "tooLarge": "Pliki mogą mieć maksymalnie {{size}}.",
+    "empty": "Ten plik jest pusty.",
+    "failed": "Plik nie został wysłany: {{message}}"
+  },
+  "nothingToDownload": "Nie ma jeszcze wiadomości do pobrania.",
+  "transcript": {
+    "title": "Czat · {{room}} · {{date}}",
+    "joined": "{{name}} dołącza",
+    "left": "{{name}} wychodzi",
+    "private": "{{from}} → {{to}} (prywatnie)"
+  }
+}

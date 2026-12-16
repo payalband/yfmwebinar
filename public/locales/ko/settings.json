@@ -1,0 +1,90 @@
+{
+  "title": "설정",
+  "close": "설정 닫기",
+  "done": "완료",
+  "deviceSettings": "기기 설정",
+  "sections": {
+    "video": "비디오",
+    "audio": "오디오",
+    "dataSaver": "데이터 절약",
+    "general": "일반"
+  },
+  "camera": {
+    "label": "카메라",
+    "loading": "카메라를 불러오는 중...",
+    "none": "사용 가능한 카메라 없음"
+  },
+  "microphone": {
+    "label": "마이크"
+  },
+  "speaker": {
+    "label": "스피커",
+    "test": "테스트",
+    "testTitle": "테스트 사운드 재생",
+    "testFailed": "테스트 사운드를 재생할 수 없습니다: {{message}}",
+    "unsupported": "이 브라우저에서는 스피커 선택을 지원하지 않습니다. 오디오는 시스템 기본 출력 장치로 재생됩니다."
+  },
+  "devices": {
+    "loading": "기기를 불러오는 중...",
+    "blocked": "선택하려면 액세스를 허용하세요",
+    "blocked_camera": "선택하려면 카메라 액세스를 허용하세요",
+    "blocked_microphone": "선택하려면 마이크 액세스를 허용하세요",
+    "blocked_speaker": "선택하려면 스피커 액세스를 허용하세요",
+    "none": "기기를 찾을 수 없음",
+    "none_camera": "카메라를 찾을 수 없음",
+    "none_microphone": "마이크를 찾을 수 없음",
+    "none_speaker": "스피커를 찾을 수 없음",
+    "numbered": "기기 {{number}}",
+    "numbered_camera": "카메라 {{number}}",
+    "numbered_microphone": "마이크 {{number}}",
+    "numbered_speaker": "스피커 {{number}}"
+  },
+  "background": {
+    "label": "배경",
+    "hint": "배경을 미리 보려면 카메라를 켜세요.",
+    "none": "없음",
+    "blur": "흐리게",
+    "upload": "업로드",
+    "uploadTitle": "이미지 업로드(JPG, PNG 또는 WebP, 최대 {{size}}, 최대 {{max, number}}개)",
+    "uploadFailed": "이미지를 업로드할 수 없습니다.",
+    "defaultName": "내 배경",
+    "delete": "배경 삭제",
+    "deleteName": "{{name}} 삭제",
+    "deleteTitle": "배경을 삭제할까요?",
+    "deleteMessage": "이 이미지가 이 브라우저에서 삭제됩니다.",
+    "deleteConfirm": "삭제",
+    "deleteFailed": "배경을 삭제할 수 없습니다.",
+    "images": {
+      "snowy-forest": "눈 덮인 숲",
+      "modern-office": "모던한 사무실",
+      "bookshelf": "책장",
+      "beach": "해변",
+      "mountain-lake": "산속 호수",
+      "abstract-waves": "추상적인 물결",
+      "living-room": "거실",
+      "cafe": "카페",
+      "minimal-wall": "미니멀한 벽",
+      "city-skyline": "도시 스카이라인",
+      "soft-gradient": "부드러운 그라데이션",
+      "dark-studio": "어두운 스튜디오"
+    }
+  },
+  "denoise": {
+    "title": "소음 제거",
+    "text": "AI가 마이크의 배경 소음을 제거합니다"
+  },
+  "sounds": {
+    "title": "알림음",
+    "text": "채팅 메시지, 손 들기, 참가 요청, 참가자 입장 및 퇴장 시 알림음 재생"
+  },
+  "dataSaver": {
+    "video": "다른 사람의 비디오",
+    "videoHigh": "최고 화질",
+    "videoLow": "낮은 화질",
+    "videoOff": "끄기",
+    "videoHint": "느리거나 데이터 제한이 있는 연결에서 데이터를 덜 사용합니다. 화면 공유는 항상 표시됩니다.",
+    "selfView": "내 비디오 숨기기",
+    "selfViewText": "다른 사람에게는 계속 보이며, 내 타일에만 표시되지 않습니다"
+  },
+  "permissionBlocked": "카메라 또는 마이크 액세스가 차단되었습니다. 브라우저의 사이트 설정(주소 표시줄의 아이콘)에서 허용한 다음 설정을 다시 여세요."
+}

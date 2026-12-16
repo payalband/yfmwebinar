@@ -1,0 +1,123 @@
+{
+  "tagline": "Proste i bezpieczne spotkania wideo",
+  "home": "Przejdź do strony głównej",
+  "toggleMic": "Włącz/wyłącz mikrofon",
+  "toggleCam": "Włącz/wyłącz kamerę",
+  "toggleScreen": "Udostępnij ekran po dołączeniu",
+  "name": "Twoje imię",
+  "namePlaceholder": "np. Alex",
+  "room": "Pokój",
+  "randomRoom": "Wygeneruj losowy pokój",
+  "password": "Hasło",
+  "passwordPlaceholder": "Zablokuj nowy pokój lub dołącz do zablokowanego",
+  "e2ee": {
+    "label": "Szyfrowanie end-to-end",
+    "text": "Tylko osoby z linkiem mogą widzieć i słyszeć nowe spotkanie. Bez nagrywania na serwerze i napisów.",
+    "unsupported": "Ta przeglądarka nie może dołączać do spotkań szyfrowanych end-to-end. Spróbuj aktualnej wersji Chrome, Edge, Firefox lub Safari.",
+    "keyMissing": "To spotkanie jest szyfrowane end-to-end. Otwórz pełny link z zaproszeniem, razem z kluczem, aby dołączyć.",
+    "notEncrypted": "To spotkanie nie jest szyfrowane end-to-end. Wyłącz szyfrowanie end-to-end, aby do niego dołączyć."
+  },
+  "security": {
+    "title": "Opcje bezpieczeństwa",
+    "hint": "Hasło, szyfrowanie end-to-end"
+  },
+  "join": "Dołącz do spotkania",
+  "schedule": "Zaplanuj na później",
+  "install": {
+    "button": "Zainstaluj",
+    "ios": "Aby zainstalować aplikację, stuknij Udostępnij, a potem Do ekranu początkowego."
+  },
+  "joining": "Dołączanie...",
+  "poweredBy": "Działa dzięki",
+  "sourceCode": "Kod źródłowy",
+  "wait": {
+    "host": "Oczekiwanie na dołączenie gospodarza. Dołączysz automatycznie.",
+    "knock": "Prośba o dołączenie… Dołączysz, gdy tylko gospodarz Cię wpuści."
+  },
+  "nameRequired": "Wpisz swoje imię.",
+  "roomInvalid": "Nazwa pokoju może zawierać tylko litery, cyfry, \"-\" i \"_\" (maks. {{max}}).",
+  "passwordNotApplied": "To spotkanie już trwało, więc Twoje hasło nie zostało zastosowane. Tylko gospodarz może je zablokować.",
+  "preview": {
+    "permissionDenied": "Odmówiono dostępu do kamery",
+    "unavailable": "Kamera niedostępna"
+  },
+  "auth": {
+    "signedInAs": "Zalogowano jako {{user}}.",
+    "hostsOnly": "Tylko gospodarze mogą rozpoczynać nowe spotkania.",
+    "signIn": "Logowanie gospodarza",
+    "signOut": "Wyloguj się",
+    "signedIn": "Zalogowano jako {{user}}",
+    "signedOut": "Wylogowano",
+    "ssoFailed": "Logowanie jednokrotne nie powiodło się. Spróbuj ponownie.",
+    "ssoNotAllowed": "To konto nie może prowadzić spotkań."
+  },
+  "login": {
+    "title": "Logowanie gospodarza",
+    "hint": "Zaloguj się, aby rozpoczynać nowe spotkania. Goście nie potrzebują konta.",
+    "username": "Nazwa użytkownika",
+    "password": "Hasło",
+    "submit": "Zaloguj się",
+    "missing": "Wpisz nazwę użytkownika i hasło.",
+    "sso": "Zaloguj się przez {{provider}}",
+    "or": "lub"
+  },
+  "netcheck": {
+    "open": "Sprawdź połączenie",
+    "title": "Test połączenia",
+    "intro": "Sprawdza, jak dobrze możesz połączyć się z serwerem spotkań z tej sieci. Trwa to około 10 sekund.",
+    "checking": "Sprawdzanie…",
+    "measuring": "Pomiar…",
+    "again": "Testuj ponownie",
+    "report": {
+      "copy": "Kopiuj raport diagnostyczny",
+      "copied": "Skopiowano raport diagnostyczny do schowka.",
+      "copyFailed": "Nie udało się skopiować raportu diagnostycznego.",
+      "skipped": "Nie sprawdzono",
+      "missing": "Niedostępne"
+    },
+    "server": {
+      "title": "Serwer spotkań",
+      "ok": "Osiągalny",
+      "failed": "Nieosiągalny"
+    },
+    "media": {
+      "title": "Połączenie audio i wideo",
+      "ok": "Połączono (nieznany protokół transportowy)",
+      "udp": "Połączenie bezpośrednie (UDP)",
+      "tcp": "Przez TCP (UDP wydaje się zablokowane)",
+      "relay": "Przez serwer przekaźnikowy (TURN przez {{protocol}})",
+      "relayUnknown": "Przez serwer pośredniczący (TURN, nieznany protokół)",
+      "failed": "Nie udało się połączyć"
+    },
+    "turn": {
+      "title": "Serwer przekaźnikowy (TURN)",
+      "notNeeded": "Niepotrzebny",
+      "inUse": "W użyciu",
+      "ok": "Działa",
+      "failed": "Zablokowany",
+      "blockedNotNeeded": "Zablokowany, ale niepotrzebny w tej sieci",
+      "unavailable": "Nieskonfigurowany na tym serwerze"
+    },
+    "quality": {
+      "title": "Jakość połączenia",
+      "detail": "Wysyłanie {{upload}} · opóźnienie {{rtt}} · utrata pakietów {{loss}}"
+    },
+    "verdict": {
+      "good": "Wszystko gotowe do spotkań.",
+      "fair": "Możesz dołączyć, ale jakość połączenia może być gorsza.",
+      "poor": "Twoje połączenie może mieć problemy podczas spotkania.",
+      "failed": "Obecnie nie możesz dołączać do spotkań z tej sieci.",
+      "error": "Nie udało się przeprowadzić testu."
+    },
+    "hint": {
+      "server": "Przeglądarka nie może połączyć się z serwerem spotkań. Sprawdź połączenie z internetem: może je blokować zapora, serwer proxy lub VPN. Możesz też spróbować innej sieci.",
+      "blocked": "Twoja sieć blokuje połączenia potrzebne do rozmów, w tym serwer przekaźnikowy. Spróbuj innej sieci (np. hotspotu w telefonie) lub wyłącz VPN albo proxy.",
+      "noTurn": "Twoja sieć blokuje porty potrzebne do rozmów, a ten serwer nie ma przekaźnika (TURN), który by to obszedł. Spróbuj innej sieci lub poproś administratora serwera o skonfigurowanie TURN przez TLS na porcie 443.",
+      "tcp": "UDP jest zablokowane w Twojej sieci, więc dźwięk i obraz idą przez TCP. Rozmowy działają, ale przy słabym połączeniu mogą się opóźniać lub zacinać. Zezwolenie na ruch UDP zapewnia najlepszą jakość.",
+      "relay": "Połączenia bezpośrednie są zablokowane w Twojej sieci, więc dźwięk i obraz idą przez serwer przekaźnikowy (TURN). Rozmowy działają, z nieco większym opóźnieniem.",
+      "upload": "Prędkość wysyłania jest niska, więc inni mogą widzieć Twój obraz w gorszej jakości. Zamknij aplikacje korzystające z sieci, podejdź bliżej routera Wi-Fi lub wyłącz kamerę.",
+      "latency": "Opóźnienie do serwera jest duże, więc rozmowy mogą wydawać się powolne. Pomoże połączenie przewodowe lub silniejsze Wi-Fi.",
+      "loss": "Część danych ginie po drodze, więc dźwięk i obraz mogą się rwać. Pomoże połączenie przewodowe lub silniejsze Wi-Fi."
+    }
+  }
+}

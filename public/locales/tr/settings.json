@@ -1,0 +1,90 @@
+{
+  "title": "Ayarlar",
+  "close": "Ayarları kapat",
+  "done": "Bitti",
+  "deviceSettings": "Cihaz ayarları",
+  "sections": {
+    "video": "Video",
+    "audio": "Ses",
+    "dataSaver": "Veri tasarrufu",
+    "general": "Genel"
+  },
+  "camera": {
+    "label": "Kamera",
+    "loading": "Kamera yükleniyor...",
+    "none": "Kullanılabilir kamera yok"
+  },
+  "microphone": {
+    "label": "Mikrofon"
+  },
+  "speaker": {
+    "label": "Hoparlör",
+    "test": "Test et",
+    "testTitle": "Test sesi çal",
+    "testFailed": "Test sesi çalınamadı: {{message}}",
+    "unsupported": "Bu tarayıcı hoparlör seçimini desteklemiyor. Ses, sistemin varsayılan çıkışından çalınır."
+  },
+  "devices": {
+    "loading": "Cihazlar yükleniyor...",
+    "blocked": "Seçmek için erişime izin verin",
+    "blocked_camera": "Seçmek için kamera erişimine izin verin",
+    "blocked_microphone": "Seçmek için mikrofon erişimine izin verin",
+    "blocked_speaker": "Seçmek için hoparlör erişimine izin verin",
+    "none": "Cihaz bulunamadı",
+    "none_camera": "Kamera bulunamadı",
+    "none_microphone": "Mikrofon bulunamadı",
+    "none_speaker": "Hoparlör bulunamadı",
+    "numbered": "Cihaz {{number}}",
+    "numbered_camera": "Kamera {{number}}",
+    "numbered_microphone": "Mikrofon {{number}}",
+    "numbered_speaker": "Hoparlör {{number}}"
+  },
+  "background": {
+    "label": "Arka plan",
+    "hint": "Arka planı önizlemek için kameranızı açın.",
+    "none": "Yok",
+    "blur": "Bulanıklaştır",
+    "upload": "Yükle",
+    "uploadTitle": "Bir görsel yükleyin (JPG, PNG veya WebP, en fazla {{size}}, en çok {{max, number}} adet)",
+    "uploadFailed": "Görsel yüklenemedi.",
+    "defaultName": "Arka planım",
+    "delete": "Arka planı sil",
+    "deleteName": "Sil: {{name}}",
+    "deleteTitle": "Arka plan silinsin mi?",
+    "deleteMessage": "Bu görsel bu tarayıcıdan kaldırılacak.",
+    "deleteConfirm": "Sil",
+    "deleteFailed": "Arka plan silinemedi.",
+    "images": {
+      "snowy-forest": "Karlı orman",
+      "modern-office": "Modern ofis",
+      "bookshelf": "Kitaplık",
+      "beach": "Plaj",
+      "mountain-lake": "Dağ gölü",
+      "abstract-waves": "Soyut dalgalar",
+      "living-room": "Oturma odası",
+      "cafe": "Kafe",
+      "minimal-wall": "Sade duvar",
+      "city-skyline": "Şehir silueti",
+      "soft-gradient": "Yumuşak geçiş",
+      "dark-studio": "Karanlık stüdyo"
+    }
+  },
+  "denoise": {
+    "title": "Gürültü engelleme",
+    "text": "Yapay zekâ mikrofonunuzdaki arka plan gürültüsünü giderir"
+  },
+  "sounds": {
+    "title": "Sesli bildirimler",
+    "text": "Sohbet mesajları, kaldırılan eller, katılma istekleri ve katılan ya da ayrılan kişiler için uyarı sesi"
+  },
+  "dataSaver": {
+    "video": "Diğerlerinin videosu",
+    "videoHigh": "En iyi kalite",
+    "videoLow": "Düşük kalite",
+    "videoOff": "Kapalı",
+    "videoHint": "Yavaş veya kotalı bağlantılarda daha az veri kullanır. Ekran paylaşımları her zaman gösterilir.",
+    "selfView": "Kendi videomu gizle",
+    "selfViewText": "Diğerleri sizi görmeye devam eder; yalnızca kendi kutucuğunuz göstermez"
+  },
+  "permissionBlocked": "Kamera veya mikrofon erişimi engellendi. Tarayıcınızın site ayarlarından (adres çubuğundaki simge) izin verin, ardından Ayarlar'ı yeniden açın."
+}

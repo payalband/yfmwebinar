@@ -1,0 +1,34 @@
+{
+  "description": "MiroTalk LK - visioconférences simples et sécurisées, propulsées par LiveKit.",
+  "close": "Fermer",
+  "cancel": "Annuler",
+  "confirm": "Confirmer",
+  "dismiss": "Ignorer",
+  "optional": "(facultatif)",
+  "you": "Vous",
+  "youTag": "(Vous)",
+  "host": "Hôte",
+  "cohost": "Co-hôte",
+  "attendee": "Spectateur",
+  "participant": "Participant",
+  "language": "Langue",
+  "theme": {
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
+  },
+  "camera": {
+    "off": "La caméra est désactivée",
+    "switch": "Changer de caméra"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} et {{count, number}} autre",
+    "andOthers_many": "{{first}}, {{second}} et {{count, number}} autres",
+    "andOthers_other": "{{first}}, {{second}} et {{count, number}} autres"
+  },
+  "offline": {
+    "title": "Vous êtes hors ligne",
+    "message": "Vérifiez votre connexion Internet. La page se rechargera dès que vous serez de nouveau en ligne.",
+    "retry": "Réessayer"
+  }
+}

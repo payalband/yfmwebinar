@@ -1,0 +1,123 @@
+{
+  "tagline": "Videoriunioni semplici e sicure",
+  "home": "Vai alla home page",
+  "toggleMic": "Attiva/disattiva microfono",
+  "toggleCam": "Attiva/disattiva fotocamera",
+  "toggleScreen": "Condividi lo schermo quando entri",
+  "name": "Il tuo nome",
+  "namePlaceholder": "es. Alex",
+  "room": "Stanza",
+  "randomRoom": "Genera una stanza casuale",
+  "password": "Password",
+  "passwordPlaceholder": "Blocca una nuova stanza o entra in una bloccata",
+  "e2ee": {
+    "label": "Crittografia end-to-end",
+    "text": "Solo chi ha il link può vedere e sentire una nuova riunione. Niente registrazione sul server né sottotitoli.",
+    "unsupported": "Questo browser non può partecipare a riunioni crittografate end-to-end. Prova una versione aggiornata di Chrome, Edge, Firefox o Safari.",
+    "keyMissing": "Questa riunione è crittografata end-to-end. Apri il link d'invito completo, con la sua chiave, per partecipare.",
+    "notEncrypted": "Questa riunione non è crittografata end-to-end. Disattiva la crittografia end-to-end per partecipare."
+  },
+  "security": {
+    "title": "Opzioni di sicurezza",
+    "hint": "Password, crittografia end-to-end"
+  },
+  "join": "Partecipa alla riunione",
+  "schedule": "Pianifica per dopo",
+  "install": {
+    "button": "Installa",
+    "ios": "Per installare l'app, tocca Condividi, poi Aggiungi alla schermata Home."
+  },
+  "joining": "Accesso in corso...",
+  "poweredBy": "Basato su",
+  "sourceCode": "Codice sorgente",
+  "wait": {
+    "host": "In attesa che l'organizzatore entri nella riunione. Entrerai automaticamente.",
+    "knock": "Richiesta di accesso… Entrerai appena l'organizzatore ti farà entrare."
+  },
+  "nameRequired": "Inserisci il tuo nome.",
+  "roomInvalid": "Il nome della stanza può contenere solo lettere, numeri, \"-\" e \"_\" (max {{max}}).",
+  "passwordNotApplied": "Questa riunione era già in corso, quindi la tua password non è stata applicata. Solo l'organizzatore può bloccarla.",
+  "preview": {
+    "permissionDenied": "Accesso alla fotocamera negato",
+    "unavailable": "Fotocamera non disponibile"
+  },
+  "auth": {
+    "signedInAs": "Accesso effettuato come {{user}}.",
+    "hostsOnly": "Solo gli organizzatori possono avviare nuove riunioni.",
+    "signIn": "Accesso organizzatore",
+    "signOut": "Esci",
+    "signedIn": "Accesso effettuato come {{user}}",
+    "signedOut": "Disconnesso",
+    "ssoFailed": "L'accesso Single Sign-On non è riuscito. Riprova.",
+    "ssoNotAllowed": "Questo account non è autorizzato a organizzare riunioni."
+  },
+  "login": {
+    "title": "Accesso organizzatore",
+    "hint": "Accedi per avviare nuove riunioni. Gli ospiti non hanno bisogno di un account.",
+    "username": "Nome utente",
+    "password": "Password",
+    "submit": "Accedi",
+    "missing": "Inserisci nome utente e password.",
+    "sso": "Accedi con {{provider}}",
+    "or": "oppure"
+  },
+  "netcheck": {
+    "open": "Verifica la connessione",
+    "title": "Test della connessione",
+    "intro": "Verifica quanto bene raggiungi il server delle riunioni da questa rete. Richiede circa 10 secondi.",
+    "checking": "Verifica in corso…",
+    "measuring": "Misurazione in corso…",
+    "again": "Ripeti il test",
+    "report": {
+      "copy": "Copia il rapporto diagnostico",
+      "copied": "Rapporto diagnostico copiato negli appunti.",
+      "copyFailed": "Impossibile copiare il rapporto diagnostico.",
+      "skipped": "Non verificato",
+      "missing": "Non disponibile"
+    },
+    "server": {
+      "title": "Server delle riunioni",
+      "ok": "Raggiungibile",
+      "failed": "Non raggiungibile"
+    },
+    "media": {
+      "title": "Connessione audio e video",
+      "ok": "Connesso (trasporto sconosciuto)",
+      "udp": "Connessione diretta (UDP)",
+      "tcp": "Tramite TCP (UDP sembra bloccato)",
+      "relay": "Tramite il server relay (TURN su {{protocol}})",
+      "relayUnknown": "Tramite il server di inoltro (TURN, protocollo sconosciuto)",
+      "failed": "Connessione non riuscita"
+    },
+    "turn": {
+      "title": "Server relay (TURN)",
+      "notNeeded": "Non necessario",
+      "inUse": "In uso",
+      "ok": "Funziona",
+      "failed": "Bloccato",
+      "blockedNotNeeded": "Bloccato, ma non necessario su questa rete",
+      "unavailable": "Non configurato su questo server"
+    },
+    "quality": {
+      "title": "Qualità della connessione",
+      "detail": "Upload {{upload}} · ritardo {{rtt}} · perdita di pacchetti {{loss}}"
+    },
+    "verdict": {
+      "good": "Sei pronto per le riunioni.",
+      "fair": "Puoi partecipare, ma la qualità della chiamata potrebbe risentirne.",
+      "poor": "La tua connessione potrebbe avere difficoltà durante una riunione.",
+      "failed": "Al momento non puoi partecipare alle riunioni da questa rete.",
+      "error": "Non è stato possibile eseguire il test."
+    },
+    "hint": {
+      "server": "Il browser non riesce a raggiungere il server delle riunioni. Controlla la connessione a Internet: un firewall, un proxy o una VPN potrebbero bloccarlo. Oppure prova un'altra rete.",
+      "blocked": "La tua rete blocca le connessioni necessarie per le chiamate, incluso il server relay. Prova un'altra rete (ad esempio l'hotspot del telefono) o disattiva VPN o proxy.",
+      "noTurn": "La tua rete blocca le porte necessarie per le chiamate e questo server non ha un relay (TURN) per aggirarle. Prova un'altra rete o chiedi all'amministratore del server di configurare TURN su TLS sulla porta 443.",
+      "tcp": "UDP è bloccato sulla tua rete, quindi audio e video passano tramite TCP. Le chiamate funzionano, ma potrebbero rallentare o bloccarsi con una connessione debole. Consentire il traffico UDP offre la qualità migliore.",
+      "relay": "Le connessioni dirette sono bloccate sulla tua rete, quindi audio e video passano dal server relay (TURN). Le chiamate funzionano, con un po' più di ritardo.",
+      "upload": "La velocità di upload è bassa, quindi gli altri potrebbero vedere il tuo video in qualità inferiore. Chiudi le app che usano la rete, avvicinati al router Wi-Fi o disattiva la fotocamera.",
+      "latency": "Il ritardo verso il server è alto, quindi le conversazioni potrebbero sembrare lente. Una connessione via cavo o un Wi-Fi più forte aiutano.",
+      "loss": "Alcuni dati si perdono lungo il percorso, quindi audio e video potrebbero interrompersi. Una connessione via cavo o un Wi-Fi più forte aiutano."
+    }
+  }
+}

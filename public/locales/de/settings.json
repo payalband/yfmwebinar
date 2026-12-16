@@ -1,0 +1,90 @@
+{
+  "title": "Einstellungen",
+  "close": "Einstellungen schließen",
+  "done": "Fertig",
+  "deviceSettings": "Geräteeinstellungen",
+  "sections": {
+    "video": "Video",
+    "audio": "Audio",
+    "dataSaver": "Datensparmodus",
+    "general": "Allgemein"
+  },
+  "camera": {
+    "label": "Kamera",
+    "loading": "Kamera wird geladen...",
+    "none": "Keine Kamera verfügbar"
+  },
+  "microphone": {
+    "label": "Mikrofon"
+  },
+  "speaker": {
+    "label": "Lautsprecher",
+    "test": "Testen",
+    "testTitle": "Testton abspielen",
+    "testFailed": "Testton kann nicht abgespielt werden: {{message}}",
+    "unsupported": "Dieser Browser unterstützt keine Lautsprecherauswahl. Audio wird über die Standardausgabe des Systems wiedergegeben."
+  },
+  "devices": {
+    "loading": "Geräte werden geladen...",
+    "blocked": "Zugriff erlauben, um auszuwählen",
+    "blocked_camera": "Kamerazugriff erlauben, um auszuwählen",
+    "blocked_microphone": "Mikrofonzugriff erlauben, um auszuwählen",
+    "blocked_speaker": "Lautsprecherzugriff erlauben, um auszuwählen",
+    "none": "Kein Gerät gefunden",
+    "none_camera": "Keine Kamera gefunden",
+    "none_microphone": "Kein Mikrofon gefunden",
+    "none_speaker": "Kein Lautsprecher gefunden",
+    "numbered": "Gerät {{number}}",
+    "numbered_camera": "Kamera {{number}}",
+    "numbered_microphone": "Mikrofon {{number}}",
+    "numbered_speaker": "Lautsprecher {{number}}"
+  },
+  "background": {
+    "label": "Hintergrund",
+    "hint": "Schalten Sie Ihre Kamera ein, um eine Vorschau des Hintergrunds zu sehen.",
+    "none": "Keiner",
+    "blur": "Weichzeichnen",
+    "upload": "Hochladen",
+    "uploadTitle": "Bild hochladen (JPG, PNG oder WebP, bis {{size}}, max. {{max, number}})",
+    "uploadFailed": "Das Bild kann nicht hochgeladen werden.",
+    "defaultName": "Mein Hintergrund",
+    "delete": "Hintergrund löschen",
+    "deleteName": "{{name}} löschen",
+    "deleteTitle": "Hintergrund löschen?",
+    "deleteMessage": "Dieses Bild wird aus diesem Browser entfernt.",
+    "deleteConfirm": "Löschen",
+    "deleteFailed": "Der Hintergrund kann nicht gelöscht werden.",
+    "images": {
+      "snowy-forest": "Verschneiter Wald",
+      "modern-office": "Modernes Büro",
+      "bookshelf": "Bücherregal",
+      "beach": "Strand",
+      "mountain-lake": "Bergsee",
+      "abstract-waves": "Abstrakte Wellen",
+      "living-room": "Wohnzimmer",
+      "cafe": "Café",
+      "minimal-wall": "Schlichte Wand",
+      "city-skyline": "Skyline",
+      "soft-gradient": "Sanfter Farbverlauf",
+      "dark-studio": "Dunkles Studio"
+    }
+  },
+  "denoise": {
+    "title": "Rauschunterdrückung",
+    "text": "KI entfernt Hintergrundgeräusche aus Ihrem Mikrofon"
+  },
+  "sounds": {
+    "title": "Benachrichtigungstöne",
+    "text": "Signalton bei Chatnachrichten, gehobenen Händen, Beitrittsanfragen sowie beitretenden oder gehenden Personen"
+  },
+  "dataSaver": {
+    "video": "Video von anderen",
+    "videoHigh": "Beste Qualität",
+    "videoLow": "Niedrige Qualität",
+    "videoOff": "Aus",
+    "videoHint": "Verbraucht weniger Daten bei langsamen oder getakteten Verbindungen. Bildschirmfreigaben werden immer angezeigt.",
+    "selfView": "Eigenes Video ausblenden",
+    "selfViewText": "Andere sehen dich weiterhin; nur deine eigene Kachel zeigt es nicht mehr"
+  },
+  "permissionBlocked": "Der Zugriff auf Kamera oder Mikrofon ist blockiert. Erlauben Sie ihn in den Website-Einstellungen Ihres Browsers (Symbol in der Adressleiste) und öffnen Sie dann die Einstellungen erneut."
+}

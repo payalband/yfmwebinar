@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Error en la solicitud (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Permiso del dispositivo denegado. Revisa la configuración del navegador.",
+    "notAllowed_camera": "Permiso de la cámara denegado. Revisa la configuración del navegador.",
+    "notAllowed_microphone": "Permiso del micrófono denegado. Revisa la configuración del navegador.",
+    "notAllowed_speaker": "Permiso del altavoz denegado. Revisa la configuración del navegador.",
+    "notFound": "No se encontró ningún dispositivo.",
+    "notFound_camera": "No se encontró ninguna cámara.",
+    "notFound_microphone": "No se encontró ningún micrófono.",
+    "notFound_speaker": "No se encontró ningún altavoz.",
+    "notReadable": "Otra aplicación está usando el dispositivo.",
+    "notReadable_camera": "Otra aplicación está usando la cámara.",
+    "notReadable_microphone": "Otra aplicación está usando el micrófono.",
+    "notReadable_speaker": "Otra aplicación está usando el altavoz.",
+    "failed": "Error del dispositivo: {{message}}",
+    "failed_camera": "Error de la cámara: {{message}}",
+    "failed_microphone": "Error del micrófono: {{message}}",
+    "failed_speaker": "Error del altavoz: {{message}}"
+  },
+  "join": {
+    "mediaServer": "No se puede conectar con el servidor multimedia (LiveKit). Asegúrate de que esté en funcionamiento y de que LIVEKIT_URL sea correcto.",
+    "network": "Error de red. Revisa tu conexión y vuelve a intentarlo.",
+    "failed": "No se pudo conectar. Vuelve a intentarlo."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Puedes guardar hasta {{max, number}} fondos subidos.",
+    "badType": "Elige una imagen JPG, PNG o WebP.",
+    "tooLarge": "La imagen debe ocupar menos de {{size}}.",
+    "unreadable": "No se pudo leer esa imagen.",
+    "storageFull": "No se pudo guardar la imagen. Es posible que el almacenamiento del navegador esté lleno o desactivado.",
+    "noBackend": "Los fondos virtuales no son compatibles con este dispositivo.",
+    "backgroundLoad": "No se pudo cargar la imagen de fondo.",
+    "videoStopped": "El fondo virtual se detuvo. Tu cámara se muestra sin él.",
+    "denoiseUnavailable": "La supresión de ruido no está disponible en este momento. Tu micrófono se envía tal cual.",
+    "applyBackground": "No se pudo aplicar el efecto de fondo.",
+    "applyDenoise": "No se pudo aplicar la supresión de ruido."
+  }
+}

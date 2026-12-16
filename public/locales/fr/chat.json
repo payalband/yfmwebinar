@@ -1,0 +1,63 @@
+{
+  "title": "Chat",
+  "titleUnread_one": "Chat ({{count, number}} message non lu)",
+  "titleUnread_many": "Chat ({{count, number}} messages non lus)",
+  "titleUnread_other": "Chat ({{count, number}} messages non lus)",
+  "download": "Télécharger le chat",
+  "close": "Fermer le chat",
+  "everyone": "Tout le monde",
+  "message": "Message",
+  "send": "Envoyer",
+  "placeholder": {
+    "everyone": "Message à tout le monde...",
+    "private": "Message privé à {{name}}...",
+    "off": "L'hôte a désactivé le chat",
+    "left": "{{name}} a quitté la réunion",
+    "privateOff": "L'hôte a désactivé les messages privés"
+  },
+  "attach": {
+    "everyone": "Envoyer un fichier à tout le monde",
+    "private": "Envoyer un fichier à {{name}}"
+  },
+  "empty": "Aucun message pour l'instant. Dites bonjour !",
+  "private": "Privé",
+  "replyPrivately": "Répondre en privé à {{name}}",
+  "dm": {
+    "searchLabel": "Rechercher une personne à qui écrire en privé",
+    "back": "Toutes les discussions privées",
+    "empty": "Seuls vous et {{name}} voyez les messages ici.",
+    "left": "A quitté la réunion",
+    "you": "Vous : {{text}}",
+    "nobody": "Personne d'autre n'est encore là."
+  },
+  "emoji": {
+    "open": "Insérer un emoji",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "Arrivée : {{names}}",
+    "left": "Départ : {{names}}"
+  },
+  "notify": {
+    "message": "{{name}} : {{text}}",
+    "message_private": "{{name}} (privé) : {{text}}",
+    "file": "{{name}} : {{file}}",
+    "file_private": "{{name}} (privé) : {{file}}"
+  },
+  "notSent": "Message non envoyé : {{message}}",
+  "file": {
+    "download": "Télécharger {{name}}",
+    "sending": "Envoi… {{percent}}",
+    "notSent": "Non envoyé",
+    "tooLarge": "Les fichiers ne doivent pas dépasser {{size}}.",
+    "empty": "Ce fichier est vide.",
+    "failed": "Fichier non envoyé : {{message}}"
+  },
+  "nothingToDownload": "Aucun message à télécharger pour l'instant.",
+  "transcript": {
+    "title": "Chat · {{room}} · {{date}}",
+    "joined": "{{name}} a rejoint la réunion",
+    "left": "{{name}} a quitté la réunion",
+    "private": "{{from}} → {{to}} (privé)"
+  }
+}

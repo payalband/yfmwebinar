@@ -1,0 +1,61 @@
+{
+  "title": "Chat",
+  "titleUnread_other": "Chat ({{count, number}} pesan belum dibaca)",
+  "download": "Unduh chat",
+  "close": "Tutup chat",
+  "everyone": "Semua orang",
+  "message": "Pesan",
+  "send": "Kirim",
+  "placeholder": {
+    "everyone": "Kirim pesan ke semua orang...",
+    "private": "Kirim pesan pribadi ke {{name}}...",
+    "off": "Host menonaktifkan chat",
+    "left": "{{name}} telah meninggalkan rapat",
+    "privateOff": "Host menonaktifkan pesan pribadi"
+  },
+  "attach": {
+    "everyone": "Kirim file ke semua orang",
+    "private": "Kirim file ke {{name}}"
+  },
+  "empty": "Belum ada pesan. Sapa semua orang!",
+  "private": "Pribadi",
+  "replyPrivately": "Balas {{name}} secara pribadi",
+  "dm": {
+    "searchLabel": "Cari orang untuk dikirimi pesan pribadi",
+    "back": "Semua chat pribadi",
+    "empty": "Hanya Anda dan {{name}} yang dapat melihat pesan di sini.",
+    "left": "Telah meninggalkan rapat",
+    "you": "Anda: {{text}}",
+    "nobody": "Belum ada orang lain di sini."
+  },
+  "emoji": {
+    "open": "Sisipkan emoji",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "{{names}} bergabung",
+    "left": "{{names}} keluar"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (pribadi): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (pribadi): {{file}}"
+  },
+  "notSent": "Pesan tidak terkirim: {{message}}",
+  "file": {
+    "download": "Unduh {{name}}",
+    "sending": "Mengirim… {{percent}}",
+    "notSent": "Tidak terkirim",
+    "tooLarge": "Ukuran file maksimal {{size}}.",
+    "empty": "File ini kosong.",
+    "failed": "File tidak terkirim: {{message}}"
+  },
+  "nothingToDownload": "Belum ada pesan untuk diunduh.",
+  "transcript": {
+    "title": "Chat · {{room}} · {{date}}",
+    "joined": "{{name}} bergabung",
+    "left": "{{name}} keluar",
+    "private": "{{from}} → {{to}} (pribadi)"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "description": "MiroTalk LK - họp video đơn giản, an toàn, chạy trên LiveKit.",
+  "close": "Đóng",
+  "cancel": "Hủy",
+  "confirm": "Xác nhận",
+  "dismiss": "Bỏ qua",
+  "optional": "(không bắt buộc)",
+  "you": "Bạn",
+  "youTag": "(Bạn)",
+  "host": "Người chủ trì",
+  "cohost": "Đồng chủ trì",
+  "attendee": "Người xem",
+  "participant": "Người tham gia",
+  "language": "Ngôn ngữ",
+  "theme": {
+    "toLight": "Chuyển sang giao diện sáng",
+    "toDark": "Chuyển sang giao diện tối"
+  },
+  "camera": {
+    "off": "Camera đang tắt",
+    "switch": "Đổi camera"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_other": "{{first}}, {{second}} và {{count, number}} người khác"
+  },
+  "offline": {
+    "title": "Bạn đang ngoại tuyến",
+    "message": "Hãy kiểm tra kết nối Internet. Trang sẽ tải lại khi bạn có mạng trở lại.",
+    "retry": "Thử lại"
+  }
+}

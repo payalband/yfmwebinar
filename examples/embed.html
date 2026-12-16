@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!--
+    A meeting in an iframe on a page of "another site", controlled with the Embed API, to try it locally (see
+    docs/development.md, "Embed API").
+    1. In .env: EMBED_ALLOWED_ORIGINS=http://localhost:8080 (without it, the app refuses to show in the iframe).
+    2. npm run livekit:dev, and npm run dev (the app at http://localhost:3030).
+    3. Serve this folder on another port: python3 -m http.server 8080 -d examples (or npx serve examples -l 8080),
+       and open http://localhost:8080/embed.html.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>MiroTalk LK Embed API example</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 24px;
+                font-family: system-ui, sans-serif;
+                background: #f6f7fb;
+                color: #1a1d24;
+            }
+            iframe {
+                width: 100%;
+                height: 600px;
+                border: 0;
+                border-radius: 12px;
+                background: #000;
+            }
+            menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 0;
+            }
+            pre {
+                max-height: 200px;
+                overflow: auto;
+                padding: 12px;
+                background: #fff;
+                border-radius: 8px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Acme CRM</h1>
+        <p>The meeting below is controlled by this page's own buttons (Embed API).</p>
+
+        <menu>
+            <button data-command='{"type":"mirotalk:join"}'>Join</button>
+            <button data-command='{"type":"mirotalk:set-microphone","on":false}'>Mute</button>
+            <button data-command='{"type":"mirotalk:set-microphone","on":true}'>Unmute</button>
+            <button data-command='{"type":"mirotalk:set-camera","on":false}'>Camera off</button>
+            <button data-command='{"type":"mirotalk:set-camera","on":true}'>Camera on</button>
+            <button data-command='{"type":"mirotalk:leave"}'>Leave</button>
+        </menu>
+
+        <iframe
+            id="meeting"
+            src="http://localhost:3030/?room=embed-demo&name=Guest"
+            allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-write"
+            title="Meeting"
+        ></iframe>
+
+        <h2>Events</h2>
+        <pre id="events"></pre>
+
+        <script>
+            const MEETING_ORIGIN = 'http://localhost:3030';
+            const meeting = document.getElementById('meeting');
+            const log = document.getElementById('events');
+
+            // Commands go to the meeting's origin only.
+            for (const button of document.querySelectorAll('[data-command]')) {
+                button.addEventListener('click', () => {
+                    meeting.contentWindow.postMessage(JSON.parse(button.dataset.command), MEETING_ORIGIN);
+                });
+            }
+
+            // Events: only trust messages from the meeting's iframe.
+            window.addEventListener('message', (e) => {
+                if (e.source !== meeting.contentWindow || e.origin !== MEETING_ORIGIN) return;
+                log.textContent = `${JSON.stringify(e.data)}\n${log.textContent}`;
+            });
+        </script>
+    </body>
+</html>

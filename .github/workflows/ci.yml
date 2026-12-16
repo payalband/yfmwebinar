@@ -1,0 +1,147 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+        tags: ['v*']
+    pull_request:
+
+permissions:
+    contents: read
+
+# Actions are pinned to a commit (the comment says which release) so a moved tag can't change what runs;
+# Dependabot (.github/dependabot.yml) proposes updates.
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                node: [22, 24]
+        # The horizontal scaling tests (test/scaling.test.ts) also run against a real Redis.
+        services:
+            redis:
+                image: redis:7.4-alpine
+                ports:
+                    - 6379:6379
+        env:
+            TEST_REDIS_URL: redis://127.0.0.1:6379
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: ${{ matrix.node }}
+                  cache: npm
+            - run: npm ci
+            - run: npm run lint
+            # Type-checks the server and shared code (tsconfig.json) and the browser code (tsconfig.client.json).
+            - run: npm run typecheck
+            # The unit tests, with coverage thresholds.
+            - run: npm run test:coverage
+
+    audit:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 22
+            # Known vulnerabilities in what ships (dev dependencies aren't in the image).
+            - run: npm audit --omit=dev --audit-level=high
+
+    agent:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+              with:
+                  python-version: '3.13'
+            # Lint and format rules: agent/ruff.toml.
+            - run: pip install ruff==0.17.6
+            - run: ruff check agent
+            - run: ruff format --check agent
+            - run: python -m unittest discover -s agent -v
+
+    docker:
+        runs-on: ubuntu-latest
+        needs: test
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - run: docker build -t mirotalk-lk:ci .
+            # Fails on high or critical vulnerabilities in the image that have a fix.
+            - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+              with:
+                  image-ref: mirotalk-lk:ci
+                  severity: CRITICAL,HIGH
+                  ignore-unfixed: true
+                  exit-code: '1'
+
+    e2e:
+        runs-on: ubuntu-latest
+        needs: test
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - name: Start LiveKit dev server
+              run: |
+                  docker run -d --name livekit -p 7880:7880 -p 7881:7881 -p 7882:7882/udp \
+                    livekit/livekit-server:v1.13.11 --dev --bind 0.0.0.0 --node-ip 127.0.0.1
+                  timeout 60 sh -c 'until curl -sf http://localhost:7880/ >/dev/null; do sleep 1; done'
+            # The runner image's Microsoft apt repository sometimes refuses requests (403), which fails the apt-get
+            # update below; the browser's dependencies all come from Ubuntu's own repositories.
+            - name: Drop the runner's Microsoft apt source
+              run: sudo grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f
+            - run: npx playwright install --with-deps chromium
+            - run: npm run test:e2e
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              if: failure()
+              with:
+                  name: playwright-report
+                  path: playwright-report/
+                  retention-days: 7
+
+    # Publishes the images to Docker Hub once everything above passed: :latest from main, and the version
+    # (e.g. :1.5.0 and :1.5) from a release tag. Never from pull requests, which don't get the secrets.
+    publish:
+        if: github.event_name == 'push' && github.repository == 'miroslavpejic85/mirotalk-lk'
+        runs-on: ubuntu-latest
+        needs: [test, audit, agent, docker, e2e]
+        # Queued, not run side by side, so an older commit can't overwrite :latest after a newer one.
+        concurrency:
+            group: publish-${{ github.ref }}-${{ matrix.image }}
+            cancel-in-progress: false
+        strategy:
+            matrix:
+                include:
+                    - image: mirotalk/lk
+                      context: .
+                    - image: mirotalk/lk-agent
+                      context: agent
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - id: meta
+              uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+              with:
+                  images: ${{ matrix.image }}
+                  tags: |
+                      type=raw,value=latest,enable={{is_default_branch}}
+                      type=semver,pattern={{version}}
+                      type=semver,pattern={{major}}.{{minor}}
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              with:
+                  username: ${{ secrets.DOCKERHUB_USERNAME }}
+                  password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+            - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  context: ${{ matrix.context }}
+                  platforms: linux/amd64,linux/arm64
+                  push: true
+                  tags: ${{ steps.meta.outputs.tags }}
+                  labels: ${{ steps.meta.outputs.labels }}
+                  cache-from: type=gha,scope=${{ matrix.image }}
+                  cache-to: type=gha,mode=max,scope=${{ matrix.image }}

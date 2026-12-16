@@ -1,0 +1,32 @@
+{
+  "description": "MiroTalk LK - LiveKit 기반의 간편하고 안전한 화상 회의.",
+  "close": "닫기",
+  "cancel": "취소",
+  "confirm": "확인",
+  "dismiss": "닫기",
+  "optional": "(선택 사항)",
+  "you": "나",
+  "youTag": "(나)",
+  "host": "호스트",
+  "cohost": "공동 호스트",
+  "attendee": "청중",
+  "participant": "참가자",
+  "language": "언어",
+  "theme": {
+    "toLight": "밝은 테마로 전환",
+    "toDark": "어두운 테마로 전환"
+  },
+  "camera": {
+    "off": "카메라가 꺼져 있습니다",
+    "switch": "카메라 전환"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_other": "{{first}}, {{second}} 외 {{count, number}}명"
+  },
+  "offline": {
+    "title": "오프라인 상태입니다",
+    "message": "인터넷 연결을 확인하세요. 다시 온라인 상태가 되면 페이지가 새로고침됩니다.",
+    "retry": "다시 시도"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "tagline": "Rapat video yang sederhana dan aman",
+  "home": "Buka halaman beranda",
+  "toggleMic": "Nyalakan/matikan mikrofon",
+  "toggleCam": "Nyalakan/matikan kamera",
+  "toggleScreen": "Bagikan layar saat Anda bergabung",
+  "name": "Nama Anda",
+  "namePlaceholder": "mis. Alex",
+  "room": "Ruang",
+  "randomRoom": "Buat ruang acak",
+  "password": "Kata sandi",
+  "passwordPlaceholder": "Kunci ruang baru atau bergabung ke ruang terkunci",
+  "e2ee": {
+    "label": "Enkripsi end-to-end",
+    "text": "Hanya orang yang memiliki tautan yang dapat melihat dan mendengar rapat baru. Tanpa rekaman di server atau teks.",
+    "unsupported": "Browser ini tidak dapat bergabung ke rapat terenkripsi end-to-end. Coba Chrome, Edge, Firefox, atau Safari versi terbaru.",
+    "keyMissing": "Rapat ini terenkripsi end-to-end. Buka tautan undangan lengkap, beserta kuncinya, untuk bergabung.",
+    "notEncrypted": "Rapat ini tidak terenkripsi end-to-end. Matikan enkripsi end-to-end untuk bergabung."
+  },
+  "security": {
+    "title": "Opsi keamanan",
+    "hint": "Kata sandi, enkripsi end-to-end"
+  },
+  "join": "Gabung rapat",
+  "schedule": "Jadwalkan nanti",
+  "install": {
+    "button": "Pasang",
+    "ios": "Untuk memasang aplikasi, ketuk Bagikan, lalu Tambah ke Layar Utama."
+  },
+  "joining": "Bergabung...",
+  "poweredBy": "Didukung oleh",
+  "sourceCode": "Kode sumber",
+  "wait": {
+    "host": "Menunggu host bergabung ke rapat ini. Anda akan bergabung secara otomatis.",
+    "knock": "Meminta untuk bergabung… Anda akan bergabung begitu host mengizinkan Anda masuk."
+  },
+  "nameRequired": "Masukkan nama Anda.",
+  "roomInvalid": "Nama ruang hanya boleh berisi huruf, angka, \"-\", dan \"_\" (maks. {{max}}).",
+  "passwordNotApplied": "Rapat ini sudah berlangsung, jadi kata sandi Anda tidak diterapkan. Hanya host yang dapat menguncinya.",
+  "preview": {
+    "permissionDenied": "Izin kamera ditolak",
+    "unavailable": "Kamera tidak tersedia"
+  },
+  "auth": {
+    "signedInAs": "Masuk sebagai {{user}}.",
+    "hostsOnly": "Hanya host yang dapat memulai rapat baru.",
+    "signIn": "Masuk sebagai host",
+    "signOut": "Keluar",
+    "signedIn": "Masuk sebagai {{user}}",
+    "signedOut": "Telah keluar",
+    "ssoFailed": "Single sign-on tidak berhasil. Silakan coba lagi.",
+    "ssoNotAllowed": "Akun ini tidak diizinkan menjadi host rapat."
+  },
+  "login": {
+    "title": "Masuk sebagai host",
+    "hint": "Masuk untuk memulai rapat baru. Tamu tidak memerlukan akun.",
+    "username": "Nama pengguna",
+    "password": "Kata sandi",
+    "submit": "Masuk",
+    "missing": "Masukkan nama pengguna dan kata sandi Anda.",
+    "sso": "Masuk dengan {{provider}}",
+    "or": "atau"
+  },
+  "netcheck": {
+    "open": "Uji koneksi Anda",
+    "title": "Uji koneksi",
+    "intro": "Memeriksa seberapa baik Anda dapat menjangkau server rapat dari jaringan ini. Memerlukan waktu sekitar 10 detik.",
+    "checking": "Memeriksa…",
+    "measuring": "Mengukur…",
+    "again": "Uji lagi",
+    "report": {
+      "copy": "Salin laporan diagnostik",
+      "copied": "Laporan diagnostik disalin ke papan klip.",
+      "copyFailed": "Laporan diagnostik tidak dapat disalin.",
+      "skipped": "Tidak diuji",
+      "missing": "Tidak tersedia"
+    },
+    "server": {
+      "title": "Server rapat",
+      "ok": "Dapat dijangkau",
+      "failed": "Tidak dapat dijangkau"
+    },
+    "media": {
+      "title": "Koneksi audio dan video",
+      "ok": "Terhubung (protokol transport tidak diketahui)",
+      "udp": "Koneksi langsung (UDP)",
+      "tcp": "Melalui TCP (UDP tampaknya diblokir)",
+      "relay": "Melalui server relay (TURN melalui {{protocol}})",
+      "relayUnknown": "Melalui server relai (TURN, protokol tidak diketahui)",
+      "failed": "Tidak dapat terhubung"
+    },
+    "turn": {
+      "title": "Server relay (TURN)",
+      "notNeeded": "Tidak diperlukan",
+      "inUse": "Sedang digunakan",
+      "ok": "Berfungsi",
+      "failed": "Diblokir",
+      "blockedNotNeeded": "Diblokir, tetapi tidak diperlukan di jaringan ini",
+      "unavailable": "Belum disiapkan di server ini"
+    },
+    "quality": {
+      "title": "Kualitas koneksi",
+      "detail": "Unggah {{upload}} · latensi {{rtt}} · kehilangan paket {{loss}}"
+    },
+    "verdict": {
+      "good": "Anda siap untuk rapat.",
+      "fair": "Anda dapat bergabung, tetapi kualitas panggilan mungkin menurun.",
+      "poor": "Koneksi Anda mungkin kesulitan dalam rapat.",
+      "failed": "Saat ini Anda tidak dapat bergabung ke rapat dari jaringan ini.",
+      "error": "Pengujian tidak dapat dijalankan."
+    },
+    "hint": {
+      "server": "Browser Anda tidak dapat menjangkau server rapat. Periksa koneksi internet Anda: firewall, proxy, atau VPN mungkin memblokirnya. Atau coba jaringan lain.",
+      "blocked": "Jaringan Anda memblokir koneksi yang diperlukan untuk panggilan, termasuk server relay. Coba jaringan lain (seperti hotspot ponsel Anda) atau matikan VPN atau proxy Anda.",
+      "noTurn": "Jaringan Anda memblokir port yang diperlukan untuk panggilan, dan server ini tidak memiliki relay (TURN) untuk mengatasinya. Coba jaringan lain, atau minta admin server menyiapkan TURN melalui TLS di port 443.",
+      "tcp": "UDP diblokir di jaringan Anda, jadi audio dan video dikirim melalui TCP. Panggilan tetap berfungsi, tetapi mungkin tersendat atau macet pada koneksi yang lemah. Mengizinkan lalu lintas UDP memberikan kualitas terbaik.",
+      "relay": "Koneksi langsung diblokir di jaringan Anda, jadi audio dan video melewati server relay (TURN). Panggilan tetap berfungsi, dengan sedikit lebih banyak jeda.",
+      "upload": "Kecepatan unggah Anda rendah, jadi orang lain mungkin melihat video Anda dengan kualitas lebih rendah. Tutup aplikasi yang menggunakan jaringan, mendekatlah ke router Wi-Fi, atau matikan kamera Anda.",
+      "latency": "Latensi ke server tinggi, jadi percakapan mungkin terasa lambat. Koneksi kabel atau Wi-Fi yang lebih kuat dapat membantu.",
+      "loss": "Sebagian data hilang di perjalanan, jadi audio dan video mungkin terputus-putus. Koneksi kabel atau Wi-Fi yang lebih kuat dapat membantu."
+    }
+  }
+}

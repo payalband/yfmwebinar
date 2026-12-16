@@ -1,0 +1,64 @@
+{
+  "title": "Чат",
+  "titleUnread_one": "Чат ({{count, number}} непрочитанное сообщение)",
+  "titleUnread_few": "Чат ({{count, number}} непрочитанных сообщения)",
+  "titleUnread_many": "Чат ({{count, number}} непрочитанных сообщений)",
+  "titleUnread_other": "Чат ({{count, number}} непрочитанного сообщения)",
+  "download": "Скачать чат",
+  "close": "Закрыть чат",
+  "everyone": "Все",
+  "message": "Сообщение",
+  "send": "Отправить",
+  "placeholder": {
+    "everyone": "Сообщение для всех...",
+    "private": "Личное сообщение для {{name}}...",
+    "off": "Организатор отключил чат",
+    "left": "{{name}} покинул(а) встречу",
+    "privateOff": "Организатор отключил личные сообщения"
+  },
+  "attach": {
+    "everyone": "Отправить файл всем",
+    "private": "Отправить файл {{name}}"
+  },
+  "empty": "Сообщений пока нет. Поздоровайтесь!",
+  "private": "Лично",
+  "replyPrivately": "Ответить {{name}} лично",
+  "dm": {
+    "searchLabel": "Найти участника для личного сообщения",
+    "back": "Все личные чаты",
+    "empty": "Сообщения здесь видите только вы и {{name}}.",
+    "left": "Покинул(а) встречу",
+    "you": "Вы: {{text}}",
+    "nobody": "Здесь пока никого нет."
+  },
+  "emoji": {
+    "open": "Вставить эмодзи",
+    "title": "Эмодзи"
+  },
+  "presence": {
+    "joined": "{{names}}: вход",
+    "left": "{{names}}: выход"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (лично): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (лично): {{file}}"
+  },
+  "notSent": "Сообщение не отправлено: {{message}}",
+  "file": {
+    "download": "Скачать {{name}}",
+    "sending": "Отправка… {{percent}}",
+    "notSent": "Не отправлено",
+    "tooLarge": "Размер файла — не более {{size}}.",
+    "empty": "Этот файл пуст.",
+    "failed": "Файл не отправлен: {{message}}"
+  },
+  "nothingToDownload": "Пока нет сообщений для скачивания.",
+  "transcript": {
+    "title": "Чат · {{room}} · {{date}}",
+    "joined": "{{name}} вошёл(ла)",
+    "left": "{{name}} вышел(ла)",
+    "private": "{{from}} → {{to}} (лично)"
+  }
+}

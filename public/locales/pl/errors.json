@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Żądanie nie powiodło się (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Odmówiono dostępu do urządzenia. Sprawdź ustawienia przeglądarki.",
+    "notAllowed_camera": "Odmówiono dostępu do kamery. Sprawdź ustawienia przeglądarki.",
+    "notAllowed_microphone": "Odmówiono dostępu do mikrofonu. Sprawdź ustawienia przeglądarki.",
+    "notAllowed_speaker": "Odmówiono dostępu do głośnika. Sprawdź ustawienia przeglądarki.",
+    "notFound": "Nie znaleziono urządzenia.",
+    "notFound_camera": "Nie znaleziono kamery.",
+    "notFound_microphone": "Nie znaleziono mikrofonu.",
+    "notFound_speaker": "Nie znaleziono głośnika.",
+    "notReadable": "Urządzenie jest używane przez inną aplikację.",
+    "notReadable_camera": "Kamera jest używana przez inną aplikację.",
+    "notReadable_microphone": "Mikrofon jest używany przez inną aplikację.",
+    "notReadable_speaker": "Głośnik jest używany przez inną aplikację.",
+    "failed": "Błąd urządzenia: {{message}}",
+    "failed_camera": "Błąd kamery: {{message}}",
+    "failed_microphone": "Błąd mikrofonu: {{message}}",
+    "failed_speaker": "Błąd głośnika: {{message}}"
+  },
+  "join": {
+    "mediaServer": "Nie można połączyć się z serwerem multimediów (LiveKit). Upewnij się, że działa, a LIVEKIT_URL jest poprawny.",
+    "network": "Błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
+    "failed": "Nie można się połączyć. Spróbuj ponownie."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Możesz przechowywać maksymalnie {{max, number}} przesłanych teł.",
+    "badType": "Wybierz obraz JPG, PNG lub WebP.",
+    "tooLarge": "Obraz musi być mniejszy niż {{size}}.",
+    "unreadable": "Nie można odczytać tego obrazu.",
+    "storageFull": "Nie można zapisać obrazu. Pamięć przeglądarki może być pełna lub wyłączona.",
+    "noBackend": "Wirtualne tła nie są obsługiwane na tym urządzeniu.",
+    "backgroundLoad": "Nie można załadować obrazu tła.",
+    "videoStopped": "Wirtualne tło zostało wyłączone. Twoja kamera jest pokazywana bez niego.",
+    "denoiseUnavailable": "Redukcja szumów jest teraz niedostępna. Dźwięk z mikrofonu jest wysyłany bez zmian.",
+    "applyBackground": "Nie można zastosować efektu tła.",
+    "applyDenoise": "Nie można zastosować redukcji szumów."
+  }
+}

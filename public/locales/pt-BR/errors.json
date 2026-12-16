@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Falha na solicitação (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Permissão do dispositivo negada. Verifique as configurações do navegador.",
+    "notAllowed_camera": "Permissão da câmera negada. Verifique as configurações do navegador.",
+    "notAllowed_microphone": "Permissão do microfone negada. Verifique as configurações do navegador.",
+    "notAllowed_speaker": "Permissão do alto-falante negada. Verifique as configurações do navegador.",
+    "notFound": "Nenhum dispositivo encontrado.",
+    "notFound_camera": "Nenhuma câmera encontrada.",
+    "notFound_microphone": "Nenhum microfone encontrado.",
+    "notFound_speaker": "Nenhum alto-falante encontrado.",
+    "notReadable": "O dispositivo está sendo usado por outro aplicativo.",
+    "notReadable_camera": "A câmera está sendo usada por outro aplicativo.",
+    "notReadable_microphone": "O microfone está sendo usado por outro aplicativo.",
+    "notReadable_speaker": "O alto-falante está sendo usado por outro aplicativo.",
+    "failed": "Erro no dispositivo: {{message}}",
+    "failed_camera": "Erro na câmera: {{message}}",
+    "failed_microphone": "Erro no microfone: {{message}}",
+    "failed_speaker": "Erro no alto-falante: {{message}}"
+  },
+  "join": {
+    "mediaServer": "Não foi possível acessar o servidor de mídia (LiveKit). Verifique se ele está em execução e se LIVEKIT_URL está correto.",
+    "network": "Erro de rede. Verifique sua conexão e tente novamente.",
+    "failed": "Não foi possível conectar. Tente novamente."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Você pode manter até {{max, number}} planos de fundo enviados.",
+    "badType": "Escolha uma imagem JPG, PNG ou WebP.",
+    "tooLarge": "A imagem deve ter menos de {{size}}.",
+    "unreadable": "Não foi possível ler essa imagem.",
+    "storageFull": "Não foi possível salvar a imagem. O armazenamento do navegador pode estar cheio ou desativado.",
+    "noBackend": "Planos de fundo virtuais não são compatíveis com este dispositivo.",
+    "backgroundLoad": "Não foi possível carregar a imagem de fundo.",
+    "videoStopped": "O plano de fundo virtual foi interrompido. Sua câmera está sendo exibida sem ele.",
+    "denoiseUnavailable": "A redução de ruído não está disponível no momento. Seu microfone está sendo enviado sem alterações.",
+    "applyBackground": "Não foi possível aplicar o efeito de plano de fundo.",
+    "applyDenoise": "Não foi possível aplicar a redução de ruído."
+  }
+}

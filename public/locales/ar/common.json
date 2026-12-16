@@ -1,0 +1,37 @@
+{
+  "description": "MiroTalk LK - اجتماعات فيديو بسيطة وآمنة مدعومة بتقنية LiveKit.",
+  "close": "إغلاق",
+  "cancel": "إلغاء",
+  "confirm": "تأكيد",
+  "dismiss": "تجاهل",
+  "optional": "(اختياري)",
+  "you": "أنت",
+  "youTag": "(أنت)",
+  "host": "المضيف",
+  "cohost": "مضيف مشارك",
+  "attendee": "حاضر",
+  "participant": "مشارك",
+  "language": "اللغة",
+  "theme": {
+    "toLight": "التبديل إلى المظهر الفاتح",
+    "toDark": "التبديل إلى المظهر الداكن"
+  },
+  "camera": {
+    "off": "الكاميرا متوقفة",
+    "switch": "تبديل الكاميرا"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_zero": "{{first}} و{{second}}",
+    "andOthers_one": "{{first}} و{{second}} وشخص آخر",
+    "andOthers_two": "{{first}} و{{second}} وشخصان آخران",
+    "andOthers_few": "{{first}} و{{second}} و{{count, number}} أشخاص آخرين",
+    "andOthers_many": "{{first}} و{{second}} و{{count, number}} شخصًا آخر",
+    "andOthers_other": "{{first}} و{{second}} و{{count, number}} شخص آخر"
+  },
+  "offline": {
+    "title": "أنت غير متصل بالإنترنت",
+    "message": "تحقق من اتصالك بالإنترنت. ستُعاد تحميل الصفحة عند عودة الاتصال.",
+    "retry": "إعادة المحاولة"
+  }
+}

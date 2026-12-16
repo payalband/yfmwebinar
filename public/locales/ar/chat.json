@@ -1,0 +1,66 @@
+{
+  "title": "الدردشة",
+  "titleUnread_zero": "الدردشة (لا توجد رسائل غير مقروءة)",
+  "titleUnread_one": "الدردشة (رسالة واحدة غير مقروءة)",
+  "titleUnread_two": "الدردشة (رسالتان غير مقروءتين)",
+  "titleUnread_few": "الدردشة ({{count, number}} رسائل غير مقروءة)",
+  "titleUnread_many": "الدردشة ({{count, number}} رسالة غير مقروءة)",
+  "titleUnread_other": "الدردشة ({{count, number}} رسالة غير مقروءة)",
+  "download": "تنزيل الدردشة",
+  "close": "إغلاق الدردشة",
+  "everyone": "الجميع",
+  "message": "رسالة",
+  "send": "إرسال",
+  "placeholder": {
+    "everyone": "أرسل رسالة إلى الجميع...",
+    "private": "أرسل رسالة خاصة إلى {{name}}...",
+    "off": "أوقف المضيف الدردشة",
+    "left": "غادر {{name}} الاجتماع",
+    "privateOff": "أوقف المضيف الرسائل الخاصة"
+  },
+  "attach": {
+    "everyone": "إرسال ملف إلى الجميع",
+    "private": "إرسال ملف إلى {{name}}"
+  },
+  "empty": "لا توجد رسائل بعد. ألقِ التحية!",
+  "private": "خاصة",
+  "replyPrivately": "الرد على {{name}} برسالة خاصة",
+  "dm": {
+    "searchLabel": "البحث عن أشخاص لمراسلتهم بشكل خاص",
+    "back": "كل الدردشات الخاصة",
+    "empty": "أنت و{{name}} فقط من يرى الرسائل هنا.",
+    "left": "غادر الاجتماع",
+    "you": "أنت: {{text}}",
+    "nobody": "لا يوجد أحد آخر هنا بعد."
+  },
+  "emoji": {
+    "open": "إدراج رمز تعبيري",
+    "title": "الرموز التعبيرية"
+  },
+  "presence": {
+    "joined": "انضم {{names}}",
+    "left": "غادر {{names}}"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (خاصة): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (خاصة): {{file}}"
+  },
+  "notSent": "لم يتم إرسال الرسالة: {{message}}",
+  "file": {
+    "download": "تنزيل {{name}}",
+    "sending": "جارٍ الإرسال… {{percent}}",
+    "notSent": "لم يتم الإرسال",
+    "tooLarge": "يمكن أن يصل حجم الملفات إلى {{size}}.",
+    "empty": "هذا الملف فارغ.",
+    "failed": "لم يتم إرسال الملف: {{message}}"
+  },
+  "nothingToDownload": "لا توجد رسائل لتنزيلها بعد.",
+  "transcript": {
+    "title": "الدردشة · {{room}} · {{date}}",
+    "joined": "انضم {{name}}",
+    "left": "غادر {{name}}",
+    "private": "{{from}} → {{to}} (خاصة)"
+  }
+}

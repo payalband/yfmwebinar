@@ -1,0 +1,33 @@
+{
+  "description": "MiroTalk LK - LiveKit पर चलने वाली सरल और सुरक्षित वीडियो मीटिंग।",
+  "close": "बंद करें",
+  "cancel": "रद्द करें",
+  "confirm": "पुष्टि करें",
+  "dismiss": "खारिज करें",
+  "optional": "(वैकल्पिक)",
+  "you": "आप",
+  "youTag": "(आप)",
+  "host": "होस्ट",
+  "cohost": "को-होस्ट",
+  "attendee": "दर्शक",
+  "participant": "प्रतिभागी",
+  "language": "भाषा",
+  "theme": {
+    "toLight": "लाइट थीम पर जाएं",
+    "toDark": "डार्क थीम पर जाएं"
+  },
+  "camera": {
+    "off": "कैमरा बंद है",
+    "switch": "कैमरा बदलें"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} और {{count, number}} अन्य",
+    "andOthers_other": "{{first}}, {{second}} और {{count, number}} अन्य"
+  },
+  "offline": {
+    "title": "आप ऑफ़लाइन हैं",
+    "message": "अपना इंटरनेट कनेक्शन जांचें। ऑनलाइन होते ही पेज फिर से लोड हो जाएगा।",
+    "retry": "फिर से कोशिश करें"
+  }
+}

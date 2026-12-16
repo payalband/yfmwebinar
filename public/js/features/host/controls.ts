@@ -1,0 +1,187 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// The host controls on people: on their tiles, on their row in the People panel and in its "More options" menu, and
+// the panel's "More actions" menu (moderation settings, the attendance report, remove everyone). Shown to hosts and co-hosts only.
+import { ROLES, isModerator } from '../../../../shared/constants.ts';
+import type { Participant } from '../../infrastructure/livekit/index.ts';
+import { child, currentElement, els, targetElement } from '../../common/dom.ts';
+import { downloadAttendance } from '../attendance/index.ts';
+import { openModerationDialog } from '../moderation/index.ts';
+import { state } from '../../core/state.ts';
+import { activeRoomSpotlight, extendTiles } from '../tiles/index.ts';
+import type { TileHooks } from '../tiles/index.ts';
+import { addPersonMenuItem, extendPeople, onPeopleToggled, setPersonAction } from '../people/index.ts';
+import type { PersonRowHooks } from '../people/index.ts';
+import type { FeatureHooks } from '../../core/lifecycle.ts';
+import { MENU_GAP, closeOnClickOutside, onMenuKeydown } from '../../common/ui/menu.ts';
+import { displayName, isAttendee, roleOf } from '../../common/utils.ts';
+import {
+    canRemove,
+    kickAll,
+    kickParticipant,
+    lowerParticipantHand,
+    muteParticipant,
+    setCohost,
+    setStage,
+    spotlightForEveryone,
+    stopParticipantVideo,
+    transferHost,
+} from './participant-actions.ts';
+
+// ---------- "More actions" menu next to Mute all / Stop all video ----------
+
+// data-action of a menu item -> what it does. Add an item to #people-more-menu and an entry here.
+const moreActions: Record<string, () => unknown> = {
+    moderation: openModerationDialog,
+    attendance: downloadAttendance,
+    'kick-all': kickAll,
+};
+
+export function closePeopleMoreMenu({ focus = false }: { focus?: boolean } = {}): void {
+    if (els.peopleMoreMenu.hidden) return;
+    els.peopleMoreMenu.hidden = true;
+    els.btnPeopleMore.setAttribute('aria-expanded', 'false');
+    if (focus) els.btnPeopleMore.focus();
+}
+
+// Opens below the button, kept inside the People panel.
+function togglePeopleMoreMenu(): void {
+    const menu = els.peopleMoreMenu;
+    if (!menu.hidden) return closePeopleMoreMenu();
+    menu.hidden = false;
+    els.btnPeopleMore.setAttribute('aria-expanded', 'true');
+    const panel = els.peoplePanel.getBoundingClientRect();
+    const anchor = els.btnPeopleMore.getBoundingClientRect();
+    menu.style.top = `${anchor.bottom + MENU_GAP - panel.top}px`;
+    const left = Math.min(anchor.left - panel.left, panel.width - menu.offsetWidth - MENU_GAP);
+    menu.style.left = `${Math.max(left, MENU_GAP)}px`;
+    menu.querySelector<HTMLElement>('button:not([hidden])')?.focus();
+}
+
+function onPeopleMoreAction(e: MouseEvent): void {
+    const name = targetElement(e)?.closest<HTMLElement>('button[data-action]')?.dataset.action;
+    const action = name === undefined ? undefined : moreActions[name];
+    if (!action) return;
+    closePeopleMoreMenu({ focus: true });
+    action();
+}
+
+// The host controls on the tiles (shown to hosts and co-hosts only, see .room.is-host): the spotlight for everyone,
+// and on other people's camera tiles mute, camera off and remove.
+const tileControls: FeatureHooks<TileHooks> = {
+    onTileCreated: ({ el, identity, type, local }) => {
+        child(el, '.spotlight-btn').addEventListener('click', (e) => {
+            const spot = activeRoomSpotlight();
+            const on = spot?.identity === identity && spot.type === type;
+            void spotlightForEveryone(on ? null : identity, type, currentElement<HTMLButtonElement>(e));
+        });
+        if (type !== 'camera' || local) {
+            child(el, '.host-actions').remove();
+            return;
+        }
+        child(el, '.host-mute').addEventListener(
+            'click',
+            (e) => void muteParticipant(identity, currentElement<HTMLButtonElement>(e)),
+        );
+        child(el, '.host-camera-off').addEventListener(
+            'click',
+            (e) => void stopParticipantVideo(identity, currentElement<HTMLButtonElement>(e)),
+        );
+        child(el, '.host-kick').addEventListener(
+            'click',
+            (e) => void kickParticipant(identity, currentElement<HTMLButtonElement>(e)),
+        );
+    },
+    onTileRendered: ({ el }, p) => {
+        const kick = el.querySelector<HTMLElement>('.host-kick');
+        if (kick) kick.hidden = !canRemove(p);
+    },
+    // Mute shows while their microphone is on, camera off while their camera is.
+    onTileMediaChanged: ({ el }, { microphone, camera }) => {
+        const mute = el.querySelector<HTMLElement>('.host-mute');
+        if (mute) mute.hidden = !microphone;
+        const cameraOff = el.querySelector<HTMLElement>('.host-camera-off');
+        if (cameraOff) cameraOff.hidden = !camera;
+    },
+};
+
+// ---------- A person's row in the People panel ----------
+
+// Mute and camera off cover the person's microphone / camera status while it's on; the "Hand raised" tag lowers
+// someone else's hand (your own is the hand feature's).
+const personControls: FeatureHooks<PersonRowHooks> = {
+    onRowCreated: (row, identity) => {
+        child(row, '.person-mute').addEventListener(
+            'click',
+            (e) => void muteParticipant(identity, currentElement<HTMLButtonElement>(e)),
+        );
+        child(row, '.person-camera-off').addEventListener(
+            'click',
+            (e) => void stopParticipantVideo(identity, currentElement<HTMLButtonElement>(e)),
+        );
+        child(row, '.hand-tag').addEventListener('click', (e) => {
+            if (identity !== state.room?.localParticipant.identity) {
+                void lowerParticipantHand(identity, currentElement<HTMLButtonElement>(e));
+            }
+        });
+    },
+    onRowUpdated: (row, p) => {
+        const name = displayName(p);
+        const canModerate = state.isModerator && !p.isLocal;
+        setPersonAction(child(row, '.person-mute'), canModerate && p.isMicrophoneEnabled, 'people:row.mute', { name });
+        setPersonAction(child(row, '.person-camera-off'), canModerate && p.isCameraEnabled, 'people:row.cameraOff', {
+            name,
+        });
+    },
+};
+
+// ---------- A person's "More options" menu: spotlight, stage, co-host, make host, remove ----------
+
+// Whether `p`'s camera is in the spotlight for everyone.
+const isSpotlit = (p: Participant): boolean => activeRoomSpotlight()?.identity === p.identity;
+const canChangeRole = (p: Participant): boolean => state.isHost && roleOf(p) !== ROLES.HOST;
+
+function addPersonMenuItems(): void {
+    addPersonMenuItem({
+        action: 'spotlight',
+        // Attendees have no tile to put in the spotlight.
+        isVisible: (p) => state.isModerator && !isAttendee(p),
+        label: (p) => `people:menu.${isSpotlit(p) ? 'removeSpotlight' : 'spotlight'}`,
+        run: (p, btn) => spotlightForEveryone(isSpotlit(p) ? null : p.identity, 'camera', btn),
+    });
+    addPersonMenuItem({
+        action: 'stage',
+        // Webinar mode: attendees can be brought on stage; anyone else on stage but hosts can go back to the audience.
+        isVisible: (p) => state.isModerator && (isAttendee(p) || (state.webinar && !isModerator(roleOf(p)))),
+        label: (p) => `people:menu.${isAttendee(p) ? 'inviteToStage' : 'moveToAudience'}`,
+        run: (p, btn) => setStage(p.identity, isAttendee(p), btn),
+    });
+    addPersonMenuItem({
+        action: 'cohost',
+        isVisible: canChangeRole,
+        label: (p) => `people:menu.${roleOf(p) === ROLES.COHOST ? 'removeCohost' : 'makeCohost'}`,
+        run: (p, btn) => setCohost(p.identity, roleOf(p) !== ROLES.COHOST, btn),
+    });
+    addPersonMenuItem({ action: 'host', isVisible: canChangeRole, run: (p, btn) => transferHost(p.identity, btn) });
+    addPersonMenuItem({
+        action: 'remove',
+        isVisible: (p) => state.isModerator && canRemove(p),
+        run: (p, btn) => kickParticipant(p.identity, btn),
+    });
+}
+
+export function initHostControls(): void {
+    extendTiles('host controls', tileControls);
+    extendPeople('host controls', personControls);
+    addPersonMenuItems();
+    onPeopleToggled((open) => {
+        if (!open) closePeopleMoreMenu();
+    });
+    els.btnPeopleMore.addEventListener('click', togglePeopleMoreMenu);
+    els.peopleMoreMenu.addEventListener('click', onPeopleMoreAction);
+    els.peopleMoreMenu.addEventListener('keydown', (e) => onMenuKeydown(e, els.peopleMoreMenu, closePeopleMoreMenu));
+    closeOnClickOutside(
+        () => [els.peopleMoreMenu, els.btnPeopleMore],
+        () => !els.peopleMoreMenu.hidden,
+        () => closePeopleMoreMenu(),
+    );
+}

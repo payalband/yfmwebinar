@@ -1,0 +1,90 @@
+{
+  "title": "Pengaturan",
+  "close": "Tutup pengaturan",
+  "done": "Selesai",
+  "deviceSettings": "Pengaturan perangkat",
+  "sections": {
+    "video": "Video",
+    "audio": "Audio",
+    "dataSaver": "Penghemat data",
+    "general": "Umum"
+  },
+  "camera": {
+    "label": "Kamera",
+    "loading": "Memuat kamera...",
+    "none": "Tidak ada kamera"
+  },
+  "microphone": {
+    "label": "Mikrofon"
+  },
+  "speaker": {
+    "label": "Speaker",
+    "test": "Uji",
+    "testTitle": "Putar suara uji",
+    "testFailed": "Tidak dapat memutar suara uji: {{message}}",
+    "unsupported": "Browser ini tidak mendukung pemilihan speaker. Audio diputar melalui output default sistem."
+  },
+  "devices": {
+    "loading": "Memuat perangkat...",
+    "blocked": "Izinkan akses untuk memilih",
+    "blocked_camera": "Izinkan akses kamera untuk memilih",
+    "blocked_microphone": "Izinkan akses mikrofon untuk memilih",
+    "blocked_speaker": "Izinkan akses speaker untuk memilih",
+    "none": "Perangkat tidak ditemukan",
+    "none_camera": "Kamera tidak ditemukan",
+    "none_microphone": "Mikrofon tidak ditemukan",
+    "none_speaker": "Speaker tidak ditemukan",
+    "numbered": "Perangkat {{number}}",
+    "numbered_camera": "Kamera {{number}}",
+    "numbered_microphone": "Mikrofon {{number}}",
+    "numbered_speaker": "Speaker {{number}}"
+  },
+  "background": {
+    "label": "Latar belakang",
+    "hint": "Nyalakan kamera untuk melihat pratinjau latar belakang.",
+    "none": "Tidak ada",
+    "blur": "Buram",
+    "upload": "Unggah",
+    "uploadTitle": "Unggah gambar (JPG, PNG, atau WebP, hingga {{size}}, maks. {{max, number}})",
+    "uploadFailed": "Tidak dapat mengunggah gambar.",
+    "defaultName": "Latar belakang saya",
+    "delete": "Hapus latar belakang",
+    "deleteName": "Hapus {{name}}",
+    "deleteTitle": "Hapus latar belakang?",
+    "deleteMessage": "Gambar ini akan dihapus dari browser ini.",
+    "deleteConfirm": "Hapus",
+    "deleteFailed": "Tidak dapat menghapus latar belakang.",
+    "images": {
+      "snowy-forest": "Hutan bersalju",
+      "modern-office": "Kantor modern",
+      "bookshelf": "Rak buku",
+      "beach": "Pantai",
+      "mountain-lake": "Danau pegunungan",
+      "abstract-waves": "Gelombang abstrak",
+      "living-room": "Ruang tamu",
+      "cafe": "Kafe",
+      "minimal-wall": "Dinding minimalis",
+      "city-skyline": "Cakrawala kota",
+      "soft-gradient": "Gradasi lembut",
+      "dark-studio": "Studio gelap"
+    }
+  },
+  "denoise": {
+    "title": "Peredam bising",
+    "text": "AI menghapus kebisingan latar dari mikrofon Anda"
+  },
+  "sounds": {
+    "title": "Notifikasi suara",
+    "text": "Bunyi untuk pesan chat, tangan terangkat, permintaan bergabung, dan orang yang bergabung atau keluar"
+  },
+  "dataSaver": {
+    "video": "Video dari orang lain",
+    "videoHigh": "Kualitas terbaik",
+    "videoLow": "Kualitas rendah",
+    "videoOff": "Mati",
+    "videoHint": "Memakai lebih sedikit data pada koneksi lambat atau terbatas. Berbagi layar selalu ditampilkan.",
+    "selfView": "Sembunyikan video saya sendiri",
+    "selfViewText": "Orang lain tetap melihat Anda; hanya ubin Anda sendiri yang tidak menampilkannya"
+  },
+  "permissionBlocked": "Akses kamera atau mikrofon diblokir. Izinkan di pengaturan situs browser Anda (ikon di bilah alamat), lalu buka kembali Pengaturan."
+}

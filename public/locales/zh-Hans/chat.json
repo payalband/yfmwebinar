@@ -1,0 +1,61 @@
+{
+  "title": "聊天",
+  "titleUnread_other": "聊天（{{count, number}} 条未读消息）",
+  "download": "下载聊天记录",
+  "close": "关闭聊天",
+  "everyone": "所有人",
+  "message": "消息",
+  "send": "发送",
+  "placeholder": {
+    "everyone": "发送消息给所有人…",
+    "private": "私聊 {{name}}…",
+    "off": "主持人已关闭聊天",
+    "left": "{{name}} 已离开会议",
+    "privateOff": "主持人已关闭私聊"
+  },
+  "attach": {
+    "everyone": "发送文件给所有人",
+    "private": "发送文件给 {{name}}"
+  },
+  "empty": "暂无消息，打个招呼吧！",
+  "private": "私聊",
+  "replyPrivately": "私聊回复 {{name}}",
+  "dm": {
+    "searchLabel": "搜索要私聊的人",
+    "back": "所有私聊",
+    "empty": "只有你和 {{name}} 能看到这里的消息。",
+    "left": "已离开会议",
+    "you": "我：{{text}}",
+    "nobody": "还没有其他人。"
+  },
+  "emoji": {
+    "open": "插入表情",
+    "title": "表情"
+  },
+  "presence": {
+    "joined": "{{names}} 加入了会议",
+    "left": "{{names}} 离开了会议"
+  },
+  "notify": {
+    "message": "{{name}}：{{text}}",
+    "message_private": "{{name}}（私聊）：{{text}}",
+    "file": "{{name}}：{{file}}",
+    "file_private": "{{name}}（私聊）：{{file}}"
+  },
+  "notSent": "消息发送失败：{{message}}",
+  "file": {
+    "download": "下载 {{name}}",
+    "sending": "正在发送… {{percent}}",
+    "notSent": "发送失败",
+    "tooLarge": "文件大小不能超过 {{size}}。",
+    "empty": "该文件为空。",
+    "failed": "文件发送失败：{{message}}"
+  },
+  "nothingToDownload": "暂无可下载的消息。",
+  "transcript": {
+    "title": "聊天记录 · {{room}} · {{date}}",
+    "joined": "{{name}} 加入了会议",
+    "left": "{{name}} 离开了会议",
+    "private": "{{from}} → {{to}}（私聊）"
+  }
+}

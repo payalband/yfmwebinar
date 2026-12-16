@@ -1,0 +1,32 @@
+{
+  "description": "MiroTalk LK - rapat video yang sederhana dan aman, didukung oleh LiveKit.",
+  "close": "Tutup",
+  "cancel": "Batal",
+  "confirm": "Konfirmasi",
+  "dismiss": "Abaikan",
+  "optional": "(opsional)",
+  "you": "Anda",
+  "youTag": "(Anda)",
+  "host": "Host",
+  "cohost": "Co-host",
+  "attendee": "Penonton",
+  "participant": "Peserta",
+  "language": "Bahasa",
+  "theme": {
+    "toLight": "Beralih ke tema terang",
+    "toDark": "Beralih ke tema gelap"
+  },
+  "camera": {
+    "off": "Kamera mati",
+    "switch": "Ganti kamera"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_other": "{{first}}, {{second}}, dan {{count, number}} lainnya"
+  },
+  "offline": {
+    "title": "Anda sedang offline",
+    "message": "Periksa koneksi internet Anda. Halaman akan dimuat ulang saat Anda kembali online.",
+    "retry": "Coba lagi"
+  }
+}

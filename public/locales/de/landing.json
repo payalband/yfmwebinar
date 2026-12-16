@@ -1,0 +1,125 @@
+{
+  "title": "MiroTalk LK – Einfache, sichere Videobesprechungen",
+  "description": "Kostenlose Open-Source-Videobesprechungen im Browser, mit LiveKit. Ohne Registrierung, mit Ende-zu-Ende-Verschlüsselung, Aufzeichnung, Live-Untertiteln und mehr.",
+  "skip": "Zum Inhalt springen",
+  "nav": {
+    "label": "Bereiche",
+    "features": "Funktionen",
+    "how": "So funktioniert’s",
+    "selfHost": "Selbst hosten",
+    "faq": "FAQ",
+    "start": "Besprechung starten"
+  },
+  "hero": {
+    "badge": "Open Source · Basiert auf LiveKit",
+    "title": "Videobesprechungen",
+    "titleAccent": "einfach und sicher",
+    "lead": "HD-Video, Bildschirmfreigabe, Chat und ein gemeinsames Whiteboard – direkt im Browser. Ohne Registrierung, ohne Installation.",
+    "start": "Besprechung starten",
+    "codeLabel": "Besprechungsname oder Einladungslink",
+    "codePlaceholder": "Besprechungsname oder Link eingeben",
+    "join": "Beitreten",
+    "codeInvalid": "Geben Sie einen Besprechungsnamen (Buchstaben, Zahlen, - und _) oder einen Einladungslink dieser Website ein.",
+    "noSignup": "Ohne Registrierung",
+    "browser": "Läuft in jedem modernen Browser",
+    "e2ee": "Optionale Ende-zu-Ende-Verschlüsselung",
+    "screenshot": "Eine Besprechung mit sechs Personen in der Rasteransicht"
+  },
+  "features": {
+    "title": "Alles, was eine Besprechung braucht",
+    "lead": "Basiert auf dem Medienserver von LiveKit – damit Gespräche flüssig laufen, vom Zweiergespräch bis zum vollen Webinar.",
+    "video": {
+      "title": "HD-Video und Bildschirmfreigabe",
+      "text": "Video, das sich jeder Verbindung anpasst, Bildschirmfreigabe mit Ton und Zeichnen auf geteilten Bildschirmen."
+    },
+    "chat": {
+      "title": "Chat und Dateien",
+      "text": "Gruppen- und Privatnachrichten, Dateifreigabe, Emoji-Reaktionen und gehobene Hände."
+    },
+    "whiteboard": {
+      "title": "Gemeinsames Whiteboard",
+      "text": "Skizzieren Sie Ideen gemeinsam auf einem Whiteboard, auf dem alle zeichnen können."
+    },
+    "e2ee": {
+      "title": "Ende-zu-Ende-Verschlüsselung",
+      "text": "Vor dem Beitreten einschalten: Der Schlüssel steckt nur im Einladungslink, sodass nicht einmal der Server die Besprechung sehen oder hören kann."
+    },
+    "recording": {
+      "title": "Aufnahme und Livestreaming",
+      "text": "Nehmen Sie auf dem Server oder im Browser auf oder streamen Sie live auf YouTube, Twitch, Facebook oder jeden RTMP-Server."
+    },
+    "captions": {
+      "title": "Live-Untertitel",
+      "text": "Untertitel in Echtzeit, mit selbst gehostetem Whisper oder einem Spracherkennungsdienst in der Cloud."
+    },
+    "host": {
+      "title": "Host-Steuerung",
+      "text": "Warteraum, Raumpasswörter, Co-Hosts, Moderation und Hervorheben für alle."
+    },
+    "webinar": {
+      "title": "Webinar-Modus",
+      "text": "Zuschauer sehen und hören zu; der Host holt sie auf die Bühne, wenn sie an der Reihe sind."
+    },
+    "everywhere": {
+      "title": "Für alle, überall",
+      "text": "19 Sprachen, helles und dunkles Design, Unterstützung für Screenreader und eine App, die Sie auf Computer und Smartphone installieren können."
+    }
+  },
+  "how": {
+    "title": "In drei Schritten zur Besprechung",
+    "start": {
+      "title": "Besprechung starten",
+      "text": "Geben Sie ihr einen Namen oder übernehmen Sie unseren Vorschlag."
+    },
+    "check": {
+      "title": "Kamera und Mikrofon prüfen",
+      "text": "Vor dem Beitreten sehen Sie Ihre Vorschau und können Ihre Verbindung testen."
+    },
+    "invite": {
+      "title": "Personen einladen",
+      "text": "Teilen Sie den Link oder seinen QR-Code oder tragen Sie die Besprechung in einen Kalender ein."
+    }
+  },
+  "selfHost": {
+    "title": "Selbst hosten",
+    "lead": "Betreiben Sie MiroTalk LK mit Docker auf Ihren eigenen Servern, neben Ihrem eigenen LiveKit-Server. Ihre Besprechungen, Ihre Daten, Ihre Marke.",
+    "docker": "Docker-Setups mit TURN und optionaler horizontaler Skalierung",
+    "auth": "Host-Anmeldung per Passwort oder Single Sign-on (OIDC)",
+    "ops": "Webhooks, Prometheus-Metriken und Fehlerverfolgung",
+    "license": "Open Source unter der AGPL-3.0-Lizenz",
+    "github": "Auf GitHub ansehen",
+    "docs": "Dokumentation lesen"
+  },
+  "faq": {
+    "title": "Häufig gestellte Fragen",
+    "free": {
+      "q": "Ist es kostenlos?",
+      "a": "Ja. MiroTalk LK ist freie Open-Source-Software unter der AGPL-3.0-Lizenz."
+    },
+    "account": {
+      "q": "Brauche ich ein Konto?",
+      "a": "Nein. Geben Sie Ihren Namen ein und treten Sie bei. Eine Website kann von Hosts verlangen, sich vor dem Start einer Besprechung anzumelden; Gäste brauchen nie ein Konto."
+    },
+    "privacy": {
+      "q": "Wie privat sind meine Besprechungen?",
+      "a": "Audio, Video und Chat werden verschlüsselt übertragen, und nichts wird aufgezeichnet, solange kein Host eine Aufnahme startet. Mit Ende-zu-Ende-Verschlüsselung können nur Personen mit dem Einladungslink die Besprechung sehen und hören."
+    },
+    "devices": {
+      "q": "Welche Geräte und Browser werden unterstützt?",
+      "a": "Aktuelle Versionen von Chrome, Edge, Firefox und Safari auf Computern, Tablets und Smartphones. Sie können es auch als App installieren."
+    },
+    "selfHost": {
+      "q": "Kann ich es auf meinem eigenen Server betreiben?",
+      "a": "Ja. Sie brauchen nur Docker und einen LiveKit-Server; die Dokumentation führt Sie Schritt für Schritt durch die Einrichtung."
+    }
+  },
+  "cta": {
+    "title": "Bereit für Ihre Besprechung?",
+    "text": "Starten Sie jetzt eine Besprechung und teilen Sie den Link. Das dauert nur ein paar Sekunden."
+  },
+  "footer": {
+    "poweredBy": "Bereitgestellt von",
+    "sourceCode": "Quellcode",
+    "docs": "Dokumentation"
+  }
+}

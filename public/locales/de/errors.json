@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Anfrage fehlgeschlagen (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Gerätezugriff verweigert. Prüfen Sie Ihre Browsereinstellungen.",
+    "notAllowed_camera": "Kamerazugriff verweigert. Prüfen Sie Ihre Browsereinstellungen.",
+    "notAllowed_microphone": "Mikrofonzugriff verweigert. Prüfen Sie Ihre Browsereinstellungen.",
+    "notAllowed_speaker": "Lautsprecherzugriff verweigert. Prüfen Sie Ihre Browsereinstellungen.",
+    "notFound": "Kein Gerät gefunden.",
+    "notFound_camera": "Keine Kamera gefunden.",
+    "notFound_microphone": "Kein Mikrofon gefunden.",
+    "notFound_speaker": "Kein Lautsprecher gefunden.",
+    "notReadable": "Das Gerät wird von einer anderen Anwendung verwendet.",
+    "notReadable_camera": "Die Kamera wird von einer anderen Anwendung verwendet.",
+    "notReadable_microphone": "Das Mikrofon wird von einer anderen Anwendung verwendet.",
+    "notReadable_speaker": "Der Lautsprecher wird von einer anderen Anwendung verwendet.",
+    "failed": "Gerätefehler: {{message}}",
+    "failed_camera": "Kamerafehler: {{message}}",
+    "failed_microphone": "Mikrofonfehler: {{message}}",
+    "failed_speaker": "Lautsprecherfehler: {{message}}"
+  },
+  "join": {
+    "mediaServer": "Der Medienserver (LiveKit) ist nicht erreichbar. Stellen Sie sicher, dass er läuft und LIVEKIT_URL korrekt ist.",
+    "network": "Netzwerkfehler. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "failed": "Verbindung nicht möglich. Bitte versuchen Sie es erneut."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Sie können bis zu {{max, number}} hochgeladene Hintergründe speichern.",
+    "badType": "Bitte wählen Sie ein JPG-, PNG- oder WebP-Bild.",
+    "tooLarge": "Das Bild muss kleiner als {{size}} sein.",
+    "unreadable": "Das Bild konnte nicht gelesen werden.",
+    "storageFull": "Das Bild konnte nicht gespeichert werden. Der Speicher Ihres Browsers ist möglicherweise voll oder deaktiviert.",
+    "noBackend": "Virtuelle Hintergründe werden auf diesem Gerät nicht unterstützt.",
+    "backgroundLoad": "Das Hintergrundbild konnte nicht geladen werden.",
+    "videoStopped": "Virtueller Hintergrund beendet. Ihre Kamera wird ohne Hintergrund angezeigt.",
+    "denoiseUnavailable": "Rauschunterdrückung ist derzeit nicht verfügbar. Ihr Mikrofon wird unverändert übertragen.",
+    "applyBackground": "Der Hintergrundeffekt konnte nicht angewendet werden.",
+    "applyDenoise": "Die Rauschunterdrückung konnte nicht angewendet werden."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Sohbet",
+  "titleUnread_one": "Sohbet ({{count, number}} okunmamış mesaj)",
+  "titleUnread_other": "Sohbet ({{count, number}} okunmamış mesaj)",
+  "download": "Sohbeti indir",
+  "close": "Sohbeti kapat",
+  "everyone": "Herkes",
+  "message": "Mesaj",
+  "send": "Gönder",
+  "placeholder": {
+    "everyone": "Herkese mesaj gönderin...",
+    "private": "Özel mesaj: {{name}}...",
+    "off": "Toplantı sahibi sohbeti kapattı",
+    "left": "{{name}} toplantıdan ayrıldı",
+    "privateOff": "Toplantı sahibi özel mesajları kapattı"
+  },
+  "attach": {
+    "everyone": "Herkese dosya gönder",
+    "private": "Dosya gönder: {{name}}"
+  },
+  "empty": "Henüz mesaj yok. Merhaba deyin!",
+  "private": "Özel",
+  "replyPrivately": "Özel yanıtla: {{name}}",
+  "dm": {
+    "searchLabel": "Özel mesaj göndermek için kişi arayın",
+    "back": "Tüm özel sohbetler",
+    "empty": "Buradaki mesajları yalnızca siz ve {{name}} görebilir.",
+    "left": "Toplantıdan ayrıldı",
+    "you": "Siz: {{text}}",
+    "nobody": "Henüz burada başka kimse yok."
+  },
+  "emoji": {
+    "open": "Emoji ekle",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "Katıldı: {{names}}",
+    "left": "Ayrıldı: {{names}}"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (özel): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (özel): {{file}}"
+  },
+  "notSent": "Mesaj gönderilemedi: {{message}}",
+  "file": {
+    "download": "İndir: {{name}}",
+    "sending": "Gönderiliyor… {{percent}}",
+    "notSent": "Gönderilmedi",
+    "tooLarge": "Dosyalar en fazla {{size}} olabilir.",
+    "empty": "Bu dosya boş.",
+    "failed": "Dosya gönderilemedi: {{message}}"
+  },
+  "nothingToDownload": "Henüz indirilecek mesaj yok.",
+  "transcript": {
+    "title": "Sohbet · {{room}} · {{date}}",
+    "joined": "{{name}} katıldı",
+    "left": "{{name}} ayrıldı",
+    "private": "{{from}} → {{to}} (özel)"
+  }
+}

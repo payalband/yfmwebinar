@@ -1,0 +1,123 @@
+{
+  "tagline": "Eenvoudige, veilige videovergaderingen",
+  "home": "Naar de startpagina",
+  "toggleMic": "Microfoon aan/uit",
+  "toggleCam": "Camera aan/uit",
+  "toggleScreen": "Je scherm delen bij deelname",
+  "name": "Je naam",
+  "namePlaceholder": "bijv. Alex",
+  "room": "Ruimte",
+  "randomRoom": "Willekeurige ruimte maken",
+  "password": "Wachtwoord",
+  "passwordPlaceholder": "Vergrendel een nieuwe ruimte of neem deel aan een vergrendelde",
+  "e2ee": {
+    "label": "End-to-end-versleuteling",
+    "text": "Alleen mensen met de link kunnen een nieuwe vergadering zien en horen. Geen opname op de server of ondertiteling.",
+    "unsupported": "Deze browser kan niet deelnemen aan end-to-end versleutelde vergaderingen. Probeer een recente versie van Chrome, Edge, Firefox of Safari.",
+    "keyMissing": "Deze vergadering is end-to-end versleuteld. Open de volledige uitnodigingslink, met de sleutel, om deel te nemen.",
+    "notEncrypted": "Deze vergadering is niet end-to-end versleuteld. Zet end-to-end-versleuteling uit om deel te nemen."
+  },
+  "security": {
+    "title": "Beveiligingsopties",
+    "hint": "Wachtwoord, end-to-end-versleuteling"
+  },
+  "join": "Deelnemen",
+  "schedule": "Inplannen voor later",
+  "install": {
+    "button": "Installeren",
+    "ios": "Tik op Deel en daarna op Zet op beginscherm om de app te installeren."
+  },
+  "joining": "Deelnemen...",
+  "poweredBy": "Mogelijk gemaakt door",
+  "sourceCode": "Broncode",
+  "wait": {
+    "host": "Wachten tot de host deelneemt aan deze vergadering. Je neemt automatisch deel.",
+    "knock": "Toegang gevraagd… Je neemt deel zodra de host je binnenlaat."
+  },
+  "nameRequired": "Voer je naam in.",
+  "roomInvalid": "De ruimtenaam mag alleen letters, cijfers, \"-\" en \"_\" bevatten (max. {{max}}).",
+  "passwordNotApplied": "Deze vergadering was al bezig, dus je wachtwoord is niet toegepast. Alleen de host kan hem vergrendelen.",
+  "preview": {
+    "permissionDenied": "Toegang tot camera geweigerd",
+    "unavailable": "Camera niet beschikbaar"
+  },
+  "auth": {
+    "signedInAs": "Ingelogd als {{user}}.",
+    "hostsOnly": "Alleen hosts kunnen nieuwe vergaderingen starten.",
+    "signIn": "Inloggen als host",
+    "signOut": "Uitloggen",
+    "signedIn": "Ingelogd als {{user}}",
+    "signedOut": "Uitgelogd",
+    "ssoFailed": "Single sign-on is mislukt. Probeer het opnieuw.",
+    "ssoNotAllowed": "Dit account mag geen vergaderingen hosten."
+  },
+  "login": {
+    "title": "Inloggen als host",
+    "hint": "Log in om nieuwe vergaderingen te starten. Gasten hebben geen account nodig.",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "submit": "Inloggen",
+    "missing": "Voer je gebruikersnaam en wachtwoord in.",
+    "sso": "Inloggen met {{provider}}",
+    "or": "of"
+  },
+  "netcheck": {
+    "open": "Test je verbinding",
+    "title": "Verbindingstest",
+    "intro": "Controleert hoe goed je de vergaderserver vanaf dit netwerk kunt bereiken. Dit duurt ongeveer 10 seconden.",
+    "checking": "Controleren…",
+    "measuring": "Meten…",
+    "again": "Opnieuw testen",
+    "report": {
+      "copy": "Diagnoserapport kopiëren",
+      "copied": "Diagnoserapport gekopieerd naar het klembord.",
+      "copyFailed": "Het diagnoserapport kon niet worden gekopieerd.",
+      "skipped": "Niet getest",
+      "missing": "Niet beschikbaar"
+    },
+    "server": {
+      "title": "Vergaderserver",
+      "ok": "Bereikbaar",
+      "failed": "Niet bereikbaar"
+    },
+    "media": {
+      "title": "Audio- en videoverbinding",
+      "ok": "Verbonden (transportprotocol onbekend)",
+      "udp": "Directe verbinding (UDP)",
+      "tcp": "Via TCP (UDP lijkt geblokkeerd)",
+      "relay": "Via de relayserver (TURN via {{protocol}})",
+      "relayUnknown": "Via de relayserver (TURN, protocol onbekend)",
+      "failed": "Kan geen verbinding maken"
+    },
+    "turn": {
+      "title": "Relayserver (TURN)",
+      "notNeeded": "Niet nodig",
+      "inUse": "In gebruik",
+      "ok": "Werkt",
+      "failed": "Geblokkeerd",
+      "blockedNotNeeded": "Geblokkeerd, maar niet nodig op dit netwerk",
+      "unavailable": "Niet ingesteld op deze server"
+    },
+    "quality": {
+      "title": "Verbindingskwaliteit",
+      "detail": "Upload {{upload}} · vertraging {{rtt}} · pakketverlies {{loss}}"
+    },
+    "verdict": {
+      "good": "Je bent helemaal klaar voor vergaderingen.",
+      "fair": "Je kunt deelnemen, maar de gesprekskwaliteit kan minder zijn.",
+      "poor": "Je verbinding kan moeite hebben tijdens een vergadering.",
+      "failed": "Je kunt vanaf dit netwerk nu niet deelnemen aan vergaderingen.",
+      "error": "De test kon niet worden uitgevoerd."
+    },
+    "hint": {
+      "server": "Je browser kan de vergaderserver niet bereiken. Controleer je internetverbinding: een firewall, proxy of VPN blokkeert hem mogelijk. Of probeer een ander netwerk.",
+      "blocked": "Je netwerk blokkeert de verbindingen die gesprekken nodig hebben, inclusief de relayserver. Probeer een ander netwerk (zoals de hotspot van je telefoon) of zet je VPN of proxy uit.",
+      "noTurn": "Je netwerk blokkeert de poorten die gesprekken nodig hebben, en deze server heeft geen relay (TURN) om dat te omzeilen. Probeer een ander netwerk, of vraag de beheerder van de server om TURN via TLS op poort 443 in te stellen.",
+      "tcp": "UDP is geblokkeerd op je netwerk, dus audio en video gaan via TCP. Gesprekken werken, maar kunnen haperen of bevriezen bij een zwakke verbinding. UDP-verkeer toestaan geeft de beste kwaliteit.",
+      "relay": "Directe verbindingen zijn geblokkeerd op je netwerk, dus audio en video gaan via de relayserver (TURN). Gesprekken werken, met iets meer vertraging.",
+      "upload": "Je uploadsnelheid is laag, dus anderen zien je video mogelijk in lagere kwaliteit. Sluit apps die het netwerk gebruiken, ga dichter bij je wifi-router zitten of zet je camera uit.",
+      "latency": "De vertraging naar de server is hoog, dus gesprekken kunnen traag aanvoelen. Een bekabelde verbinding of sterkere wifi helpt.",
+      "loss": "Er gaat onderweg wat data verloren, dus audio en video kunnen haperen. Een bekabelde verbinding of sterkere wifi helpt."
+    }
+  }
+}

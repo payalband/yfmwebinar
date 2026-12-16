@@ -1,0 +1,987 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* ---------- Settings (lobby dialog & room side panel) ---------- */
+
+.settings-dialog {
+    width: min(440px, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 20px 60px var(--shadow);
+}
+
+.settings-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+}
+
+.settings-form label > span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 18px;
+}
+
+.settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.settings-body label > span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.settings-section + .settings-section {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.settings-section h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.side-panel .settings-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px;
+}
+
+.settings-preview {
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+/* On wide screens the lobby's settings open on the right, like the room's side panel, so the lobby
+   preview stays in view (the card makes room for it); narrow screens keep the centred dialog. */
+@media (min-width: 901px) {
+    .drawer-dialog {
+        width: 380px;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        inset-block: 12px;
+        inset-inline: auto 12px;
+        border-radius: var(--radius);
+    }
+
+    .drawer-dialog[open] {
+        animation: drawer-in 0.2s ease-out;
+    }
+
+    [dir='rtl'] .drawer-dialog[open] {
+        animation-name: drawer-in-rtl;
+    }
+
+    .drawer-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.25);
+    }
+
+    .drawer-dialog .settings-form {
+        height: 100%;
+    }
+
+    .drawer-dialog .settings-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        margin-inline: -20px;
+        padding-inline: 20px;
+    }
+
+    body:has(#settings-dialog[open]) .lobby {
+        padding-inline-end: 408px;
+    }
+}
+
+@keyframes drawer-in {
+    from {
+        opacity: 0;
+        translate: 24px 0;
+    }
+}
+
+@keyframes drawer-in-rtl {
+    from {
+        opacity: 0;
+        translate: -24px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer-dialog[open],
+    [dir='rtl'] .drawer-dialog[open] {
+        animation: none;
+    }
+}
+
+/* ---------- Effects: background picker & noise suppression switch ---------- */
+
+.effect-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.effect-row .hint {
+    margin: 0;
+}
+
+.effect-label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Thumbnails big enough to tell apart: 3 per row in the lobby dialog and the side panel, more when it's wider. */
+.background-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bg-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 12px;
+    transition:
+        border-color 0.15s,
+        color 0.15s,
+        transform 0.05s;
+}
+
+.bg-option svg {
+    width: 22px;
+    height: 22px;
+}
+
+.bg-option img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bg-option:hover {
+    border-color: var(--muted);
+    color: var(--text);
+}
+
+.bg-option:active {
+    transform: scale(0.97);
+}
+
+.bg-option[aria-checked='true'] {
+    border-color: var(--primary);
+    color: var(--text);
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35);
+}
+
+.bg-option:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.bg-upload {
+    border-style: dashed;
+}
+
+.bg-item {
+    position: relative;
+    display: grid;
+}
+
+.bg-delete {
+    position: absolute;
+    top: 4px;
+    inset-inline-end: 4px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 10px;
+    line-height: 1;
+    opacity: 0.85;
+    transition:
+        background 0.15s,
+        opacity 0.15s;
+}
+
+.bg-delete svg {
+    width: 12px;
+    height: 12px;
+}
+
+.bg-delete:hover,
+.bg-delete:focus-visible {
+    background: var(--danger-fill);
+    opacity: 1;
+}
+
+.switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.settings-body .switch-row > .switch-text,
+.settings-form .switch-row > .switch-text,
+.join-form .switch-row > .switch-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.switch-text strong {
+    font-weight: 500;
+}
+
+.switch-text small {
+    font-size: 12px;
+}
+
+.switch-row input[type='checkbox'] {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--switch-off);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.switch-row input[type='checkbox']::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    inset-inline-start: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--switch-thumb);
+    transition: transform 0.15s;
+}
+
+.switch-row input[type='checkbox']:checked {
+    background: var(--primary);
+}
+
+.switch-row input[type='checkbox']:checked::after {
+    transform: translateX(18px);
+}
+
+[dir='rtl'] .switch-row input[type='checkbox']:checked::after {
+    transform: translateX(-18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-option,
+    .switch-row input[type='checkbox'],
+    .switch-row input[type='checkbox']::after {
+        transition: none;
+    }
+}
+
+.settings-header .ghost-btn {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    font-size: 14px;
+    border: 0;
+}
+
+.settings-header .ghost-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.test-btn {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.hint {
+    margin: -6px 0 0;
+    font-size: 13px;
+}
+
+.hint-top {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sso-btn {
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* "or" between single sign-on and the password form, with a line on each side. */
+.login-or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.login-or::before,
+.login-or::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--border);
+}
+
+.moderation-heading {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.switch-row:has(input:disabled) {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.text-btn {
+    font-size: 14px;
+}
+
+/* ---------- Confirm dialog ---------- */
+
+.confirm-dialog {
+    width: min(400px, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 70px var(--shadow);
+}
+
+.confirm-dialog[open] {
+    animation: confirm-in 0.18s ease-out;
+}
+
+.confirm-dialog::backdrop {
+    background: rgba(5, 6, 10, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.confirm-dialog[open]::backdrop {
+    animation: backdrop-in 0.18s ease-out;
+}
+
+.confirm-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 24px 22px;
+}
+
+.confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    color: var(--link);
+    background: rgba(99, 102, 241, 0.15);
+    box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.06);
+}
+
+.confirm-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.confirm-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.confirm-message {
+    margin: 0 0 24px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+}
+
+.confirm-actions button {
+    height: 44px;
+    padding: 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.confirm-dialog.danger .confirm-icon {
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.15);
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.06);
+}
+
+.confirm-dialog.danger #confirm-ok {
+    background: var(--danger-fill);
+    color: var(--on-danger);
+}
+
+.confirm-dialog.danger #confirm-ok:hover {
+    background: var(--danger-fill-hover);
+}
+
+/* Three choices stack vertically, primary action first */
+.confirm-dialog.has-alt .confirm-actions {
+    grid-template-columns: 1fr;
+}
+
+.confirm-dialog.has-alt #confirm-ok {
+    order: -2;
+}
+
+.confirm-dialog.has-alt #confirm-alt {
+    order: -1;
+}
+
+@keyframes confirm-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+    }
+}
+
+@keyframes backdrop-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirm-dialog[open],
+    .confirm-dialog[open]::backdrop {
+        animation: none;
+    }
+}
+
+/* ---------- Recording (host) ---------- */
+
+.recording-dialog {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+}
+
+.recording-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recording-section[hidden] {
+    display: none;
+}
+
+.choice-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.choice-group[hidden],
+.choice[hidden] {
+    display: none;
+}
+
+.choice-group legend {
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.choice:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--surface-2);
+}
+
+.choice:has(input:disabled) {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.choice input {
+    flex-shrink: 0;
+    width: auto;
+    margin: 3px 0 0;
+    accent-color: var(--primary);
+}
+
+/* More specific than `.settings-form label > span`, which styles the dialog's field captions. */
+.settings-form .choice > .choice-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.choice-text strong {
+    font-weight: 500;
+}
+
+.choice-text small {
+    font-size: 12px;
+}
+
+/* What the host should know about recording in their browser. */
+.recording-notice {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(234, 179, 8, 0.12);
+    color: var(--warning-text);
+    font-size: 13px;
+}
+
+.recording-now {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.recording-stats {
+    margin: 0;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.recording-progress {
+    width: 100%;
+    height: 6px;
+    accent-color: var(--primary);
+}
+
+.recording-progress[hidden] {
+    display: none;
+}
+
+.recording-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recording-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.recording-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.recording-item-name {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.recording-item-status {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.recording-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.recording-item-actions [hidden] {
+    display: none;
+}
+
+/* ---------- Invite people (room Invite button, "Your meeting's ready" card, lobby "Schedule for later") ---------- */
+
+.invite-dialog {
+    width: min(460px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.invite-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.invite-warning {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--warning-text);
+}
+
+.invite-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.invite-section h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.invite-cal-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.invite-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.invite-field-wide {
+    grid-column: 1 / -1;
+}
+
+.invite-dialog .invite-field > span {
+    margin: 0;
+    font-size: 12px;
+}
+
+.invite-dialog input,
+.invite-dialog select {
+    min-width: 0;
+    min-height: 40px;
+    padding-block: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.invite-dialog input {
+    padding-inline: 10px;
+}
+
+.invite-dialog input[aria-invalid='true'] {
+    border-color: var(--danger);
+}
+
+.invite-cal-when {
+    font-variant-numeric: tabular-nums;
+}
+
+.invite-cal-when.invalid {
+    color: var(--danger-text);
+}
+
+.invite-cal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.invite-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.invite-action:hover {
+    background: var(--surface-2);
+}
+
+.invite-action:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.invite-action svg {
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+}
+
+.invite-action.copied svg {
+    color: var(--success);
+}
+
+.invite-action[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.invite-email {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+.invite-email-row {
+    display: flex;
+    gap: 8px;
+}
+
+.invite-email-row input {
+    flex: 1;
+}
+
+.invite-email-row .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+.invite-email-row .primary-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.invite-dialog .error {
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+/* Mirror the send arrow in right-to-left languages. */
+[dir='rtl'] #invite-email-send svg {
+    transform: scaleX(-1);
+}
+
+@media (max-width: 360px) {
+    .invite-cal-fields,
+    .invite-cal-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Meeting feedback (after leaving) ---------- */
+
+/* The lobby behind (camera preview, Join button) is hidden, so the rating is all there is to look at. */
+#feedback-dialog[open] {
+    animation: confirm-in 0.18s ease-out;
+}
+
+#feedback-dialog::backdrop {
+    background: rgba(5, 6, 10, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#feedback-dialog[open]::backdrop {
+    animation: backdrop-in 0.18s ease-out;
+}
+
+.feedback-stars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* The radio button stays focusable and readable; the star is what's shown. */
+.feedback-star {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--border-strong);
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.feedback-star input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.feedback-star svg {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+/* The stars up to the one chosen, or up to the one under the pointer. */
+.feedback-star.on,
+.feedback-star:hover,
+.feedback-star:has(~ .feedback-star:hover) {
+    color: var(--hand-text);
+}
+
+/* Filled amber; the outline (--hand-text) keeps 3:1 against the surface in both themes. */
+.feedback-star.on svg {
+    fill: var(--hand);
+}
+
+.feedback-star:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.feedback-rating-text {
+    margin-inline-start: 8px;
+    font-size: 14px;
+}
+
+#feedback-comment {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 10px 14px;
+    width: 100%;
+    min-height: 80px;
+    resize: vertical;
+}
+
+#feedback-comment:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+#feedback-survey {
+    display: inline-flex;
+    align-items: center;
+    color: var(--link);
+    text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feedback-star {
+        transition: none;
+    }
+
+    #feedback-dialog[open],
+    #feedback-dialog[open]::backdrop {
+        animation: none;
+    }
+}

@@ -1,0 +1,125 @@
+{
+  "title": "MiroTalk LK - Rapat video yang sederhana dan aman",
+  "description": "Rapat video gratis dan open source di browser Anda, didukung oleh LiveKit. Tanpa daftar, dengan enkripsi end-to-end, rekaman, teks langsung, dan banyak lagi.",
+  "skip": "Langsung ke konten",
+  "nav": {
+    "label": "Bagian",
+    "features": "Fitur",
+    "how": "Cara kerja",
+    "selfHost": "Host sendiri",
+    "faq": "FAQ",
+    "start": "Mulai rapat"
+  },
+  "hero": {
+    "badge": "Open source · Didukung oleh LiveKit",
+    "title": "Rapat video",
+    "titleAccent": "yang sederhana dan aman",
+    "lead": "Video HD, berbagi layar, chat, dan papan tulis bersama, langsung di browser Anda. Tanpa daftar, tanpa instalasi.",
+    "start": "Mulai rapat",
+    "codeLabel": "Nama rapat atau tautan undangan",
+    "codePlaceholder": "Masukkan nama rapat atau tautan",
+    "join": "Gabung",
+    "codeInvalid": "Masukkan nama rapat (huruf, angka, - dan _) atau tautan undangan dari situs ini.",
+    "noSignup": "Tanpa daftar",
+    "browser": "Berfungsi di semua browser modern",
+    "e2ee": "Enkripsi end-to-end opsional",
+    "screenshot": "Rapat dengan enam orang dalam tampilan grid"
+  },
+  "features": {
+    "title": "Semua yang dibutuhkan sebuah rapat",
+    "lead": "Dibangun di atas server media LiveKit, sehingga panggilan tetap lancar dari dua orang hingga webinar penuh.",
+    "video": {
+      "title": "Video HD dan berbagi layar",
+      "text": "Video yang menyesuaikan dengan setiap koneksi, berbagi layar dengan suara, dan menggambar di layar yang dibagikan."
+    },
+    "chat": {
+      "title": "Chat dan file",
+      "text": "Pesan grup dan pribadi, berbagi file, reaksi emoji, dan angkat tangan."
+    },
+    "whiteboard": {
+      "title": "Papan tulis bersama",
+      "text": "Tuangkan ide bersama di papan tulis tempat semua orang bisa menggambar."
+    },
+    "e2ee": {
+      "title": "Enkripsi end-to-end",
+      "text": "Aktifkan sebelum bergabung: kuncinya hanya ada di tautan undangan, jadi server pun tidak dapat melihat atau mendengar rapat."
+    },
+    "recording": {
+      "title": "Rekaman dan siaran langsung",
+      "text": "Rekam di server atau di browser Anda, atau siarkan langsung ke YouTube, Twitch, Facebook, atau server RTMP apa pun."
+    },
+    "captions": {
+      "title": "Teks langsung",
+      "text": "Teks real-time, dengan Whisper yang di-host sendiri atau layanan speech-to-text di cloud."
+    },
+    "host": {
+      "title": "Kontrol host",
+      "text": "Ruang tunggu, kata sandi ruang, co-host, moderasi, dan sorotan untuk semua orang."
+    },
+    "webinar": {
+      "title": "Mode webinar",
+      "text": "Peserta menonton dan mendengarkan; host membawa mereka ke panggung saat giliran mereka tiba."
+    },
+    "everywhere": {
+      "title": "Untuk semua orang, di mana saja",
+      "text": "19 bahasa, tema gelap dan terang, dukungan pembaca layar, dan aplikasi yang bisa Anda instal di komputer dan ponsel."
+    }
+  },
+  "how": {
+    "title": "Bertemu dalam tiga langkah",
+    "start": {
+      "title": "Mulai rapat",
+      "text": "Beri nama, atau pakai nama yang disarankan untuk Anda."
+    },
+    "check": {
+      "title": "Periksa kamera dan mikrofon Anda",
+      "text": "Lihat pratinjau Anda dan uji koneksi sebelum bergabung."
+    },
+    "invite": {
+      "title": "Undang orang",
+      "text": "Bagikan tautan atau kode QR-nya, atau tambahkan rapat ke kalender."
+    }
+  },
+  "selfHost": {
+    "title": "Host sendiri",
+    "lead": "Jalankan MiroTalk LK di server Anda sendiri dengan Docker, berdampingan dengan server LiveKit Anda sendiri. Rapat Anda, data Anda, merek Anda.",
+    "docker": "Penyiapan Docker, dengan TURN dan penskalaan horizontal opsional",
+    "auth": "Login host dengan kata sandi atau single sign-on (OIDC)",
+    "ops": "Webhook, metrik Prometheus, dan pelacakan error",
+    "license": "Open source dengan lisensi AGPL-3.0",
+    "github": "Lihat di GitHub",
+    "docs": "Baca dokumentasi"
+  },
+  "faq": {
+    "title": "Pertanyaan yang sering diajukan",
+    "free": {
+      "q": "Apakah gratis?",
+      "a": "Ya. MiroTalk LK adalah perangkat lunak gratis dan open source dengan lisensi AGPL-3.0."
+    },
+    "account": {
+      "q": "Apakah saya perlu akun?",
+      "a": "Tidak. Masukkan nama Anda lalu bergabung. Sebuah situs mungkin meminta host untuk login sebelum memulai rapat; tamu tidak pernah memerlukan akun."
+    },
+    "privacy": {
+      "q": "Seberapa privat rapat saya?",
+      "a": "Audio, video, dan chat dienkripsi selama dikirim, dan tidak ada yang direkam kecuali host memulai rekaman. Dengan enkripsi end-to-end aktif, hanya orang yang memiliki tautan undangan yang dapat melihat dan mendengar rapat."
+    },
+    "devices": {
+      "q": "Perangkat dan browser apa saja yang didukung?",
+      "a": "Versi terbaru Chrome, Edge, Firefox, dan Safari, di komputer, tablet, dan ponsel. Anda juga bisa menginstalnya sebagai aplikasi."
+    },
+    "selfHost": {
+      "q": "Bisakah saya menjalankannya di server sendiri?",
+      "a": "Bisa. Yang Anda perlukan hanyalah Docker dan server LiveKit; dokumentasinya memandu Anda langkah demi langkah."
+    }
+  },
+  "cta": {
+    "title": "Siap bertemu?",
+    "text": "Mulai rapat sekarang dan bagikan tautannya. Hanya butuh beberapa detik."
+  },
+  "footer": {
+    "poweredBy": "Didukung oleh",
+    "sourceCode": "Kode sumber",
+    "docs": "Dokumentasi"
+  }
+}

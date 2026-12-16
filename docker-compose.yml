@@ -1,0 +1,225 @@
+services:
+    app:
+        build: .
+        image: mirotalk/lk:latest
+        container_name: mirotalk-lk
+        restart: unless-stopped
+        env_file: .env
+        environment:
+            NODE_ENV: production
+            LIVEKIT_API_URL: ${LIVEKIT_API_URL:-http://livekit:7880}
+        # Only reachable from this machine (the reverse proxy in front of it): Docker's published ports bypass
+        # host firewalls such as ufw. Set APP_BIND_ADDRESS=0.0.0.0 to reach the app directly from other machines.
+        ports:
+            - '${APP_BIND_ADDRESS:-127.0.0.1}:${PORT:-3030}:${PORT:-3030}'
+        # In-browser recordings uploaded by hosts (CLIENT_RECORDING_UPLOADS); must be writable by the app user.
+        volumes:
+            - ./recordings:/app/recordings
+            # Your logo for BRAND_LOGO=/brand/logo.svg (see .env.example).
+            # - ./brand:/app/public/brand:ro
+        depends_on:
+            - livekit
+
+    redis:
+        image: redis:7.4-alpine
+        container_name: mirotalk-lk-redis
+        restart: unless-stopped
+        command: redis-server --save '' --appendonly no
+
+    livekit:
+        image: livekit/livekit-server:v1.13.11
+        container_name: mirotalk-lk-livekit
+        restart: unless-stopped
+        # With TURN_DOMAIN set, the TURN server (the coturn service below, or one you already run) is added to
+        # livekit.yaml's `rtc:` settings, so LiveKit hands each participant short-lived credentials for it.
+        # docker-compose.livekit-turn.yml adds LiveKit's own TURN server (a `turn:` section), alone or beside it.
+        entrypoint: ['/bin/sh', '-c']
+        command:
+            - |
+                config=/etc/livekit.yaml
+                if [ -n "$$TURN_DOMAIN" ]; then
+                    sed '/^rtc:/r /etc/livekit-turn.yaml' /etc/livekit.yaml > /tmp/livekit.yaml
+                    config=/tmp/livekit.yaml
+                fi
+                if [ -f /etc/livekit-builtin-turn.yaml ]; then
+                    cat "$$config" /etc/livekit-builtin-turn.yaml > /tmp/livekit-builtin-turn.yaml
+                    config=/tmp/livekit-builtin-turn.yaml
+                fi
+                exec /livekit-server --config "$$config" --node-ip "$$LIVEKIT_NODE_IP"
+        environment:
+            LIVEKIT_KEYS: '${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}'
+            # Key that signs the webhooks LiveKit sends to the app (livekit.yaml `webhook:`).
+            LIVEKIT_WEBHOOK_API_KEY: ${LIVEKIT_API_KEY}
+            LIVEKIT_NODE_IP: ${LIVEKIT_NODE_IP:-127.0.0.1}
+            TURN_DOMAIN: ${TURN_DOMAIN:-}
+        volumes:
+            - ./livekit.yaml:/etc/livekit.yaml:ro
+        configs:
+            - source: livekit-turn
+              target: /etc/livekit-turn.yaml
+        depends_on:
+            - redis
+        ports:
+            - '7880:7880'
+            - '7881:7881'
+            - '7882:7882/udp'
+
+    # Recording and live streaming. Started only with `docker compose --profile recording up -d`; also set
+    # RECORDING_ENABLED=true and / or STREAMING_ENABLED=true (a live stream costs about as much as a recording).
+    # Local recordings land in ./recordings, which must be writable by the egress user (e.g. chmod 777 recordings).
+    # Each concurrent recording needs ~2-4 vCPUs (less with RECORDING_QUALITY=720p or audio). The CPU cap keeps a
+    # recording from starving live calls on the same server; raise EGRESS_CPUS on bigger machines.
+    egress:
+        image: livekit/egress:v1.15.0
+        container_name: mirotalk-lk-egress
+        restart: unless-stopped
+        profiles: [recording]
+        cpus: ${EGRESS_CPUS:-2}
+        environment:
+            EGRESS_CONFIG_BODY: |
+                api_key: ${LIVEKIT_API_KEY}
+                api_secret: ${LIVEKIT_API_SECRET}
+                ws_url: ws://livekit:7880
+                insecure: true
+                redis:
+                    address: redis:6379
+        volumes:
+            - ./recordings:/out
+        depends_on:
+            - livekit
+            - redis
+
+    # Live captions. Started only with `docker compose --profile captions up -d`; also set CAPTIONS_ENABLED=true.
+    # STT_PROVIDER picks the speech-to-text service: `whisper` (default) is the self-hosted Whisper server below
+    # (add `--profile whisper`) or any OpenAI-compatible endpoint in STT_BASE_URL; `openai` and `deepgram` are
+    # cloud services (set STT_API_KEY). It joins meetings over the Docker network like egress.
+    agent:
+        build: ./agent
+        image: mirotalk/lk-agent:latest
+        container_name: mirotalk-lk-agent
+        restart: unless-stopped
+        profiles: [captions]
+        # Only what the agent needs (taken from .env), not the app's other secrets (S3 keys, HOST_USERS...).
+        environment:
+            LIVEKIT_URL: ws://livekit:7880
+            LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+            LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+            CAPTIONS_AGENT_NAME: ${CAPTIONS_AGENT_NAME:-mirotalk-lk-captions}
+            CAPTIONS_IDLE_PROCESSES: ${CAPTIONS_IDLE_PROCESSES:-1}
+            STT_PROVIDER: ${STT_PROVIDER:-whisper}
+            STT_MODEL: ${STT_MODEL:-}
+            STT_LANGUAGE: ${STT_LANGUAGE:-en}
+            STT_API_KEY: ${STT_API_KEY:-}
+            STT_BASE_URL: ${STT_BASE_URL:-}
+            WHISPER_URL: ${WHISPER_URL:-}
+            WHISPER_INTERIM_S: ${WHISPER_INTERIM_S:-2}
+        depends_on:
+            - livekit
+
+    # Self-hosted Whisper (Speaches, OpenAI-compatible API), for STT_PROVIDER=whisper. Started with
+    # `--profile whisper`. On a CPU, keep to small models (the default Systran/faster-whisper-small) and expect
+    # ~1-2 s per caption line; for a GPU use WHISPER_IMAGE=ghcr.io/speaches-ai/speaches:0.8.3-cuda and give the
+    # container the GPU. The CPU cap keeps transcription from starving live calls on the same server.
+    whisper:
+        image: ${WHISPER_IMAGE:-ghcr.io/speaches-ai/speaches:0.8.3-cpu}
+        container_name: mirotalk-lk-whisper
+        restart: unless-stopped
+        profiles: [whisper]
+        cpus: ${WHISPER_CPUS:-2}
+        environment:
+            # Keep the model loaded, so the first caption after a quiet spell isn't slow.
+            STT_MODEL_TTL: -1
+            ENABLE_UI: 'false'
+            LOG_LEVEL: info
+        volumes:
+            - whisper-models:/home/ubuntu/.cache/huggingface/hub
+        healthcheck:
+            test: ['CMD', 'curl', '--fail', 'http://127.0.0.1:8000/health']
+            interval: 30s
+            timeout: 10s
+            start_period: 30s
+            retries: 3
+
+    # Downloads STT_MODEL into the whisper service (once; it's kept in the whisper-models volume) and exits.
+    whisper-model:
+        image: ${WHISPER_IMAGE:-ghcr.io/speaches-ai/speaches:0.8.3-cpu}
+        container_name: mirotalk-lk-whisper-model
+        profiles: [whisper]
+        restart: 'no'
+        entrypoint:
+            ['curl', '-fsS', '-X', 'POST', 'http://whisper:8000/v1/models/${STT_MODEL:-Systran/faster-whisper-small}']
+        depends_on:
+            whisper:
+                condition: service_healthy
+
+    # TURN relay for networks that block WebRTC's own ports (UDP 7882, TCP 7881): it reaches clients over
+    # 3478 (UDP/TCP) and TLS on 5349. Started only with `--profile turn`; also set TURN_DOMAIN and TURN_SECRET.
+    # It runs beside a reverse proxy on 80/443, so it reads the Let's Encrypt certificate for TURN_DOMAIN itself.
+    coturn:
+        image: coturn/coturn:4.19.2-alpine
+        container_name: mirotalk-lk-coturn
+        profiles: [turn]
+        restart: unless-stopped
+        # Host networking: a relay needs a wide range of ports, too many for Docker to publish.
+        network_mode: host
+        # Only root can read the Let's Encrypt private key.
+        user: root
+        command: ['-c', '/etc/coturn/turnserver.conf']
+        configs:
+            - source: turnserver
+              target: /etc/coturn/turnserver.conf
+        volumes:
+            - /etc/letsencrypt:/etc/letsencrypt:ro
+
+volumes:
+    whisper-models:
+
+configs:
+    # Inserted under livekit.yaml's `rtc:` when TURN_DOMAIN is set. With TURN_SECRET, LiveKit signs short-lived
+    # credentials (coturn's use-auth-secret); without it, an existing TURN server's TURN_USERNAME / TURN_PASSWORD.
+    livekit-turn:
+        content: |4
+                turn_servers:
+                    - host: '${TURN_DOMAIN:-}'
+                      port: ${TURN_PORT:-3478}
+                      protocol: udp
+                      secret: '${TURN_SECRET:-}'
+                      username: '${TURN_USERNAME:-}'
+                      credential: '${TURN_PASSWORD:-}'
+                    - host: '${TURN_DOMAIN:-}'
+                      port: ${TURN_PORT:-3478}
+                      protocol: tcp
+                      secret: '${TURN_SECRET:-}'
+                      username: '${TURN_USERNAME:-}'
+                      credential: '${TURN_PASSWORD:-}'
+                    - host: '${TURN_DOMAIN:-}'
+                      port: ${TURN_TLS_PORT:-5349}
+                      protocol: tls
+                      secret: '${TURN_SECRET:-}'
+                      username: '${TURN_USERNAME:-}'
+                      credential: '${TURN_PASSWORD:-}'
+
+    turnserver:
+        content: |
+            listening-port=${TURN_PORT:-3478}
+            tls-listening-port=${TURN_TLS_PORT:-5349}
+            relay-ip=${LIVEKIT_NODE_IP:-127.0.0.1}
+            external-ip=${LIVEKIT_NODE_IP:-127.0.0.1}
+            min-port=30000
+            max-port=40000
+            realm=${TURN_DOMAIN:-}
+            server-name=${TURN_DOMAIN:-}
+            fingerprint
+            use-auth-secret
+            static-auth-secret=${TURN_SECRET:-}
+            cert=/etc/letsencrypt/live/${TURN_DOMAIN:-}/fullchain.pem
+            pkey=/etc/letsencrypt/live/${TURN_DOMAIN:-}/privkey.pem
+            # Relay only to this server's LiveKit: an open relay would let anyone reach other hosts through it,
+            # including this machine's private network.
+            denied-peer-ip=0.0.0.0-255.255.255.255
+            denied-peer-ip=::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+            allowed-peer-ip=${LIVEKIT_NODE_IP:-127.0.0.1}
+            no-multicast-peers
+            no-tcp-relay
+            log-file=stdout
+            simple-log

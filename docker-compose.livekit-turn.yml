@@ -1,0 +1,31 @@
+# Optional add-on: LiveKit's own TURN server, instead of or beside coturn (TURN_DOMAIN). Off unless you add this
+# file, e.g. in .env: COMPOSE_FILE=docker-compose.yml:docker-compose.livekit-turn.yml (and LIVEKIT_TURN_DOMAIN).
+# See https://docs.mirotalk.com/mirotalk-lk/deployment/#turn
+#
+# It relays only to this LiveKit's media ports, so it can't be used to reach other hosts, and LiveKit gives each
+# participant short-lived credentials for it. TURN over UDP defaults to 443 (Nginx only uses TCP 443), which networks
+# that only allow web traffic often leave open; TURN over TLS reads the Let's Encrypt certificate for
+# LIVEKIT_TURN_DOMAIN, which must point at LIVEKIT_NODE_IP. Running beside the bundled coturn, which takes 5349,
+# set LIVEKIT_TURN_TLS_PORT to another port (e.g. 5350).
+services:
+    livekit:
+        ports:
+            - '${LIVEKIT_TURN_UDP_PORT:-443}:${LIVEKIT_TURN_UDP_PORT:-443}/udp'
+            - '${LIVEKIT_TURN_TLS_PORT:-5349}:${LIVEKIT_TURN_TLS_PORT:-5349}'
+        volumes:
+            - /etc/letsencrypt:/etc/letsencrypt:ro
+        configs:
+            - source: livekit-builtin-turn
+              target: /etc/livekit-builtin-turn.yaml
+
+configs:
+    # Appended to livekit.yaml by the livekit service's entrypoint (docker-compose.yml).
+    livekit-builtin-turn:
+        content: |
+            turn:
+                enabled: true
+                domain: '${LIVEKIT_TURN_DOMAIN:?set LIVEKIT_TURN_DOMAIN}'
+                udp_port: ${LIVEKIT_TURN_UDP_PORT:-443}
+                tls_port: ${LIVEKIT_TURN_TLS_PORT:-5349}
+                cert_file: /etc/letsencrypt/live/${LIVEKIT_TURN_DOMAIN}/fullchain.pem
+                key_file: /etc/letsencrypt/live/${LIVEKIT_TURN_DOMAIN}/privkey.pem

@@ -1,0 +1,63 @@
+{
+  "title": "Chat",
+  "titleUnread_one": "Chat ({{count, number}} messaggio non letto)",
+  "titleUnread_many": "Chat ({{count, number}} messaggi non letti)",
+  "titleUnread_other": "Chat ({{count, number}} messaggi non letti)",
+  "download": "Scarica chat",
+  "close": "Chiudi chat",
+  "everyone": "Tutti",
+  "message": "Messaggio",
+  "send": "Invia",
+  "placeholder": {
+    "everyone": "Scrivi a tutti...",
+    "private": "Scrivi a {{name}} in privato...",
+    "off": "L'organizzatore ha disattivato la chat",
+    "left": "{{name}} ha lasciato la riunione",
+    "privateOff": "L'organizzatore ha disattivato i messaggi privati"
+  },
+  "attach": {
+    "everyone": "Invia un file a tutti",
+    "private": "Invia un file a {{name}}"
+  },
+  "empty": "Ancora nessun messaggio. Saluta!",
+  "private": "Privato",
+  "replyPrivately": "Rispondi a {{name}} in privato",
+  "dm": {
+    "searchLabel": "Cerca persone a cui scrivere in privato",
+    "back": "Tutte le chat private",
+    "empty": "Solo tu e {{name}} potete vedere i messaggi qui.",
+    "left": "Ha lasciato la riunione",
+    "you": "Tu: {{text}}",
+    "nobody": "Non c'è ancora nessun altro."
+  },
+  "emoji": {
+    "open": "Inserisci emoji",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "Entrata: {{names}}",
+    "left": "Uscita: {{names}}"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (privato): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (privato): {{file}}"
+  },
+  "notSent": "Messaggio non inviato: {{message}}",
+  "file": {
+    "download": "Scarica {{name}}",
+    "sending": "Invio in corso… {{percent}}",
+    "notSent": "Non inviato",
+    "tooLarge": "I file possono essere al massimo di {{size}}.",
+    "empty": "Questo file è vuoto.",
+    "failed": "File non inviato: {{message}}"
+  },
+  "nothingToDownload": "Non ci sono ancora messaggi da scaricare.",
+  "transcript": {
+    "title": "Chat · {{room}} · {{date}}",
+    "joined": "{{name}} è entrato",
+    "left": "{{name}} è uscito",
+    "private": "{{from}} → {{to}} (privato)"
+  }
+}

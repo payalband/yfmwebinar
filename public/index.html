@@ -1,0 +1,2843 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en" class="i18n-loading">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta
+            name="description"
+            content="MiroTalk LK - simple, secure video meetings powered by LiveKit."
+            data-i18n="[content]common:description"
+        />
+        <meta name="theme-color" content="#0f1115" />
+        <title data-brand="name">MiroTalk LK</title>
+        <!-- The app's name (BRAND_NAME), also in the meeting's tab title (js/features/meeting/room-view.ts). -->
+        <meta name="application-name" content="MiroTalk LK" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <!-- Installable app (see js/features/pwa/); iOS takes the home screen icon and name from these. -->
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="MiroTalk LK" />
+        <!-- Order matters: later files override earlier ones (responsive.css, then accessibility.css last). -->
+        <link rel="stylesheet" href="/css/base.css" />
+        <link rel="stylesheet" href="/css/lobby.css" />
+        <link rel="stylesheet" href="/css/room.css" />
+        <link rel="stylesheet" href="/css/panels.css" />
+        <link rel="stylesheet" href="/css/controls.css" />
+        <link rel="stylesheet" href="/css/dialogs.css" />
+        <link rel="stylesheet" href="/css/toasts.css" />
+        <link rel="stylesheet" href="/css/responsive.css" />
+        <link rel="stylesheet" href="/css/accessibility.css" />
+        <!-- Blocking on purpose: sets the dark / light theme before the page renders. -->
+        <script src="/js/theme-init.ts"></script>
+    </head>
+    <body>
+        <!-- Lobby -->
+        <main id="lobby" class="lobby">
+            <header class="lobby-header">
+                <button
+                    id="lobby-install"
+                    class="install-btn"
+                    type="button"
+                    title="Install app"
+                    data-i18n="[title]lobby:install.button"
+                    hidden
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM5 18h14v2H5v-2Z" />
+                    </svg>
+                    <span data-i18n="lobby:install.button">Install app</span>
+                </button>
+                <label class="language-picker">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"
+                        />
+                    </svg>
+                    <select id="lobby-language" aria-label="Language" data-i18n="[aria-label]common:language"></select>
+                </label>
+                <button
+                    id="lobby-theme"
+                    class="theme-toggle"
+                    type="button"
+                    title="Switch to light theme"
+                    aria-label="Switch to light theme"
+                    data-i18n="[title]common:theme.toLight;[aria-label]common:theme.toLight"
+                >
+                    <svg viewBox="0 0 24 24" class="icon-to-light" aria-hidden="true">
+                        <path
+                            d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0ZM5.99 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58Zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06Zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06ZM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06Z"
+                        />
+                    </svg>
+                    <svg viewBox="0 0 24 24" class="icon-to-dark" aria-hidden="true">
+                        <path
+                            d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"
+                        />
+                    </svg>
+                </button>
+            </header>
+            <section class="lobby-card">
+                <header class="brand">
+                    <!-- A link to the home page only with LANDING_ENABLED: the lobby gives it its href then.
+                         The server fills in the data-brand elements and the logo with the BRAND_* settings. -->
+                    <a id="lobby-home" class="brand-home">
+                        <img src="/favicon.svg" alt="" width="40" height="40" />
+                        <div>
+                            <h1 data-brand="name">MiroTalk <span class="brand-accent">LK</span></h1>
+                            <p class="muted" data-brand="tagline" data-i18n="lobby:tagline">
+                                Simple, secure video meetings
+                            </p>
+                        </div>
+                    </a>
+                </header>
+
+                <div id="lobby-preview" class="preview">
+                    <video id="preview-video" autoplay playsinline muted></video>
+                    <div id="preview-placeholder" class="preview-placeholder">
+                        <span data-i18n="common:camera.off">Camera is off</span>
+                    </div>
+                    <video id="preview-screen-video" class="preview-screen" autoplay playsinline muted hidden></video>
+                    <div class="preview-controls">
+                        <button
+                            id="preview-mic"
+                            class="round-btn mic-meter on"
+                            type="button"
+                            aria-pressed="true"
+                            title="Toggle microphone"
+                            data-i18n="[title]lobby:toggleMic;[aria-label]lobby:toggleMic"
+                        >
+                            <svg viewBox="0 0 24 24" class="icon-on" aria-hidden="true">
+                                <path
+                                    d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"
+                                />
+                                <rect class="mic-level-fill" x="9" y="2" width="6" height="12" rx="3" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" class="icon-off" aria-hidden="true">
+                                <path
+                                    d="M19 11h-2a5 5 0 0 1-.6 2.4l1.5 1.5A7 7 0 0 0 19 11ZM15 11V5a3 3 0 0 0-5.9-.8L15 10.1V11ZM3.3 2 2 3.3l7 7V11a3 3 0 0 0 4.5 2.6l1.6 1.6A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 3.5-1.4l4.2 4.2 1.3-1.3L3.3 2Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            id="preview-cam"
+                            class="round-btn on"
+                            type="button"
+                            aria-pressed="true"
+                            title="Toggle camera"
+                            data-i18n="[title]lobby:toggleCam;[aria-label]lobby:toggleCam"
+                        >
+                            <svg viewBox="0 0 24 24" class="icon-on" aria-hidden="true">
+                                <path
+                                    d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"
+                                />
+                            </svg>
+                            <svg viewBox="0 0 24 24" class="icon-off" aria-hidden="true">
+                                <path
+                                    d="M21 6.5l-4 4V7a1 1 0 0 0-1-1H9.8L21 17.2V6.5ZM3.3 2 2 3.3 4.7 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12c.2 0 .4-.1.6-.2l3.1 3.1 1.3-1.3L3.3 2Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            id="preview-switch-cam"
+                            class="round-btn neutral"
+                            type="button"
+                            title="Switch camera"
+                            aria-label="Switch camera"
+                            data-i18n="[title]common:camera.switch;[aria-label]common:camera.switch"
+                            hidden
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M16 7h-1l-1-1h-4L9 7H8a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-4 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM8.57.51l4.48 4.48V2.04A10 10 0 0 1 22 10.99h2C23.34 3.02 15.49-1.59 8.57.51Zm2.38 21.45A10 10 0 0 1 2 13.01H0c.66 7.97 8.51 12.58 15.43 10.48l-4.48-4.48v2.95Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            id="preview-screen"
+                            class="round-btn neutral"
+                            type="button"
+                            aria-pressed="false"
+                            title="Share your screen when you join"
+                            aria-label="Share your screen when you join"
+                            data-i18n="[title]lobby:toggleScreen;[aria-label]lobby:toggleScreen"
+                            hidden
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M20 3H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6v2H8v2h8v-2h-2v-2h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 13H4V5h16v11Zm-8-9-4 4h3v3h2v-3h3l-4-4Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            id="preview-settings"
+                            class="round-btn neutral"
+                            type="button"
+                            title="Device settings"
+                            aria-label="Device settings"
+                            data-i18n="[title]settings:deviceSettings;[aria-label]settings:deviceSettings"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58ZM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="join-form" class="join-form" autocomplete="on" novalidate>
+                    <label>
+                        <span data-i18n="lobby:name">Your name</span>
+                        <input
+                            id="name-input"
+                            name="name"
+                            type="text"
+                            placeholder="e.g. Alex"
+                            data-i18n="[placeholder]lobby:namePlaceholder"
+                            dir="auto"
+                            required
+                            autocomplete="nickname"
+                        />
+                    </label>
+                    <label>
+                        <span data-i18n="lobby:room">Room</span>
+                        <div class="input-row">
+                            <input id="room-input" name="room" type="text" required spellcheck="false" />
+                            <button
+                                id="random-room"
+                                class="ghost-btn"
+                                type="button"
+                                title="Generate random room"
+                                aria-label="Generate random room"
+                                data-i18n="[title]lobby:randomRoom;[aria-label]lobby:randomRoom"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                    </label>
+                    <!-- The lock closes (see lobby.css) when a password is typed or end-to-end encryption is on. -->
+                    <details id="lobby-security" class="lobby-security">
+                        <summary>
+                            <svg viewBox="0 0 24 24" class="icon-unlocked" aria-hidden="true">
+                                <path
+                                    d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6-9h-1V6A5 5 0 0 0 7 6h1.9a3.1 3.1 0 0 1 6.2 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm0 12H6V10h12v10Z"
+                                />
+                            </svg>
+                            <svg viewBox="0 0 24 24" class="icon-locked" aria-hidden="true">
+                                <path
+                                    d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"
+                                />
+                            </svg>
+                            <span class="lobby-security-text">
+                                <span data-i18n="lobby:security.title">Security options</span>
+                                <small class="muted" data-i18n="lobby:security.hint"
+                                    >Password, end-to-end encryption</small
+                                >
+                            </span>
+                            <svg viewBox="0 0 24 24" class="lobby-security-chevron" aria-hidden="true">
+                                <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41Z" />
+                            </svg>
+                        </summary>
+                        <div class="lobby-security-body">
+                            <label>
+                                <span
+                                    ><span data-i18n="lobby:password">Password</span>
+                                    <em class="optional" data-i18n="common:optional">(optional)</em></span
+                                >
+                                <input
+                                    id="password-input"
+                                    name="room-password"
+                                    type="password"
+                                    placeholder="Lock a new room or join a locked one"
+                                    data-i18n="[placeholder]lobby:passwordPlaceholder"
+                                    autocomplete="off"
+                                />
+                            </label>
+                            <label class="switch-row">
+                                <span class="switch-text">
+                                    <strong data-i18n="lobby:e2ee.label">End-to-end encryption</strong>
+                                    <small id="e2ee-hint" class="muted" data-i18n="lobby:e2ee.text"
+                                        >Only people with the link can see and hear a new meeting. No server recording
+                                        or captions.</small
+                                    >
+                                </span>
+                                <input id="e2ee-toggle" type="checkbox" role="switch" />
+                            </label>
+                        </div>
+                    </details>
+                    <p id="join-error" class="error" role="alert" hidden></p>
+                    <p id="join-wait" class="join-wait" role="status" hidden>
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span id="join-wait-text"></span>
+                    </p>
+                    <button id="join-btn" class="primary-btn" type="submit" data-i18n="lobby:join">Join meeting</button>
+                    <p id="host-auth" class="host-auth muted" hidden>
+                        <span id="host-auth-status"></span>
+                        <button id="host-auth-btn" class="link-btn" type="button"></button>
+                    </p>
+                    <div class="lobby-actions">
+                        <button id="schedule-open" class="lobby-action" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V10h14v10Zm0-12H5V6h14v2Zm-7 5h5v5h-5v-5Z"
+                                />
+                            </svg>
+                            <span data-i18n="lobby:schedule">Schedule for later</span>
+                        </button>
+                        <button id="netcheck-open" class="lobby-action" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 21h3v-4H3v4Zm5 0h3v-8H8v8Zm5 0h3V8h-3v13Zm5 0h3V2h-3v19Z" />
+                            </svg>
+                            <span data-i18n="lobby:netcheck.open">Test your connection</span>
+                        </button>
+                        <button id="lobby-attendance" class="lobby-action" type="button" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 20h14v-2H5v2Zm14-11h-4V3H9v6H5l7 7 7-7Z" />
+                            </svg>
+                            <span data-i18n="room:attendance.download">Download attendance</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <footer class="lobby-footer muted">
+                <span>
+                    <span data-i18n="lobby:poweredBy">Powered by</span>
+                    <a href="https://livekit.io" target="_blank" rel="noopener">LiveKit</a> · WebRTC
+                </span>
+                <span>
+                    © <span id="copyright-years">2026</span> Miroslav Pejic ·
+                    <a
+                        href="https://github.com/miroslavpejic85/mirotalk-lk"
+                        target="_blank"
+                        rel="noopener"
+                        data-i18n="lobby:sourceCode"
+                        >Source code</a
+                    >
+                    (AGPL-3.0)
+                </span>
+            </footer>
+        </main>
+
+        <!-- Room -->
+        <main id="room" class="room" hidden>
+            <header class="room-header">
+                <div class="room-info">
+                    <strong id="room-name"></strong>
+                    <span id="room-timer" class="room-timer muted">00:00</span>
+                    <span class="pill" title="Participants" data-i18n="[title]room:header.participants"
+                        ><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05A4.22 4.22 0 0 1 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"
+                            /></svg
+                        ><span class="sr-only" data-i18n="room:header.participants">Participants</span
+                        ><span id="participant-count">1</span></span
+                    >
+                    <span
+                        id="room-lock"
+                        class="tag"
+                        title="Room is password protected"
+                        data-i18n="[title]room:header.lockedTitle"
+                        hidden
+                        ><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"
+                            /></svg
+                        ><span class="tag-text" data-i18n="room:header.locked">Locked</span></span
+                    >
+                    <span
+                        id="room-waiting"
+                        class="tag"
+                        title="Guests wait until the host lets them in"
+                        data-i18n="[title]room:header.waitingRoomTitle"
+                        hidden
+                        ><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 19V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v14H3v2h18v-2h-2Zm-4-6h-2v-2h2v2Z" /></svg
+                        ><span class="tag-text" data-i18n="room:header.waitingRoom">Waiting room</span></span
+                    >
+                    <span
+                        id="room-webinar"
+                        class="tag"
+                        title="People who join watch until a host brings them on stage"
+                        data-i18n="[title]room:header.webinarTitle"
+                        hidden
+                        ><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"
+                            /></svg
+                        ><span class="tag-text" data-i18n="room:header.webinar">Webinar</span></span
+                    >
+                    <span
+                        id="room-e2ee"
+                        class="tag"
+                        title="End-to-end encrypted: only people with this meeting's link can see and hear it"
+                        data-i18n="[title]room:header.e2eeTitle"
+                        hidden
+                        ><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8Z"
+                            /></svg
+                        ><span class="tag-text" data-i18n="room:header.e2ee">Encrypted</span></span
+                    >
+                    <span
+                        id="host-badge"
+                        class="tag host"
+                        title="You are the host"
+                        data-i18n="common:host;[title]room:header.youAreHost"
+                        hidden
+                        >Host</span
+                    >
+                    <span
+                        id="rec-indicator"
+                        class="tag rec"
+                        title="This meeting is being recorded"
+                        data-i18n="[title]room:header.recTitle"
+                        role="status"
+                        hidden
+                        ><span class="rec-dot"></span><span data-i18n="room:header.rec">REC</span></span
+                    >
+                    <span
+                        id="live-indicator"
+                        class="tag rec live"
+                        title="This meeting is being streamed live"
+                        data-i18n="[title]room:header.liveTitle"
+                        role="status"
+                        hidden
+                        ><span class="rec-dot"></span><span data-i18n="room:header.live">LIVE</span></span
+                    >
+                </div>
+                <div id="connection-status" class="status" role="status" hidden></div>
+                <button
+                    id="room-theme"
+                    class="theme-toggle"
+                    type="button"
+                    title="Switch to light theme"
+                    aria-label="Switch to light theme"
+                    data-i18n="[title]common:theme.toLight;[aria-label]common:theme.toLight"
+                >
+                    <svg viewBox="0 0 24 24" class="icon-to-light" aria-hidden="true">
+                        <path
+                            d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0ZM5.99 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58Zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06Zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06ZM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06Z"
+                        />
+                    </svg>
+                    <svg viewBox="0 0 24 24" class="icon-to-dark" aria-hidden="true">
+                        <path
+                            d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"
+                        />
+                    </svg>
+                </button>
+            </header>
+
+            <div class="room-body">
+                <!-- The shared whiteboard (js/whiteboard.js) takes the stage's place; the tiles move beside it. -->
+                <section
+                    id="whiteboard"
+                    class="whiteboard"
+                    aria-label="Whiteboard"
+                    data-i18n="[aria-label]room:whiteboard.title"
+                    hidden
+                >
+                    <p id="whiteboard-loading" class="whiteboard-loading" role="status">
+                        <span data-i18n="room:whiteboard.loading">Loading the whiteboard…</span>
+                    </p>
+                    <div id="whiteboard-canvas" class="whiteboard-canvas"></div>
+                </section>
+                <section
+                    id="stage"
+                    class="stage"
+                    aria-label="Participants"
+                    data-i18n="[aria-label]room:header.participants"
+                >
+                    <div id="spotlight" class="spotlight"></div>
+                    <div id="grid" class="grid"></div>
+                    <div id="reactions" class="reactions" aria-hidden="true"></div>
+                    <!-- Screen readers get finished lines from #captions-live instead of every partial update. -->
+                    <div id="captions" class="captions" aria-hidden="true" hidden></div>
+                </section>
+                <div id="captions-live" class="sr-only" aria-live="polite"></div>
+
+                <aside
+                    id="chat-panel"
+                    class="side-panel"
+                    tabindex="-1"
+                    hidden
+                    aria-label="Chat"
+                    data-i18n="[aria-label]chat:title"
+                >
+                    <header class="panel-header">
+                        <strong class="panel-title" data-i18n="chat:title">Chat</strong>
+                        <button
+                            id="chat-export"
+                            class="ghost-btn panel-action"
+                            type="button"
+                            title="Download chat"
+                            aria-label="Download chat"
+                            data-i18n="[title]chat:download;[aria-label]chat:download"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 20h14v-2H5v2Zm14-11h-4V3H9v6H5l7 7 7-7Z" />
+                            </svg>
+                        </button>
+                        <button
+                            id="chat-close"
+                            class="ghost-btn"
+                            type="button"
+                            title="Close chat"
+                            aria-label="Close chat"
+                            data-i18n="[title]chat:close;[aria-label]chat:close"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                                />
+                            </svg>
+                        </button>
+                    </header>
+                    <div class="chat-tabs" role="tablist">
+                        <button
+                            id="chat-tab-public"
+                            class="chat-tab"
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="chat-public"
+                        >
+                            <span data-i18n="chat:everyone">Everyone</span>
+                            <span id="chat-public-badge" class="badge chat-tab-badge" aria-hidden="true" hidden>0</span>
+                        </button>
+                        <button
+                            id="chat-tab-private"
+                            class="chat-tab"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="chat-private"
+                            tabindex="-1"
+                        >
+                            <span data-i18n="chat:private">Private</span>
+                            <span id="chat-private-badge" class="badge chat-tab-badge" aria-hidden="true" hidden
+                                >0</span
+                            >
+                        </button>
+                    </div>
+                    <div id="chat-public" class="chat-view" role="tabpanel" aria-labelledby="chat-tab-public">
+                        <ol id="chat-messages" class="chat-messages" aria-live="polite"></ol>
+                    </div>
+                    <div id="chat-private" class="chat-view" role="tabpanel" aria-labelledby="chat-tab-private" hidden>
+                        <div id="chat-dm-home" class="chat-dm-home">
+                            <div class="chat-dm-toolbar">
+                                <label class="people-search">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.47 6.47 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z"
+                                        />
+                                    </svg>
+                                    <input
+                                        id="chat-dm-search"
+                                        type="search"
+                                        placeholder="Search by name"
+                                        aria-label="Search people to message privately"
+                                        data-i18n="[placeholder]people:search;[aria-label]chat:dm.searchLabel"
+                                        dir="auto"
+                                        aria-controls="chat-dm-list"
+                                        autocomplete="off"
+                                        spellcheck="false"
+                                    />
+                                </label>
+                            </div>
+                            <ul id="chat-dm-list" class="chat-dm-list"></ul>
+                            <p id="chat-dm-empty" class="people-empty" role="status" hidden></p>
+                        </div>
+                        <div id="chat-dm-thread" class="chat-dm-thread" hidden>
+                            <header class="chat-dm-header">
+                                <button
+                                    id="chat-dm-back"
+                                    class="ghost-btn chat-dm-back"
+                                    type="button"
+                                    title="All private chats"
+                                    aria-label="All private chats"
+                                    data-i18n="[title]chat:dm.back;[aria-label]chat:dm.back"
+                                >
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12l4.58-4.59Z" />
+                                    </svg>
+                                </button>
+                                <span id="chat-dm-avatar" class="msg-avatar" aria-hidden="true"></span>
+                                <span class="chat-dm-who">
+                                    <strong id="chat-dm-name" class="chat-dm-name" dir="auto"></strong>
+                                    <small id="chat-dm-status" class="chat-dm-status" hidden></small>
+                                </span>
+                            </header>
+                            <div id="chat-dm-messages" class="chat-dm-messages"></div>
+                        </div>
+                    </div>
+                    <form id="chat-form" class="chat-form" autocomplete="off">
+                        <div class="chat-input-row">
+                            <button id="chat-attach" class="ghost-btn chat-attach" type="button">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5Z"
+                                    />
+                                </svg>
+                            </button>
+                            <input id="chat-file" type="file" hidden />
+                            <input
+                                id="chat-input"
+                                type="text"
+                                maxlength="1000"
+                                placeholder="Message everyone..."
+                                aria-label="Message"
+                                data-i18n="[placeholder]chat:placeholder.everyone;[aria-label]chat:message"
+                                dir="auto"
+                            />
+                            <button
+                                id="chat-emoji"
+                                class="ghost-btn chat-attach"
+                                type="button"
+                                title="Insert emoji"
+                                aria-label="Insert emoji"
+                                data-i18n="[title]chat:emoji.open;[aria-label]chat:emoji.open"
+                                aria-haspopup="dialog"
+                                aria-expanded="false"
+                                aria-controls="chat-emoji-picker"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2ZM12 20a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm3.5-9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm-7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5Z"
+                                    />
+                                </svg>
+                            </button>
+                            <button
+                                id="chat-send"
+                                class="ghost-btn chat-attach chat-send"
+                                type="submit"
+                                title="Send"
+                                aria-label="Send"
+                                data-i18n="[title]chat:send;[aria-label]chat:send"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2 .01 7Z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div
+                            id="chat-emoji-picker"
+                            class="chat-emoji-picker"
+                            role="dialog"
+                            aria-label="Emoji"
+                            data-i18n="[aria-label]chat:emoji.title"
+                            hidden
+                        ></div>
+                    </form>
+                </aside>
+
+                <aside
+                    id="people-panel"
+                    class="side-panel"
+                    tabindex="-1"
+                    hidden
+                    aria-label="Participants"
+                    data-i18n="[aria-label]people:panel"
+                >
+                    <header class="panel-header">
+                        <strong class="panel-title"
+                            ><span data-i18n="people:title">People</span>
+                            <span id="people-count" class="count-pill"></span
+                        ></strong>
+                        <button
+                            id="people-close"
+                            class="ghost-btn"
+                            type="button"
+                            title="Close"
+                            aria-label="Close participants"
+                            data-i18n="[title]common:close;[aria-label]people:close"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                                />
+                            </svg>
+                        </button>
+                    </header>
+                    <div class="people-toolbar">
+                        <label class="people-search">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16a6.47 6.47 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z"
+                                />
+                            </svg>
+                            <input
+                                id="people-search"
+                                type="search"
+                                placeholder="Search by name"
+                                aria-label="Search participants by name"
+                                data-i18n="[placeholder]people:search;[aria-label]people:searchLabel"
+                                dir="auto"
+                                aria-controls="people-list"
+                                autocomplete="off"
+                                spellcheck="false"
+                            />
+                        </label>
+                        <button
+                            id="btn-mute-all"
+                            class="ghost-btn text-btn"
+                            type="button"
+                            title="Mute everyone"
+                            data-i18n="[title]people:muteAllTitle"
+                            hidden
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 11h-2a5 5 0 0 1-.6 2.4l1.5 1.5A7 7 0 0 0 19 11ZM15 11V5a3 3 0 0 0-5.9-.8L15 10.1V11ZM3.3 2 2 3.3l7 7V11a3 3 0 0 0 4.5 2.6l1.6 1.6A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 3.5-1.4l4.2 4.2 1.3-1.3L3.3 2Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:muteAll">Mute all</span>
+                        </button>
+                        <button
+                            id="btn-camera-off-all"
+                            class="ghost-btn text-btn"
+                            type="button"
+                            title="Turn off everyone's camera"
+                            data-i18n="[title]people:stopAllVideoTitle"
+                            hidden
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M21 6.5l-4 4V7a1 1 0 0 0-1-1H9.8L21 17.2V6.5ZM3.3 2 2 3.3 4.7 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12c.2 0 .4-.1.6-.2l3.1 3.1 1.3-1.3L3.3 2Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:stopAllVideo">Stop all video</span>
+                        </button>
+                        <button
+                            id="btn-people-more"
+                            class="ghost-btn people-more-btn"
+                            type="button"
+                            title="More actions"
+                            aria-label="More actions for everyone"
+                            data-i18n="[title]people:moreActions;[aria-label]people:moreActionsLabel"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-controls="people-more-menu"
+                            hidden
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                    <section id="waiting-section" class="waiting-section" hidden aria-labelledby="waiting-title">
+                        <header class="waiting-header">
+                            <strong id="waiting-title"
+                                ><span data-i18n="people:waiting.title">Waiting to join</span>
+                                <span id="waiting-count" class="count-pill"></span
+                            ></strong>
+                            <button
+                                id="waiting-admit-all"
+                                class="ghost-btn text-btn"
+                                type="button"
+                                data-i18n="people:waiting.admitAll"
+                            >
+                                Admit all
+                            </button>
+                        </header>
+                        <ul id="waiting-list" class="waiting-list"></ul>
+                    </section>
+                    <ul id="people-list" class="people-list"></ul>
+                    <p id="people-empty" class="people-empty" role="status" hidden></p>
+                    <div id="person-menu" class="person-menu" role="menu" hidden>
+                        <button type="button" role="menuitem" data-action="message">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 14H5.2L4 17.2V4h16v12Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:menu.message">Send private message</span>
+                        </button>
+                        <button type="button" role="menuitem" data-action="spotlight">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="m6 14 3 3v5h6v-5l3-3V9H6v5Zm5-12h2v3h-2V2ZM3.5 5.88l1.41-1.41 2.12 2.12L5.62 8 3.5 5.88Zm13.46.71 2.12-2.12 1.41 1.41L18.38 8l-1.42-1.41Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:menu.spotlight">Spotlight for everyone</span>
+                        </button>
+                        <button type="button" role="menuitem" data-action="stage">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:menu.inviteToStage">Invite to stage</span>
+                        </button>
+                        <button type="button" role="menuitem" data-action="cohost">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:menu.makeCohost">Make co-host</span>
+                        </button>
+                        <button type="button" role="menuitem" data-action="host">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 19 2 7l5.5 4.5L12 4l4.5 7.5L22 7l-2 12H4Z" />
+                            </svg>
+                            <span data-i18n="people:menu.makeHost">Make host</span>
+                        </button>
+                        <div class="menu-divider" role="separator" hidden></div>
+                        <button type="button" role="menuitem" data-action="remove" class="danger">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 6c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4Zm12.4-6.6L21 6l-2 2-2-2-1.4 1.4 2 2-2 2L17 12.8l2-2 2 2 1.4-1.4-2-2 2-2Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:menu.remove">Remove from meeting</span>
+                        </button>
+                    </div>
+                    <div
+                        id="people-more-menu"
+                        class="person-menu"
+                        role="menu"
+                        aria-label="More actions for everyone"
+                        data-i18n="[aria-label]people:moreActionsLabel"
+                        hidden
+                    >
+                        <button id="btn-moderation" type="button" role="menuitem" data-action="moderation">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M3 17v2h6v-2H3ZM3 5v2h10V5H3Zm10 16v-2h8v-2h-8v-2h-2v6h2ZM7 9v2H3v2h4v2h2V9H7Zm14 4v-2H11v2h10Zm-6-4h2V7h4V5h-4V3h-2v6Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:moderation.menu">Moderation</span>
+                        </button>
+                        <button id="btn-attendance" type="button" role="menuitem" data-action="attendance" hidden>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 20h14v-2H5v2Zm14-11h-4V3H9v6H5l7 7 7-7Z" />
+                            </svg>
+                            <span data-i18n="room:attendance.download">Download attendance</span>
+                        </button>
+                        <div class="menu-divider" role="separator"></div>
+                        <button id="btn-kick-all" type="button" role="menuitem" data-action="kick-all" class="danger">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4ZM1 10v2h8v-2H1Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:removeAll">Remove all</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <aside id="stats-panel" class="side-panel" tabindex="-1" hidden aria-labelledby="stats-title">
+                    <header class="panel-header">
+                        <h2 id="stats-title" class="panel-title" data-i18n="room:stats.title">Stats</h2>
+                        <button
+                            id="stats-close"
+                            class="ghost-btn"
+                            type="button"
+                            aria-label="Close"
+                            title="Close"
+                            data-i18n="[aria-label]common:close;[title]common:close"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                                />
+                            </svg>
+                        </button>
+                    </header>
+                    <p id="stats-reconnecting" data-i18n="room:connection.reconnecting" hidden>Reconnecting...</p>
+                    <div id="stats-content"></div>
+                </aside>
+
+                <aside
+                    id="notes-panel"
+                    class="side-panel notes-panel"
+                    tabindex="-1"
+                    hidden
+                    aria-label="Notes"
+                    data-i18n="[aria-label]room:notes.title"
+                >
+                    <header class="panel-header">
+                        <strong class="panel-title" data-i18n="room:notes.title">Notes</strong>
+                        <button
+                            id="notes-copy"
+                            class="ghost-btn panel-action"
+                            type="button"
+                            title="Copy notes"
+                            aria-label="Copy notes"
+                            data-i18n="[title]room:notes.copy;[aria-label]room:notes.copy"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            id="notes-download"
+                            class="ghost-btn panel-action"
+                            type="button"
+                            title="Download notes"
+                            aria-label="Download notes"
+                            data-i18n="[title]room:notes.download;[aria-label]room:notes.download"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 20h14v-2H5v2Zm14-11h-4V3H9v6H5l7 7 7-7Z" />
+                            </svg>
+                        </button>
+                        <button
+                            id="notes-clear"
+                            class="ghost-btn panel-action"
+                            type="button"
+                            title="Clear notes"
+                            aria-label="Clear notes"
+                            data-i18n="[title]room:notes.clear;[aria-label]room:notes.clear"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12ZM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            id="notes-close"
+                            class="ghost-btn"
+                            type="button"
+                            title="Close notes"
+                            aria-label="Close notes"
+                            data-i18n="[title]room:notes.close;[aria-label]room:notes.close"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                                />
+                            </svg>
+                        </button>
+                    </header>
+                    <div
+                        id="notes-toolbar"
+                        class="notes-toolbar"
+                        role="toolbar"
+                        aria-label="Formatting"
+                        aria-controls="notes-editor"
+                        data-i18n="[aria-label]room:notes.toolbar"
+                    >
+                        <button
+                            class="ghost-btn"
+                            type="button"
+                            data-command="bold"
+                            aria-pressed="false"
+                            title="Bold"
+                            aria-label="Bold"
+                            data-i18n="[title]room:notes.bold;[aria-label]room:notes.bold"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42ZM10 6.5h3a1.5 1.5 0 0 1 0 3h-3v-3Zm3.5 9H10v-3h3.5a1.5 1.5 0 0 1 0 3Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            class="ghost-btn"
+                            type="button"
+                            data-command="italic"
+                            aria-pressed="false"
+                            title="Italic"
+                            aria-label="Italic"
+                            data-i18n="[title]room:notes.italic;[aria-label]room:notes.italic"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4h-8Z" />
+                            </svg>
+                        </button>
+                        <button
+                            class="ghost-btn"
+                            type="button"
+                            data-command="underline"
+                            aria-pressed="false"
+                            title="Underline"
+                            aria-label="Underline"
+                            data-i18n="[title]room:notes.underline;[aria-label]room:notes.underline"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 17a6 6 0 0 0 6-6V3h-2.5v8a3.5 3.5 0 0 1-7 0V3H6v8a6 6 0 0 0 6 6Zm-7 2v2h14v-2H5Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            class="ghost-btn"
+                            type="button"
+                            data-command="strikeThrough"
+                            aria-pressed="false"
+                            title="Strikethrough"
+                            aria-label="Strikethrough"
+                            data-i18n="[title]room:notes.strikethrough;[aria-label]room:notes.strikethrough"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M10 19h4v-3h-4v3ZM5 4v3h5v3h4V7h5V4H5ZM3 14h18v-2H3v2Z" />
+                            </svg>
+                        </button>
+                        <span class="notes-sep" aria-hidden="true"></span>
+                        <button
+                            class="ghost-btn flip-rtl"
+                            type="button"
+                            data-command="insertUnorderedList"
+                            aria-pressed="false"
+                            title="Bulleted list"
+                            aria-label="Bulleted list"
+                            data-i18n="[title]room:notes.bulletList;[aria-label]room:notes.bulletList"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M4 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm0-6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm0 12a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM7 19h14v-2H7v2Zm0-6h14v-2H7v2Zm0-8v2h14V5H7Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            class="ghost-btn flip-rtl"
+                            type="button"
+                            data-command="insertOrderedList"
+                            aria-pressed="false"
+                            title="Numbered list"
+                            aria-label="Numbered list"
+                            data-i18n="[title]room:notes.numberedList;[aria-label]room:notes.numberedList"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1Zm1-9h1V4H2v1h1v3Zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1Zm5-6v2h14V5H7Zm0 14h14v-2H7v2Zm0-6h14v-2H7v2Z"
+                                />
+                            </svg>
+                        </button>
+                        <span class="notes-sep" aria-hidden="true"></span>
+                        <button
+                            class="ghost-btn flip-rtl"
+                            type="button"
+                            data-command="undo"
+                            title="Undo"
+                            aria-label="Undo"
+                            data-i18n="[title]room:notes.undo;[aria-label]room:notes.undo"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62A7.95 7.95 0 0 1 12.5 10.5c3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8Z"
+                                />
+                            </svg>
+                        </button>
+                        <button
+                            class="ghost-btn flip-rtl"
+                            type="button"
+                            data-command="redo"
+                            title="Redo"
+                            aria-label="Redo"
+                            data-i18n="[title]room:notes.redo;[aria-label]room:notes.redo"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M18.4 10.6A10.4 10.4 0 0 0 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16a8 8 0 0 1 7.6-5.5c1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6Z"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                    <div
+                        id="notes-editor"
+                        class="notes-editor is-empty"
+                        contenteditable="true"
+                        role="textbox"
+                        aria-multiline="true"
+                        spellcheck="true"
+                        dir="auto"
+                        aria-label="Your notes"
+                        data-placeholder="Type your notes here..."
+                        data-i18n="[aria-label]room:notes.editor;[data-placeholder]room:notes.placeholder"
+                    ></div>
+                    <p class="notes-private">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"
+                            />
+                        </svg>
+                        <span data-i18n="room:notes.private"
+                            >Only you can see these notes. They're saved in this browser.</span
+                        >
+                    </p>
+                </aside>
+
+                <!-- Settings body is moved here from the lobby dialog while in a room. -->
+                <aside
+                    id="settings-panel"
+                    class="side-panel"
+                    tabindex="-1"
+                    hidden
+                    aria-label="Settings"
+                    data-i18n="[aria-label]settings:title"
+                >
+                    <header class="panel-header">
+                        <strong data-i18n="settings:title">Settings</strong>
+                        <button
+                            id="settings-close"
+                            class="ghost-btn"
+                            type="button"
+                            title="Close"
+                            aria-label="Close settings"
+                            data-i18n="[title]common:close;[aria-label]settings:close"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                                />
+                            </svg>
+                        </button>
+                    </header>
+                </aside>
+            </div>
+
+            <nav
+                class="controls room-controls"
+                aria-label="Meeting controls"
+                data-i18n="[aria-label]room:controls.label"
+            >
+                <!-- On small screens some of these buttons move into the More menu (see OVERFLOW in controls.js). -->
+                <div class="controls-group controls-left">
+                    <span id="bar-clock" class="bar-clock" aria-hidden="true"></span>
+                    <span class="bar-sep" aria-hidden="true"></span>
+                    <button
+                        id="btn-invite"
+                        class="ctrl-btn invite-btn"
+                        type="button"
+                        data-tooltip="Invite people"
+                        data-i18n="[data-tooltip]room:controls.invite"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12ZM8 13h8v-2H8v2Zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="room:controls.invite">Invite people</span>
+                        <span id="bar-room" class="bar-room"></span>
+                    </button>
+                </div>
+                <div class="controls-group controls-center">
+                    <button
+                        id="btn-mic"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Mute / unmute (Ctrl+D) · Hold Space to talk"
+                        data-i18n="[data-tooltip]room:controls.micTooltip"
+                        data-i18n-options='{"shortcut":"Ctrl+D"}'
+                    >
+                        <svg viewBox="0 0 24 24" class="icon-on" aria-hidden="true">
+                            <path
+                                d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"
+                            />
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="icon-off" aria-hidden="true">
+                            <path
+                                d="M19 11h-2a5 5 0 0 1-.6 2.4l1.5 1.5A7 7 0 0 0 19 11ZM15 11V5a3 3 0 0 0-5.9-.8L15 10.1V11ZM3.3 2 2 3.3l7 7V11a3 3 0 0 0 4.5 2.6l1.6 1.6A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 3.5-1.4l4.2 4.2 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="room:controls.mic">Mic</span>
+                    </button>
+                    <button
+                        id="btn-cam"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Camera on / off (Ctrl+E)"
+                        data-i18n="[data-tooltip]room:controls.cameraTooltip"
+                        data-i18n-options='{"shortcut":"Ctrl+E"}'
+                    >
+                        <svg viewBox="0 0 24 24" class="icon-on" aria-hidden="true">
+                            <path
+                                d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"
+                            />
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="icon-off" aria-hidden="true">
+                            <path
+                                d="M21 6.5l-4 4V7a1 1 0 0 0-1-1H9.8L21 17.2V6.5ZM3.3 2 2 3.3 4.7 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12c.2 0 .4-.1.6-.2l3.1 3.1 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="room:controls.camera">Camera</span>
+                    </button>
+                    <button
+                        id="btn-switch-cam"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Switch camera"
+                        data-i18n="[data-tooltip]common:camera.switch"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M16 7h-1l-1-1h-4L9 7H8a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-4 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM8.57.51l4.48 4.48V2.04A10 10 0 0 1 22 10.99h2C23.34 3.02 15.49-1.59 8.57.51Zm2.38 21.45A10 10 0 0 1 2 13.01H0c.66 7.97 8.51 12.58 15.43 10.48l-4.48-4.48v2.95Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="common:camera.switch">Switch camera</span>
+                    </button>
+                    <button
+                        id="btn-screen"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Share screen"
+                        data-i18n="[data-tooltip]room:controls.screen"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20 3H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6v2H8v2h8v-2h-2v-2h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 13H4V5h16v11Zm-8-9-4 4h3v3h2v-3h3l-4-4Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="room:controls.screen">Share screen</span>
+                    </button>
+                    <button
+                        id="btn-reactions"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Send a reaction"
+                        data-i18n="[data-tooltip]room:controls.reactionsTooltip"
+                        aria-expanded="false"
+                        aria-controls="reaction-picker"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2ZM12 20a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm3.5-9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm-7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="room:controls.reactions">Reactions</span>
+                    </button>
+                    <button
+                        id="btn-hand"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Raise hand (Ctrl+Alt+H)"
+                        data-i18n="[data-tooltip]room:controls.raiseHandTooltip"
+                        data-i18n-options='{"shortcut":"Ctrl+Alt+H"}'
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M15 2.4a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4ZM2.4 5.4a1.8 1.8 0 0 1 3.6 0v5.4a3 3 0 0 0 3 3h6.6c3.36 0 6 1.8 6 4.8v1.2a1.8 1.8 0 0 1-1.8 1.8H9.6a7.2 7.2 0 0 1-7.2-7.2Z"
+                            />
+                        </svg>
+                        <span id="hand-label" class="label" data-i18n="room:controls.raiseHand">Raise hand</span>
+                    </button>
+                    <button
+                        id="btn-captions"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Turn on live captions (host)"
+                        data-i18n="[data-tooltip]room:captions.turnOnHost"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1Zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="room:controls.captions">Captions</span>
+                    </button>
+                    <button
+                        id="btn-whiteboard"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Open the whiteboard for everyone (host)"
+                        data-i18n="[data-tooltip]room:whiteboard.openHost"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="m18.85 10.39 1.06-1.06a2 2 0 0 0 0-2.83L18.5 5.09a2 2 0 0 0-2.83 0l-1.06 1.06 4.24 4.24Zm-5.66-2.83L4 16.76V21h4.24l9.19-9.19-4.24-4.25ZM19 17.5c0 2.19-2.54 3.5-5 3.5a1 1 0 0 1 0-2c1.54 0 3-.73 3-1.5 0-.47-.48-.87-1.23-1.2l1.48-1.48c1.07.63 1.75 1.47 1.75 2.68ZM4.58 13.35C3.61 12.79 3 12.06 3 11c0-1.8 1.89-2.63 3.56-3.36C7.59 7.18 9 6.56 9 6c0-.41-.78-1-2-1-1.26 0-1.8.61-1.83.64a1 1 0 0 1-1.55-1.26C3.73 4.24 4.76 3 7 3s4 1.32 4 3c0 1.87-1.93 2.72-3.64 3.47C6.42 9.88 5 10.5 5 11c0 .31.43.6 1.07.86l-1.49 1.49Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="room:whiteboard.title">Whiteboard</span>
+                    </button>
+                    <div class="more-wrap">
+                        <button
+                            id="btn-more"
+                            class="ctrl-btn more-btn"
+                            type="button"
+                            data-tooltip="More options"
+                            data-i18n="[data-tooltip]room:controls.more"
+                            aria-expanded="false"
+                            aria-controls="more-menu"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                                />
+                            </svg>
+                            <span class="label" data-i18n="room:controls.more">More options</span>
+                        </button>
+                        <div id="more-menu" class="more-menu">
+                            <button
+                                id="btn-share-file"
+                                class="ctrl-btn"
+                                type="button"
+                                data-tooltip="Share a video file"
+                                data-i18n="[data-tooltip]room:controls.shareFile"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="m18 4 2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4h-4Z"
+                                    />
+                                </svg>
+                                <span class="label" data-i18n="room:controls.shareFile">Share a video file</span>
+                            </button>
+                            <input id="share-file-input" type="file" accept="video/*" hidden />
+                            <button
+                                id="btn-layout"
+                                class="ctrl-btn"
+                                type="button"
+                                data-tooltip="Switch to speaker view"
+                                data-i18n="[data-tooltip]room:controls.switchToSpeaker"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 3h18v12H3V3Zm0 14h5v4H3v-4Zm6.5 0h5v4h-5v-4Zm6.5 0h5v4h-5v-4Z" />
+                                </svg>
+                                <span class="label" data-i18n="room:controls.speakerView">Speaker view</span>
+                            </button>
+                            <button
+                                id="btn-pip"
+                                class="ctrl-btn"
+                                type="button"
+                                data-tooltip="Picture-in-picture"
+                                data-i18n="[data-tooltip]room:pip.open"
+                                hidden
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M19 11h-8v6h8v-6Zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2Zm-2 .02H3V4.97h18v14.05Z"
+                                    />
+                                </svg>
+                                <span id="pip-label" class="label" data-i18n="room:pip.open">Picture-in-picture</span>
+                            </button>
+                            <button
+                                id="btn-notes"
+                                class="ctrl-btn"
+                                type="button"
+                                data-tooltip="Your private notes"
+                                data-i18n="[data-tooltip]room:notes.open"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M3 10h11v2H3v-2Zm0-2h11V6H3v2Zm0 8h7v-2H3v2Zm15.01-3.13.71-.71a1 1 0 0 1 1.41 0l.71.71a1 1 0 0 1 0 1.41l-.71.71-2.12-2.12Zm-.71.71-5.3 5.3V21h2.12l5.3-5.3-2.12-2.12Z"
+                                    />
+                                </svg>
+                                <span class="label" data-i18n="room:notes.title">Notes</span>
+                            </button>
+                            <button
+                                id="btn-caption-transcript"
+                                class="ctrl-btn"
+                                type="button"
+                                data-tooltip="Download transcript"
+                                data-i18n="[data-tooltip]room:captions.downloadTranscript"
+                                hidden
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 20h14v-2H5v2Zm14-11h-4V3H9v6H5l7 7 7-7Z" />
+                                </svg>
+                                <span class="label" data-i18n="room:captions.downloadTranscript">
+                                    Download transcript
+                                </span>
+                            </button>
+                            <button
+                                id="btn-stats"
+                                class="ctrl-btn"
+                                type="button"
+                                aria-controls="stats-panel"
+                                aria-expanded="false"
+                                data-tooltip="Stats"
+                                data-i18n="[data-tooltip]room:stats.title"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 21V10h4v11H3Zm7 0V3h4v18h-4Zm7 0V7h4v14h-4Z" />
+                                </svg>
+                                <span class="label" data-i18n="room:stats.title">Stats</span>
+                            </button>
+                            <button
+                                id="btn-settings"
+                                class="ctrl-btn"
+                                type="button"
+                                data-tooltip="Device settings"
+                                data-i18n="[data-tooltip]settings:deviceSettings"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58ZM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"
+                                    />
+                                </svg>
+                                <span class="label" data-i18n="settings:title">Settings</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button
+                        id="btn-leave"
+                        class="ctrl-btn danger"
+                        type="button"
+                        data-tooltip="Leave meeting"
+                        data-i18n="[data-tooltip]room:controls.leaveTooltip"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 9c-1.6 0-3.1.3-4.6.7v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.6 1.8a1 1 0 0 1-1.4 0L.3 13a1 1 0 0 1 0-1.4C3.3 8.7 7.5 7 12 7s8.7 1.7 11.7 4.6c.4.4.4 1 0 1.4l-2.5 2.5a1 1 0 0 1-1.4 0c-.8-.7-1.6-1.3-2.6-1.8a1 1 0 0 1-.6-.9V9.7C15.1 9.3 13.6 9 12 9Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="room:controls.leave">Leave</span>
+                    </button>
+                </div>
+                <div class="controls-group controls-right">
+                    <button
+                        id="btn-lock"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Room access (host)"
+                        data-i18n="[data-tooltip]room:controls.roomAccessTooltip"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="people:lock.title">Room access</span>
+                    </button>
+                    <button
+                        id="btn-record"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Record meeting (host)"
+                        data-i18n="[data-tooltip]room:recording.recordTooltip"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm0-13a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"
+                            />
+                        </svg>
+                        <span id="record-label" class="label" data-i18n="room:recording.record">Record</span>
+                    </button>
+                    <button
+                        id="btn-live"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Stream live (host)"
+                        data-i18n="[data-tooltip]room:streaming.goLiveTooltip"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M7.76 16.24A5.98 5.98 0 0 1 6 12c0-1.66.67-3.16 1.76-4.24l1.42 1.42A3.99 3.99 0 0 0 8 12c0 1.1.45 2.1 1.17 2.83l-1.41 1.41Zm8.48 0A5.98 5.98 0 0 0 18 12c0-1.66-.67-3.16-1.76-4.24l-1.42 1.42A3.99 3.99 0 0 1 16 12c0 1.1-.45 2.1-1.17 2.83l1.41 1.41ZM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 2c0 2.21-.9 4.21-2.35 5.65l1.42 1.42A9.97 9.97 0 0 0 22 12c0-2.76-1.12-5.26-2.93-7.07l-1.42 1.42A7.96 7.96 0 0 1 20 12ZM6.35 6.35 4.93 4.93A9.97 9.97 0 0 0 2 12c0 2.76 1.12 5.26 2.93 7.07l1.42-1.42A7.96 7.96 0 0 1 4 12c0-2.21.9-4.21 2.35-5.65Z"
+                            />
+                        </svg>
+                        <span id="live-label" class="label" data-i18n="room:streaming.goLive">Go live</span>
+                    </button>
+                    <span class="bar-divider" aria-hidden="true"></span>
+                    <button
+                        id="btn-people"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Participants"
+                        data-i18n="[data-tooltip]room:controls.participants"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05A4.22 4.22 0 0 1 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="people:title">People</span>
+                        <span id="people-hands" class="badge hand-badge" aria-hidden="true" hidden>0</span>
+                    </button>
+                    <button
+                        id="btn-chat"
+                        class="ctrl-btn"
+                        type="button"
+                        data-tooltip="Chat"
+                        data-i18n="[data-tooltip]chat:title"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 14H5.2L4 17.2V4h16v12Z"
+                            />
+                        </svg>
+                        <span class="label" data-i18n="chat:title">Chat</span>
+                        <span id="chat-badge" class="badge" aria-hidden="true" hidden>0</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div
+                id="reaction-picker"
+                class="reaction-picker"
+                role="toolbar"
+                aria-label="Reactions"
+                data-i18n="[aria-label]room:controls.reactions"
+                hidden
+            ></div>
+
+            <!-- Shown when you seem to be talking while your microphone is muted. -->
+            <div id="muted-hint" class="muted-hint" role="status" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M19 11h-2a5 5 0 0 1-.6 2.4l1.5 1.5A7 7 0 0 0 19 11ZM15 11V5a3 3 0 0 0-5.9-.8L15 10.1V11ZM3.3 2 2 3.3l7 7V11a3 3 0 0 0 4.5 2.6l1.6 1.6A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 3.5-1.4l4.2 4.2 1.3-1.3L3.3 2Z"
+                    />
+                </svg>
+                <span class="muted-hint-text">
+                    <strong data-i18n="room:mutedHint.title">You're muted</strong>
+                    <small class="muted" data-i18n="room:mutedHint.text">Unmute so others can hear you</small>
+                </span>
+                <button id="muted-hint-unmute" class="primary-btn" type="button" data-i18n="room:mutedHint.unmute">
+                    Unmute
+                </button>
+                <button
+                    id="muted-hint-close"
+                    class="ghost-btn"
+                    type="button"
+                    title="Dismiss"
+                    aria-label="Dismiss"
+                    data-i18n="[title]common:dismiss;[aria-label]common:dismiss"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                        />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Offered once a meeting when your connection gets poor while you receive others' video. -->
+            <div id="data-saver-hint" class="muted-hint data-saver-hint" role="status" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17 4h3v16h-3V4ZM5 14h3v6H5v-6Zm6-5h3v11h-3V9Z" />
+                </svg>
+                <span class="muted-hint-text">
+                    <strong data-i18n="room:dataSaverHint.title">Your connection is slow</strong>
+                    <small class="muted" data-i18n="room:dataSaverHint.text"
+                        >Turn off video from others to keep the sound clear</small
+                    >
+                </span>
+                <button
+                    id="data-saver-hint-apply"
+                    class="primary-btn"
+                    type="button"
+                    data-i18n="room:dataSaverHint.apply"
+                >
+                    Turn off video
+                </button>
+                <button
+                    id="data-saver-hint-close"
+                    class="ghost-btn"
+                    type="button"
+                    title="Dismiss"
+                    aria-label="Dismiss"
+                    data-i18n="[title]common:dismiss;[aria-label]common:dismiss"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                        />
+                    </svg>
+                </button>
+            </div>
+
+            <button id="start-audio" class="start-audio primary-btn" type="button" data-i18n="room:startAudio" hidden>
+                Click to enable audio
+            </button>
+
+            <!-- Shown to the host while they're alone in a new meeting, like Google Meet's "Your meeting's ready". -->
+            <section id="share-card" class="share-card" hidden aria-labelledby="share-card-title">
+                <header class="share-card-header">
+                    <h2 id="share-card-title" data-i18n="room:shareCard.title">Your meeting's ready</h2>
+                    <button
+                        id="share-card-close"
+                        class="ghost-btn"
+                        type="button"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <button id="share-card-invite" class="primary-btn share-card-invite" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M15 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6Zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"
+                        />
+                    </svg>
+                    <span data-i18n="room:shareCard.addOthers">Add others</span>
+                </button>
+                <p class="share-card-text" data-i18n="room:shareCard.text">
+                    Or share this meeting link with others you want in the meeting
+                </p>
+                <div class="invite-link">
+                    <span id="share-card-url"></span>
+                    <button
+                        id="share-card-copy"
+                        class="ghost-btn"
+                        type="button"
+                        title="Copy link"
+                        aria-label="Copy meeting link"
+                        data-i18n="[title]room:shareCard.copy;[aria-label]room:shareCard.copyLabel"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        id="share-card-qr-toggle"
+                        class="ghost-btn invite-qr-toggle"
+                        type="button"
+                        title="Show QR code"
+                        aria-label="Show a QR code for the meeting link"
+                        aria-expanded="false"
+                        aria-controls="share-card-qr"
+                        data-i18n="[title]room:shareCard.qr;[aria-label]room:shareCard.qrLabel"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm1-9h2v2H6V6Zm10 0h2v2h-2V6ZM6 16h2v2H6v-2Zm7-3h2v2h-2v-2Zm2 2h2v2h-2v-2Zm2-2h2v2h-2v-2Zm2 2h2v2h-2v-2Zm-6 2h2v2h-2v-2Zm2 2h2v2h-2v-2Zm2-2h2v2h-2v-2Zm2 2h2v2h-2v-2Z"
+                            />
+                        </svg>
+                    </button>
+                </div>
+                <figure id="share-card-qr" class="invite-qr" hidden>
+                    <img
+                        id="share-card-qr-img"
+                        alt="QR code for the meeting link"
+                        data-i18n="[alt]room:shareCard.qrAlt"
+                    />
+                    <figcaption data-i18n="room:shareCard.qrHint">Scan with your phone to join</figcaption>
+                </figure>
+                <p id="share-card-locked" class="share-card-note" data-i18n="room:shareCard.locked" hidden>
+                    This room is locked. Share the password separately.
+                </p>
+                <button id="share-card-calendar" class="ghost-btn share-card-calendar" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M17 12h-5v5h5v-5ZM16 1v2H8V1H6v2H5a2 2 0 0 0-1.99 2L3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1h-2Zm3 18H5V8h14v11Z"
+                        />
+                    </svg>
+                    <span data-i18n="room:calendar.button">Add to calendar &amp; send invitation</span>
+                    <svg class="share-card-calendar-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41Z" />
+                    </svg>
+                </button>
+            </section>
+            <!-- Shown to the host while people are in the waiting room. -->
+            <section id="knock-card" class="knock-card" hidden aria-labelledby="knock-card-title" aria-live="polite">
+                <h2 id="knock-card-title"></h2>
+                <p id="knock-card-names" class="muted"></p>
+                <div class="knock-card-actions">
+                    <button id="knock-card-view" class="ghost-btn text-btn" type="button" data-i18n="people:knock.view">
+                        View
+                    </button>
+                    <button id="knock-card-deny" class="ghost-btn text-btn" type="button" data-i18n="people:knock.deny">
+                        Deny
+                    </button>
+                    <button id="knock-card-admit" class="primary-btn" type="button" data-i18n="people:knock.admit">
+                        Admit
+                    </button>
+                </div>
+            </section>
+            <div id="audio-sink" hidden></div>
+        </main>
+
+        <div id="toasts" class="toasts" aria-live="polite"></div>
+
+        <dialog id="settings-dialog" class="settings-dialog drawer-dialog" aria-labelledby="settings-title">
+            <form method="dialog" class="settings-form">
+                <header class="settings-header">
+                    <strong id="settings-title" data-i18n="settings:title">Settings</strong>
+                    <button
+                        class="ghost-btn"
+                        value="close"
+                        title="Close"
+                        aria-label="Close settings"
+                        data-i18n="[title]common:close;[aria-label]settings:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <div id="settings-body" class="settings-body">
+                    <section class="settings-section" aria-labelledby="settings-video-title">
+                        <h3 id="settings-video-title" data-i18n="settings:sections.video">Video</h3>
+                        <div class="preview settings-preview">
+                            <video id="settings-video" autoplay playsinline muted></video>
+                            <div id="settings-video-placeholder" class="preview-placeholder">
+                                <span data-i18n="settings:camera.loading">Loading camera...</span>
+                            </div>
+                        </div>
+                        <label>
+                            <span data-i18n="settings:camera.label">Camera</span>
+                            <select id="select-videoinput" data-kind="videoinput"></select>
+                        </label>
+                        <div id="background-row" class="effect-row">
+                            <span class="effect-label" id="background-label" data-i18n="settings:background.label"
+                                >Background</span
+                            >
+                            <div
+                                id="background-options"
+                                class="background-options"
+                                role="radiogroup"
+                                aria-labelledby="background-label"
+                            ></div>
+                            <input id="background-upload" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+                            <p id="background-hint" class="muted hint" data-i18n="settings:background.hint" hidden>
+                                Turn on your camera to preview the background.
+                            </p>
+                        </div>
+                    </section>
+                    <section class="settings-section" aria-labelledby="settings-audio-title">
+                        <h3 id="settings-audio-title" data-i18n="settings:sections.audio">Audio</h3>
+                        <label>
+                            <span data-i18n="settings:microphone.label">Microphone</span>
+                            <select id="select-audioinput" data-kind="audioinput"></select>
+                        </label>
+                        <label id="denoise-row" class="switch-row">
+                            <span class="switch-text">
+                                <strong data-i18n="settings:denoise.title">Noise suppression</strong>
+                                <small class="muted" data-i18n="settings:denoise.text"
+                                    >AI removes background noise from your microphone</small
+                                >
+                            </span>
+                            <input id="denoise-toggle" type="checkbox" role="switch" />
+                        </label>
+                        <label id="speaker-row">
+                            <span data-i18n="settings:speaker.label">Speaker</span>
+                            <div class="input-row">
+                                <select id="select-audiooutput" data-kind="audiooutput"></select>
+                                <button
+                                    id="test-speaker"
+                                    class="ghost-btn test-btn"
+                                    type="button"
+                                    title="Play test sound"
+                                    data-i18n="settings:speaker.test;[title]settings:speaker.testTitle"
+                                >
+                                    Test
+                                </button>
+                            </div>
+                        </label>
+                        <p id="speaker-unsupported" class="muted hint" data-i18n="settings:speaker.unsupported" hidden>
+                            Speaker selection isn't supported by this browser. Audio plays on the system default output.
+                        </p>
+                    </section>
+                    <section class="settings-section" aria-labelledby="settings-data-saver-title">
+                        <h3 id="settings-data-saver-title" data-i18n="settings:sections.dataSaver">Data saver</h3>
+                        <label>
+                            <span data-i18n="settings:dataSaver.video">Video from others</span>
+                            <select id="data-saver-video">
+                                <option value="high" data-i18n="settings:dataSaver.videoHigh">Best quality</option>
+                                <option value="low" data-i18n="settings:dataSaver.videoLow">Low quality</option>
+                                <option value="off" data-i18n="settings:dataSaver.videoOff">Off</option>
+                            </select>
+                        </label>
+                        <p class="muted hint" data-i18n="settings:dataSaver.videoHint">
+                            Uses less data on slow or metered connections. Screen shares always show.
+                        </p>
+                        <label class="switch-row">
+                            <span class="switch-text">
+                                <strong data-i18n="settings:dataSaver.selfView">Hide my own video</strong>
+                                <small class="muted" data-i18n="settings:dataSaver.selfViewText"
+                                    >Others still see you; only your own tile stops showing it</small
+                                >
+                            </span>
+                            <input id="data-saver-self-view" type="checkbox" role="switch" />
+                        </label>
+                    </section>
+                    <section class="settings-section" aria-labelledby="settings-general-title">
+                        <h3 id="settings-general-title" data-i18n="settings:sections.general">General</h3>
+                        <label id="sounds-row" class="switch-row">
+                            <span class="switch-text">
+                                <strong data-i18n="settings:sounds.title">Sound notifications</strong>
+                                <small class="muted" data-i18n="settings:sounds.text"
+                                    >Chime for chat messages, raised hands, join requests and people joining or
+                                    leaving</small
+                                >
+                            </span>
+                            <input id="sounds-toggle" type="checkbox" role="switch" />
+                        </label>
+                        <label>
+                            <span data-i18n="common:language">Language</span>
+                            <select id="settings-language"></select>
+                        </label>
+                    </section>
+                    <p id="settings-permission" class="error" data-i18n="settings:permissionBlocked" hidden>
+                        Camera or microphone access is blocked. Allow it in your browser's site settings (the icon in
+                        the address bar), then reopen Settings.
+                    </p>
+                </div>
+                <button class="primary-btn" value="close" data-i18n="settings:done">Done</button>
+            </form>
+        </dialog>
+
+        <dialog id="login-dialog" class="settings-dialog" aria-labelledby="login-title">
+            <form id="login-form" class="settings-form" novalidate>
+                <header class="settings-header">
+                    <strong id="login-title" data-i18n="lobby:login.title">Host sign in</strong>
+                    <button
+                        id="login-close"
+                        class="ghost-btn"
+                        type="button"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <p class="muted hint-top" data-i18n="lobby:login.hint">
+                    Sign in to start new meetings. Guests don't need an account.
+                </p>
+                <!-- Single sign-on (OIDC), shown when the server has a provider configured. -->
+                <button id="login-sso" class="ghost-btn sso-btn" type="button" hidden></button>
+                <p id="login-or" class="login-or muted" data-i18n="lobby:login.or" hidden>or</p>
+                <label>
+                    <span data-i18n="lobby:login.username">Username</span>
+                    <input id="login-username" type="text" autocomplete="username" maxlength="64" spellcheck="false" />
+                </label>
+                <label>
+                    <span data-i18n="lobby:login.password">Password</span>
+                    <input id="login-password" type="password" autocomplete="current-password" maxlength="256" />
+                </label>
+                <p id="login-error" class="error" role="alert" hidden></p>
+                <button id="login-submit" class="primary-btn" type="submit" data-i18n="lobby:login.submit">
+                    Sign in
+                </button>
+            </form>
+        </dialog>
+
+        <!-- Network check (lobby): each step's data-status (idle, running, ok, warn, failed, skipped) picks its icon. -->
+        <dialog id="netcheck-dialog" class="settings-dialog" aria-labelledby="netcheck-title">
+            <form method="dialog" class="settings-form">
+                <header class="settings-header">
+                    <strong id="netcheck-title" data-i18n="lobby:netcheck.title">Connection test</strong>
+                    <button
+                        class="ghost-btn"
+                        value="close"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <p class="muted hint-top" data-i18n="lobby:netcheck.intro">
+                    Checks how well you can reach the meeting server from this network. It takes about 10 seconds.
+                </p>
+                <ul id="netcheck-steps" class="netcheck-steps">
+                    <li data-step="server" data-status="idle">
+                        <span class="netcheck-icon" aria-hidden="true"></span>
+                        <span class="netcheck-text">
+                            <strong data-i18n="lobby:netcheck.server.title">Meeting server</strong>
+                            <small class="netcheck-detail muted"></small>
+                        </span>
+                    </li>
+                    <li data-step="media" data-status="idle">
+                        <span class="netcheck-icon" aria-hidden="true"></span>
+                        <span class="netcheck-text">
+                            <strong data-i18n="lobby:netcheck.media.title">Audio and video connection</strong>
+                            <small class="netcheck-detail muted"></small>
+                        </span>
+                    </li>
+                    <li data-step="quality" data-status="idle">
+                        <span class="netcheck-icon" aria-hidden="true"></span>
+                        <span class="netcheck-text">
+                            <strong data-i18n="lobby:netcheck.quality.title">Connection quality</strong>
+                            <small class="netcheck-detail muted"></small>
+                        </span>
+                    </li>
+                    <li data-step="turn" data-status="idle">
+                        <span class="netcheck-icon" aria-hidden="true"></span>
+                        <span class="netcheck-text">
+                            <strong data-i18n="lobby:netcheck.turn.title">Relay server (TURN)</strong>
+                            <small class="netcheck-detail muted"></small>
+                        </span>
+                    </li>
+                </ul>
+                <div id="netcheck-result" class="netcheck-result" role="status" hidden>
+                    <strong id="netcheck-verdict"></strong>
+                    <ul id="netcheck-hints" class="netcheck-hints"></ul>
+                </div>
+                <div class="dialog-actions">
+                    <button
+                        id="netcheck-again"
+                        disabled
+                        class="ghost-btn text-btn"
+                        type="button"
+                        data-i18n="lobby:netcheck.again"
+                    >
+                        Test again
+                    </button>
+                    <button
+                        id="netcheck-copy"
+                        class="ghost-btn text-btn"
+                        type="button"
+                        data-i18n="lobby:netcheck.report.copy"
+                        disabled
+                    >
+                        Copy diagnostic report
+                    </button>
+                    <button class="primary-btn" value="close" data-i18n="settings:done">Done</button>
+                </div>
+                <small id="netcheck-copy-feedback" class="muted" role="status"></small>
+            </form>
+        </dialog>
+
+        <dialog id="lock-dialog" class="settings-dialog" aria-labelledby="lock-title">
+            <form id="lock-form" class="settings-form" autocomplete="off" novalidate>
+                <header class="settings-header">
+                    <strong id="lock-title" data-i18n="people:lock.title">Room access</strong>
+                    <button
+                        id="lock-close"
+                        class="ghost-btn"
+                        type="button"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:lock.waitingRoom">Waiting room</strong>
+                        <small class="muted" data-i18n="people:lock.waitingRoomText"
+                            >People can join only after you let them in</small
+                        >
+                    </span>
+                    <input id="waiting-room-toggle" type="checkbox" role="switch" />
+                </label>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:lock.webinar">Webinar mode</strong>
+                        <small class="muted" data-i18n="people:lock.webinarText"
+                            >People who join watch and chat; they raise a hand to be brought on stage</small
+                        >
+                    </span>
+                    <input id="webinar-toggle" type="checkbox" role="switch" />
+                </label>
+                <p id="lock-status" class="muted hint-top"></p>
+                <label>
+                    <span data-i18n="people:lock.newPassword">New password</span>
+                    <input id="lock-input" type="password" autocomplete="new-password" />
+                </label>
+                <p id="lock-error" class="error" role="alert" hidden></p>
+                <div class="dialog-actions">
+                    <button id="lock-remove" class="ghost-btn text-btn" type="button" data-i18n="people:lock.remove">
+                        Remove password
+                    </button>
+                    <button id="lock-save" class="primary-btn" type="submit" data-i18n="people:lock.set">
+                        Set password
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- "Invite people": from the room's Invite button, the "Your meeting's ready" card and the lobby's
+             "Schedule for later". -->
+        <dialog id="invite-dialog" class="settings-dialog invite-dialog" aria-labelledby="invite-title">
+            <div class="settings-form">
+                <header class="settings-header">
+                    <strong id="invite-title" data-i18n="room:invite.title">Invite people</strong>
+                    <button
+                        id="invite-close"
+                        class="ghost-btn"
+                        type="button"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <p class="invite-note" data-i18n="room:invite.text">
+                    Share this meeting link with people you want in the meeting
+                </p>
+                <div class="invite-link">
+                    <span id="invite-url"></span>
+                    <button
+                        id="invite-copy"
+                        class="ghost-btn"
+                        type="button"
+                        title="Copy link"
+                        aria-label="Copy meeting link"
+                        data-i18n="[title]room:shareCard.copy;[aria-label]room:shareCard.copyLabel"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        id="invite-qr-toggle"
+                        class="ghost-btn invite-qr-toggle"
+                        type="button"
+                        title="Show QR code"
+                        aria-label="Show a QR code for the meeting link"
+                        aria-expanded="false"
+                        aria-controls="invite-qr"
+                        data-i18n="[title]room:shareCard.qr;[aria-label]room:shareCard.qrLabel"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm1-9h2v2H6V6Zm10 0h2v2h-2V6ZM6 16h2v2H6v-2Zm7-3h2v2h-2v-2Zm2 2h2v2h-2v-2Zm2-2h2v2h-2v-2Zm2 2h2v2h-2v-2Zm-6 2h2v2h-2v-2Zm2 2h2v2h-2v-2Zm2-2h2v2h-2v-2Zm2 2h2v2h-2v-2Z"
+                            />
+                        </svg>
+                    </button>
+                </div>
+                <figure id="invite-qr" class="invite-qr" hidden>
+                    <img id="invite-qr-img" alt="QR code for the meeting link" data-i18n="[alt]room:shareCard.qrAlt" />
+                    <figcaption data-i18n="room:shareCard.qrHint">Scan with your phone to join</figcaption>
+                </figure>
+                <p id="invite-locked" class="invite-note" data-i18n="room:shareCard.locked" hidden>
+                    This room is locked. Share the password separately.
+                </p>
+                <section class="invite-section" aria-labelledby="invite-calendar-title">
+                    <h3 id="invite-calendar-title" data-i18n="room:calendar.heading">Add to calendar</h3>
+                    <div class="invite-cal-fields">
+                        <label class="invite-field invite-field-wide">
+                            <span data-i18n="room:calendar.title">Title</span>
+                            <input id="invite-cal-title" type="text" maxlength="200" autocomplete="off" />
+                        </label>
+                        <label class="invite-field">
+                            <span data-i18n="room:calendar.date">Date</span>
+                            <input id="invite-cal-date" type="date" required />
+                        </label>
+                        <label class="invite-field">
+                            <span data-i18n="room:calendar.start">Start time</span>
+                            <input id="invite-cal-time" type="time" step="300" required />
+                        </label>
+                        <label class="invite-field">
+                            <span data-i18n="room:calendar.duration">Duration</span>
+                            <select id="invite-cal-duration"></select>
+                        </label>
+                        <label class="invite-field">
+                            <span data-i18n="room:calendar.timeZone">Time zone</span>
+                            <select id="invite-cal-tz"></select>
+                        </label>
+                    </div>
+                    <p id="invite-cal-when" class="invite-note invite-cal-when" aria-live="polite"></p>
+                    <p id="invite-host-note" class="invite-note invite-warning" data-i18n="room:invite.hostNote" hidden>
+                        Whoever joins this room first becomes its host, so join a few minutes early.
+                    </p>
+                    <div class="invite-cal-actions">
+                        <button id="invite-cal-ics" class="ghost-btn invite-action" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 9h-4V3H9v6H5l7 7 7-7ZM5 18v2h14v-2H5Z" />
+                            </svg>
+                            <span data-i18n="room:calendar.downloadIcs">Download .ics</span>
+                        </button>
+                        <a
+                            id="invite-cal-google"
+                            class="ghost-btn invite-action"
+                            href="https://calendar.google.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Add to Google Calendar (opens in a new tab)"
+                            data-i18n="[title]room:calendar.googleLabel"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7ZM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7Z"
+                                />
+                            </svg>
+                            <span data-i18n="room:calendar.google">Google Calendar</span>
+                        </a>
+                        <a
+                            id="invite-cal-outlook"
+                            class="ghost-btn invite-action"
+                            href="https://outlook.live.com/calendar/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Add to Outlook Calendar (opens in a new tab)"
+                            data-i18n="[title]room:calendar.outlookLabel"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7ZM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7Z"
+                                />
+                            </svg>
+                            <span data-i18n="room:calendar.outlook">Outlook Calendar</span>
+                        </a>
+                        <button id="invite-cal-copy" class="ghost-btn invite-action" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"
+                                />
+                            </svg>
+                            <span data-i18n="room:calendar.copyInvitation">Copy invitation</span>
+                        </button>
+                    </div>
+                    <form id="invite-email-form" class="invite-email" novalidate>
+                        <label class="invite-field" for="invite-email">
+                            <span data-i18n="room:calendar.email">Send via email</span>
+                        </label>
+                        <div class="invite-email-row">
+                            <input
+                                id="invite-email"
+                                type="email"
+                                multiple
+                                autocomplete="email"
+                                spellcheck="false"
+                                placeholder="name@example.com, …"
+                                aria-describedby="invite-email-hint invite-email-error"
+                                data-i18n="[placeholder]room:calendar.emailPlaceholder"
+                            />
+                            <button id="invite-email-send" class="primary-btn" type="submit">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2Z" />
+                                </svg>
+                                <span data-i18n="room:calendar.send">Send</span>
+                            </button>
+                        </div>
+                        <p id="invite-email-hint" class="invite-note" data-i18n="room:calendar.emailHint">
+                            Separate addresses with commas. Your email app opens with the invitation ready to send.
+                        </p>
+                        <p id="invite-email-error" class="error" role="alert" hidden></p>
+                    </form>
+                </section>
+            </div>
+        </dialog>
+
+        <!-- Each switch's data-moderation is a setting (MODERATION_KEYS); data-allow ones are on while it's off. -->
+        <dialog id="moderation-dialog" class="settings-dialog" aria-labelledby="moderation-title">
+            <form id="moderation-form" class="settings-form" autocomplete="off">
+                <header class="settings-header">
+                    <strong id="moderation-title" data-i18n="people:moderation.title">Moderation</strong>
+                    <button
+                        id="moderation-close"
+                        class="ghost-btn"
+                        type="button"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <p class="muted hint-top" data-i18n="people:moderation.intro">
+                    These settings don't apply to hosts and co-hosts.
+                </p>
+                <strong class="moderation-heading" data-i18n="people:moderation.whenJoining">When people join</strong>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.joinMuted">Microphone off</strong>
+                        <small class="muted" data-i18n="people:moderation.joinMutedText"
+                            >They can unmute themselves</small
+                        >
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="joinMuted" />
+                </label>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.joinCameraOff">Camera off</strong>
+                        <small class="muted" data-i18n="people:moderation.joinCameraOffText"
+                            >They can turn it on themselves</small
+                        >
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="joinCameraOff" />
+                </label>
+                <strong class="moderation-heading" data-i18n="people:moderation.letParticipants"
+                    >Let participants</strong
+                >
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.shareScreen">Share their screen</strong>
+                        <small class="muted" data-i18n="people:moderation.shareScreenText"
+                            >When off, a screen being shared stops</small
+                        >
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="screenShareHostsOnly" data-allow />
+                </label>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.chat">Send chat messages</strong>
+                        <small class="muted" data-i18n="people:moderation.chatText">Messages and files</small>
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="chatOff" data-allow />
+                </label>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.privateChat">Send private messages</strong>
+                        <small class="muted" data-i18n="people:moderation.privateChatText"
+                            >When off, only to hosts and co-hosts</small
+                        >
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="privateChatOff" data-allow />
+                </label>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.annotate">Draw on shared screens</strong>
+                        <small class="muted" data-i18n="people:moderation.annotateText"
+                            >Pointer and freehand, gone after a few seconds</small
+                        >
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="annotateHostsOnly" data-allow />
+                </label>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.whiteboard">Draw on the whiteboard</strong>
+                        <small class="muted" data-i18n="people:moderation.whiteboardText"
+                            >When off, they can only look at it</small
+                        >
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="whiteboardHostsOnly" data-allow />
+                </label>
+            </form>
+        </dialog>
+
+        <!-- Recording (host): how to record, the recording in progress in this browser, and the recordings kept
+             in this browser until they are saved. The radios' values are the methods and CLIENT_RECORDING_MODES. -->
+        <dialog id="recording-dialog" class="settings-dialog recording-dialog" aria-labelledby="recording-title">
+            <form id="recording-form" class="settings-form" autocomplete="off" novalidate>
+                <header class="settings-header">
+                    <strong id="recording-title" data-i18n="room:recording.title">Recording</strong>
+                    <button
+                        id="recording-close"
+                        class="ghost-btn"
+                        type="button"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <div id="recording-setup" class="recording-section">
+                    <fieldset id="recording-methods" class="choice-group">
+                        <legend class="moderation-heading" data-i18n="room:recording.method">Where to record</legend>
+                        <label class="choice">
+                            <input type="radio" name="recording-method" value="server" />
+                            <span class="choice-text">
+                                <strong data-i18n="room:recording.methodServer">On the server</strong>
+                                <small class="muted" data-i18n="room:recording.methodServerText"
+                                    >Doesn't depend on your device. The file is saved on the server.</small
+                                >
+                            </span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="recording-method" value="client" />
+                            <span class="choice-text">
+                                <strong data-i18n="room:recording.methodClient">In this browser</strong>
+                                <small id="recording-client-text" class="muted"></small>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset id="recording-modes" class="choice-group">
+                        <legend class="moderation-heading" data-i18n="room:recording.storage">
+                            Save the recording
+                        </legend>
+                        <label class="choice">
+                            <input type="radio" name="recording-mode" value="local" />
+                            <span class="choice-text">
+                                <strong data-i18n="room:recording.modes.local">On this device</strong>
+                                <small class="muted" data-i18n="room:recording.modes.localText"
+                                    >Download the file when you stop. Nothing is uploaded.</small
+                                >
+                            </span>
+                        </label>
+                        <label class="choice" data-upload>
+                            <input type="radio" name="recording-mode" value="stream" />
+                            <span class="choice-text">
+                                <strong data-i18n="room:recording.modes.stream">Upload while recording</strong>
+                                <small class="muted" data-i18n="room:recording.modes.streamText"
+                                    >Sent to the server as you record, so little is lost if your device fails.</small
+                                >
+                            </span>
+                        </label>
+                        <label class="choice" data-upload>
+                            <input type="radio" name="recording-mode" value="after" />
+                            <span class="choice-text">
+                                <strong data-i18n="room:recording.modes.after">Upload when finished</strong>
+                                <small class="muted" data-i18n="room:recording.modes.afterText"
+                                    >Kept on this device and uploaded to the server when you stop.</small
+                                >
+                            </span>
+                        </label>
+                    </fieldset>
+                    <p id="recording-notice" class="recording-notice" data-i18n="room:recording.clientNotice">
+                        Recording in your browser depends on this device: keep this tab open and the device awake until
+                        the recording is saved. If the browser closes or the device is lost first, the recording may be
+                        lost.
+                    </p>
+                    <p id="recording-memory" class="recording-notice" data-i18n="room:recording.memoryNotice" hidden>
+                        This browser can't keep the recording on disk, so it stays in memory and is lost if the tab
+                        closes. Save it as soon as you stop.
+                    </p>
+                    <p class="muted hint-top" data-i18n="room:recording.startMessage">
+                        Everyone in the meeting will be notified that it is being recorded.
+                    </p>
+                    <div class="dialog-actions">
+                        <span></span>
+                        <button
+                            id="recording-start"
+                            class="primary-btn"
+                            type="submit"
+                            data-i18n="room:recording.startConfirm"
+                        >
+                            Start recording
+                        </button>
+                    </div>
+                </div>
+                <div id="recording-active" class="recording-section" hidden>
+                    <p class="recording-now">
+                        <span class="rec-dot" aria-hidden="true"></span>
+                        <strong data-i18n="room:recording.activeClient">Recording in this browser</strong>
+                    </p>
+                    <p id="recording-active-mode" class="muted hint-top"></p>
+                    <p id="recording-active-stats" class="recording-stats" role="status"></p>
+                    <progress id="recording-active-progress" class="recording-progress" max="1" hidden></progress>
+                    <p class="recording-notice" data-i18n="room:recording.keepOpen">
+                        Keep this tab open and your device awake while recording.
+                    </p>
+                    <div class="dialog-actions">
+                        <span></span>
+                        <button id="recording-stop" class="primary-btn" type="button" data-i18n="room:recording.stop">
+                            Stop recording
+                        </button>
+                    </div>
+                </div>
+                <div id="recording-saved" class="recording-section" hidden>
+                    <strong class="moderation-heading" data-i18n="room:recording.inBrowser"
+                        >Recordings in this browser</strong
+                    >
+                    <ul id="recording-list" class="recording-list"></ul>
+                </div>
+                <p id="recording-error" class="error" role="alert" hidden></p>
+            </form>
+        </dialog>
+
+        <!-- Go live (host): where to stream the meeting. The platform list and the URL placeholder are filled in by
+             live.js; the stream key is never kept in the browser. -->
+        <dialog id="live-dialog" class="settings-dialog" aria-labelledby="live-title">
+            <form id="live-form" class="settings-form" autocomplete="off" novalidate>
+                <header class="settings-header">
+                    <strong id="live-title" data-i18n="room:streaming.title">Go live</strong>
+                    <button
+                        id="live-close"
+                        class="ghost-btn"
+                        type="button"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <label>
+                    <span data-i18n="room:streaming.platform">Stream to</span>
+                    <select id="live-platform"></select>
+                </label>
+                <label>
+                    <span data-i18n="room:streaming.url">Stream URL</span>
+                    <input id="live-url" type="text" inputmode="url" spellcheck="false" autocapitalize="off" />
+                </label>
+                <label>
+                    <span data-i18n="room:streaming.key">Stream key</span>
+                    <input id="live-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" />
+                </label>
+                <p id="live-help" class="muted hint-top"></p>
+                <p class="recording-notice" data-i18n="room:streaming.notice">
+                    Anyone watching on the platform sees and hears the meeting, and everyone in the meeting sees a LIVE
+                    badge.
+                </p>
+                <p id="live-error" class="error" role="alert" hidden></p>
+                <div class="dialog-actions">
+                    <span></span>
+                    <button id="live-start" class="primary-btn" type="submit" data-i18n="room:streaming.start">
+                        Go live
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- "How was your meeting?": after leaving a meeting (feedback.ts). Each star is a radio button; the survey
+             link is shown only when the server has FEEDBACK_URL. -->
+        <dialog id="feedback-dialog" class="settings-dialog" aria-labelledby="feedback-title">
+            <form id="feedback-form" class="settings-form" autocomplete="off" novalidate>
+                <header class="settings-header">
+                    <strong id="feedback-title" data-i18n="room:feedback.title">How was your meeting?</strong>
+                    <button
+                        id="feedback-close"
+                        class="ghost-btn"
+                        type="button"
+                        title="Close"
+                        aria-label="Close"
+                        data-i18n="[title]common:close;[aria-label]common:close"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"
+                            />
+                        </svg>
+                    </button>
+                </header>
+                <p class="muted hint-top" data-i18n="room:feedback.intro">
+                    Your answer is anonymous and helps us make meetings better.
+                </p>
+                <fieldset id="feedback-stars" class="feedback-stars">
+                    <legend class="sr-only" data-i18n="room:feedback.rating">Rating</legend>
+                    <label class="feedback-star">
+                        <input type="radio" name="feedback-rating" value="1" />
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z"
+                            />
+                        </svg>
+                        <span class="sr-only" data-i18n="room:feedback.ratings.1">Very bad</span>
+                    </label>
+                    <label class="feedback-star">
+                        <input type="radio" name="feedback-rating" value="2" />
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z"
+                            />
+                        </svg>
+                        <span class="sr-only" data-i18n="room:feedback.ratings.2">Bad</span>
+                    </label>
+                    <label class="feedback-star">
+                        <input type="radio" name="feedback-rating" value="3" />
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z"
+                            />
+                        </svg>
+                        <span class="sr-only" data-i18n="room:feedback.ratings.3">OK</span>
+                    </label>
+                    <label class="feedback-star">
+                        <input type="radio" name="feedback-rating" value="4" />
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z"
+                            />
+                        </svg>
+                        <span class="sr-only" data-i18n="room:feedback.ratings.4">Good</span>
+                    </label>
+                    <label class="feedback-star">
+                        <input type="radio" name="feedback-rating" value="5" />
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8L12 2.5Z"
+                            />
+                        </svg>
+                        <span class="sr-only" data-i18n="room:feedback.ratings.5">Excellent</span>
+                    </label>
+                    <span id="feedback-rating-text" class="feedback-rating-text muted" aria-hidden="true"></span>
+                </fieldset>
+                <label>
+                    <span data-i18n="room:feedback.comment">Anything we could do better? (optional)</span>
+                    <textarea id="feedback-comment" rows="3" maxlength="500"></textarea>
+                </label>
+                <p id="feedback-error" class="error" role="alert" hidden></p>
+                <div class="dialog-actions">
+                    <span>
+                        <a
+                            id="feedback-survey"
+                            class="ghost-btn text-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-i18n="room:feedback.survey"
+                            hidden
+                            >Tell us more</a
+                        >
+                    </span>
+                    <button
+                        id="feedback-send"
+                        class="primary-btn"
+                        type="submit"
+                        data-i18n="room:feedback.send"
+                        disabled
+                    >
+                        Send
+                    </button>
+                </div>
+            </form>
+        </dialog>
+        <template id="recording-item-template">
+            <li class="recording-item">
+                <div class="recording-item-info">
+                    <strong class="recording-item-name"></strong>
+                    <small class="recording-item-status muted" role="status"></small>
+                    <progress class="recording-progress" max="1" hidden></progress>
+                </div>
+                <div class="recording-item-actions">
+                    <button
+                        type="button"
+                        class="ghost-btn text-btn"
+                        data-action="download"
+                        data-i18n="room:recording.download"
+                    >
+                        Download
+                    </button>
+                    <button
+                        type="button"
+                        class="ghost-btn text-btn"
+                        data-action="retry"
+                        data-i18n="room:recording.retryNow"
+                    >
+                        Retry now
+                    </button>
+                    <button
+                        type="button"
+                        class="ghost-btn text-btn"
+                        data-action="remove"
+                        data-i18n="room:recording.delete"
+                    >
+                        Delete
+                    </button>
+                </div>
+            </li>
+        </template>
+
+        <dialog
+            id="confirm-dialog"
+            class="confirm-dialog"
+            aria-labelledby="confirm-title"
+            aria-describedby="confirm-message"
+        >
+            <form method="dialog" class="confirm-form">
+                <div class="confirm-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z" />
+                    </svg>
+                </div>
+                <h2 id="confirm-title" class="confirm-title"></h2>
+                <p id="confirm-message" class="confirm-message muted"></p>
+                <div class="confirm-actions">
+                    <button id="confirm-cancel" class="ghost-btn text-btn" value="cancel" data-i18n="common:cancel">
+                        Cancel
+                    </button>
+                    <button id="confirm-alt" class="ghost-btn text-btn" value="alt" hidden></button>
+                    <button id="confirm-ok" class="primary-btn" value="confirm" data-i18n="common:confirm">
+                        Confirm
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <template id="waiting-template">
+            <li class="waiting-person">
+                <span class="person-avatar" aria-hidden="true"></span>
+                <span class="person-label"></span>
+                <span class="waiting-actions">
+                    <button class="ghost-btn text-btn waiting-deny" type="button" data-i18n="people:knock.deny">
+                        Deny
+                    </button>
+                    <button class="primary-btn waiting-admit" type="button" data-i18n="people:knock.admit">
+                        Admit
+                    </button>
+                </span>
+            </li>
+        </template>
+
+        <template id="person-template">
+            <li class="person">
+                <span class="person-avatar" aria-hidden="true"></span>
+                <!-- The name is cut short with "…"; badges and mic / camera sit in fixed slots so they line up on every row. -->
+                <span class="person-name">
+                    <span class="person-label"></span>
+                    <span class="you-tag" data-i18n="common:youTag" hidden>(You)</span>
+                </span>
+                <span class="person-badges">
+                    <span class="host-tag" data-i18n="common:host" hidden>Host</span>
+                    <span class="attendee-tag" data-i18n="common:attendee;[title]common:attendee" hidden>Attendee</span>
+                    <button class="hand-tag" type="button" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M15 2.4a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4ZM2.4 5.4a1.8 1.8 0 0 1 3.6 0v5.4a3 3 0 0 0 3 3h6.6c3.36 0 6 1.8 6 4.8v1.2a1.8 1.8 0 0 1-1.8 1.8H9.6a7.2 7.2 0 0 1-7.2-7.2Z"
+                            />
+                        </svg>
+                    </button>
+                </span>
+                <span class="person-sep" aria-hidden="true"></span>
+                <!-- Gray when on, red when off; the mic shows audio bars while someone talks. For the host, the mute and
+                     camera-off buttons cover the mic / camera on hover while they're on (showing the "off" icon when pointed at). -->
+                <span class="person-status">
+                    <span class="person-mic" role="img">
+                        <svg viewBox="0 0 24 24" class="icon-on" aria-hidden="true">
+                            <path
+                                d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"
+                            />
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="icon-off" aria-hidden="true">
+                            <path
+                                d="M19 11h-2a5 5 0 0 1-.6 2.4l1.5 1.5A7 7 0 0 0 19 11ZM15 11V5a3 3 0 0 0-5.9-.8L15 10.1V11ZM3.3 2 2 3.3l7 7V11a3 3 0 0 0 4.5 2.6l1.6 1.6A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 3.5-1.4l4.2 4.2 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                        <span class="audio-bars"><i></i><i></i><i></i></span>
+                    </span>
+                    <span class="person-cam" role="img">
+                        <svg viewBox="0 0 24 24" class="icon-on" aria-hidden="true">
+                            <path
+                                d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"
+                            />
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="icon-off" aria-hidden="true">
+                            <path
+                                d="M21 6.5l-4 4V7a1 1 0 0 0-1-1H9.8L21 17.2V6.5ZM3.3 2 2 3.3 4.7 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12c.2 0 .4-.1.6-.2l3.1 3.1 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                    </span>
+                    <button class="person-mute" type="button">
+                        <svg viewBox="0 0 24 24" class="state-icon" aria-hidden="true">
+                            <path
+                                d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"
+                            />
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true">
+                            <path
+                                d="M19 11h-2a5 5 0 0 1-.6 2.4l1.5 1.5A7 7 0 0 0 19 11ZM15 11V5a3 3 0 0 0-5.9-.8L15 10.1V11ZM3.3 2 2 3.3l7 7V11a3 3 0 0 0 4.5 2.6l1.6 1.6A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 3.5-1.4l4.2 4.2 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                    </button>
+                    <button class="person-camera-off" type="button">
+                        <svg viewBox="0 0 24 24" class="state-icon" aria-hidden="true">
+                            <path
+                                d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"
+                            />
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="action-icon" aria-hidden="true">
+                            <path
+                                d="M21 6.5l-4 4V7a1 1 0 0 0-1-1H9.8L21 17.2V6.5ZM3.3 2 2 3.3 4.7 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12c.2 0 .4-.1.6-.2l3.1 3.1 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                    </button>
+                </span>
+                <span class="person-actions">
+                    <button
+                        class="person-more"
+                        type="button"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                        aria-controls="person-menu"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                            />
+                        </svg>
+                    </button>
+                </span>
+            </li>
+        </template>
+
+        <template id="tile-template">
+            <div class="tile" role="group">
+                <video autoplay playsinline muted></video>
+                <!-- Screen shares only: pointers and drawings (see annotations.js). -->
+                <canvas class="annotations" aria-hidden="true"></canvas>
+                <div class="avatar" aria-hidden="true"><span></span></div>
+                <div class="tile-footer">
+                    <span
+                        class="mic-off"
+                        role="img"
+                        title="Muted"
+                        aria-label="Muted"
+                        data-i18n="[title]room:tile.muted;[aria-label]room:tile.muted"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 11h-2a5 5 0 0 1-.6 2.4l1.5 1.5A7 7 0 0 0 19 11ZM15 11V5a3 3 0 0 0-5.9-.8L15 10.1V11ZM3.3 2 2 3.3l7 7V11a3 3 0 0 0 4.5 2.6l1.6 1.6A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 3.5-1.4l4.2 4.2 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                    </span>
+                    <span
+                        class="hand-tag"
+                        role="img"
+                        title="Hand raised"
+                        aria-label="Hand raised"
+                        data-i18n="[title]room:tile.handRaised;[aria-label]room:tile.handRaised"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M15 2.4a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4ZM2.4 5.4a1.8 1.8 0 0 1 3.6 0v5.4a3 3 0 0 0 3 3h6.6c3.36 0 6 1.8 6 4.8v1.2a1.8 1.8 0 0 1-1.8 1.8H9.6a7.2 7.2 0 0 1-7.2-7.2Z"
+                            />
+                        </svg>
+                    </span>
+                    <span class="tile-name"></span>
+                    <span class="host-tag" data-i18n="common:host" hidden>Host</span>
+                    <span
+                        class="spotlight-tag"
+                        role="img"
+                        title="In the spotlight for everyone"
+                        aria-label="In the spotlight for everyone"
+                        data-i18n="[title]room:tile.spotlighted;[aria-label]room:tile.spotlighted"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="m6 14 3 3v5h6v-5l3-3V9H6v5Zm5-12h2v3h-2V2ZM3.5 5.88l1.41-1.41 2.12 2.12L5.62 8 3.5 5.88Zm13.46.71 2.12-2.12 1.41 1.41L18.38 8l-1.42-1.41Z"
+                            />
+                        </svg>
+                    </span>
+                    <span
+                        class="quality"
+                        role="img"
+                        title="Connection quality"
+                        data-i18n="[title]room:tile.quality"
+                    ></span>
+                </div>
+                <div class="host-actions">
+                    <button
+                        class="host-mute"
+                        type="button"
+                        title="Mute microphone"
+                        aria-label="Mute microphone"
+                        data-i18n="[title]room:tile.mute;[aria-label]room:tile.mute"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 11h-2a5 5 0 0 1-.6 2.4l1.5 1.5A7 7 0 0 0 19 11ZM15 11V5a3 3 0 0 0-5.9-.8L15 10.1V11ZM3.3 2 2 3.3l7 7V11a3 3 0 0 0 4.5 2.6l1.6 1.6A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 3.5-1.4l4.2 4.2 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        class="host-camera-off"
+                        type="button"
+                        title="Turn off camera"
+                        aria-label="Turn off camera"
+                        data-i18n="[title]room:tile.cameraOff;[aria-label]room:tile.cameraOff"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M21 6.5l-4 4V7a1 1 0 0 0-1-1H9.8L21 17.2V6.5ZM3.3 2 2 3.3 4.7 6H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12c.2 0 .4-.1.6-.2l3.1 3.1 1.3-1.3L3.3 2Z"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        class="host-kick"
+                        type="button"
+                        title="Remove from meeting"
+                        aria-label="Remove from meeting"
+                        data-i18n="[title]people:menu.remove;[aria-label]people:menu.remove"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4 6c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4Zm12.4-6.6L21 6l-2 2-2-2-1.4 1.4 2 2-2 2L17 12.8l2-2 2 2 1.4-1.4-2-2 2-2Z"
+                            />
+                        </svg>
+                    </button>
+                </div>
+                <div class="tile-tools">
+                    <button
+                        class="annotate-btn"
+                        type="button"
+                        title="Draw on screen"
+                        aria-label="Draw on screen"
+                        data-i18n="[title]room:tile.annotate;[aria-label]room:tile.annotate"
+                        aria-pressed="false"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25ZM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"
+                            />
+                        </svg>
+                    </button>
+                    <!-- Hosts and co-hosts only (.room.is-host). -->
+                    <button
+                        class="spotlight-btn"
+                        type="button"
+                        title="Spotlight for everyone"
+                        aria-label="Spotlight for everyone"
+                        data-i18n="[title]room:tile.spotlight;[aria-label]room:tile.spotlight"
+                        aria-pressed="false"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="m6 14 3 3v5h6v-5l3-3V9H6v5Zm5-12h2v3h-2V2ZM3.5 5.88l1.41-1.41 2.12 2.12L5.62 8 3.5 5.88Zm13.46.71 2.12-2.12 1.41 1.41L18.38 8l-1.42-1.41Z"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        class="pin-btn"
+                        type="button"
+                        title="Pin"
+                        aria-label="Pin"
+                        data-i18n="[title]room:tile.pin;[aria-label]room:tile.pin"
+                        aria-pressed="false"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M16 9V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v5a3 3 0 0 1-3 3v2h5.97v7l1 1 1-1v-7H19v-2a3 3 0 0 1-3-3Z"
+                            />
+                        </svg>
+                    </button>
+                    <button
+                        class="fullscreen-btn"
+                        type="button"
+                        title="Fullscreen"
+                        aria-label="Fullscreen"
+                        data-i18n="[title]room:tile.fullscreen;[aria-label]room:tile.fullscreen"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 14H5v5h5v-2H7v-3Zm-2-4h2V7h3V5H5v5Zm12 7h-3v2h5v-5h-2v3ZM14 5v2h3v3h2V5h-5Z" />
+                        </svg>
+                    </button>
+                    <!-- On narrow tiles the buttons fold into this menu (room.css, tile-menu.js). -->
+                    <button
+                        class="tile-more"
+                        type="button"
+                        title="More options"
+                        aria-label="More options"
+                        data-i18n="[title]room:controls.more;[aria-label]room:controls.more"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                            />
+                        </svg>
+                    </button>
+                </div>
+                <div class="tile-menu" role="menu" popover="manual"></div>
+            </div>
+        </template>
+
+        <script src="/vendor/livekit-client.umd.js"></script>
+        <script type="module" src="/js/main.ts"></script>
+    </body>
+</html>

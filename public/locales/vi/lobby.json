@@ -1,0 +1,123 @@
+{
+  "tagline": "Họp video đơn giản, an toàn",
+  "home": "Về trang chủ",
+  "toggleMic": "Bật/tắt micrô",
+  "toggleCam": "Bật/tắt camera",
+  "toggleScreen": "Chia sẻ màn hình khi tham gia",
+  "name": "Tên của bạn",
+  "namePlaceholder": "vd: Alex",
+  "room": "Phòng",
+  "randomRoom": "Tạo phòng ngẫu nhiên",
+  "password": "Mật khẩu",
+  "passwordPlaceholder": "Khóa phòng mới hoặc vào phòng đã khóa",
+  "e2ee": {
+    "label": "Mã hóa đầu cuối",
+    "text": "Chỉ những người có liên kết mới xem và nghe được cuộc họp mới. Không ghi trên máy chủ, không phụ đề.",
+    "unsupported": "Trình duyệt này không thể tham gia cuộc họp được mã hóa đầu cuối. Hãy thử Chrome, Edge, Firefox hoặc Safari bản mới.",
+    "keyMissing": "Cuộc họp này được mã hóa đầu cuối. Hãy mở toàn bộ liên kết mời, kèm khóa, để tham gia.",
+    "notEncrypted": "Cuộc họp này không được mã hóa đầu cuối. Hãy tắt mã hóa đầu cuối để tham gia."
+  },
+  "security": {
+    "title": "Tùy chọn bảo mật",
+    "hint": "Mật khẩu, mã hóa đầu cuối"
+  },
+  "join": "Tham gia cuộc họp",
+  "schedule": "Lên lịch sau",
+  "install": {
+    "button": "Cài đặt",
+    "ios": "Để cài đặt ứng dụng, chạm vào Chia sẻ, rồi Thêm vào MH chính."
+  },
+  "joining": "Đang tham gia...",
+  "poweredBy": "Được hỗ trợ bởi",
+  "sourceCode": "Mã nguồn",
+  "wait": {
+    "host": "Đang chờ người chủ trì tham gia cuộc họp. Bạn sẽ tự động tham gia.",
+    "knock": "Đang xin tham gia… Bạn sẽ vào ngay khi người chủ trì cho phép."
+  },
+  "nameRequired": "Vui lòng nhập tên của bạn.",
+  "roomInvalid": "Tên phòng chỉ được chứa chữ cái, chữ số, \"-\" và \"_\" (tối đa {{max}}).",
+  "passwordNotApplied": "Cuộc họp này đã diễn ra nên mật khẩu của bạn không được áp dụng. Chỉ người chủ trì mới có thể khóa.",
+  "preview": {
+    "permissionDenied": "Quyền truy cập camera bị từ chối",
+    "unavailable": "Camera không khả dụng"
+  },
+  "auth": {
+    "signedInAs": "Đã đăng nhập với tên {{user}}.",
+    "hostsOnly": "Chỉ người chủ trì mới có thể bắt đầu cuộc họp mới.",
+    "signIn": "Đăng nhập người chủ trì",
+    "signOut": "Đăng xuất",
+    "signedIn": "Đã đăng nhập với tên {{user}}",
+    "signedOut": "Đã đăng xuất",
+    "ssoFailed": "Đăng nhập một lần không thành công. Vui lòng thử lại.",
+    "ssoNotAllowed": "Tài khoản này không được phép chủ trì cuộc họp."
+  },
+  "login": {
+    "title": "Đăng nhập người chủ trì",
+    "hint": "Đăng nhập để bắt đầu cuộc họp mới. Khách không cần tài khoản.",
+    "username": "Tên người dùng",
+    "password": "Mật khẩu",
+    "submit": "Đăng nhập",
+    "missing": "Vui lòng nhập tên người dùng và mật khẩu.",
+    "sso": "Đăng nhập bằng {{provider}}",
+    "or": "hoặc"
+  },
+  "netcheck": {
+    "open": "Kiểm tra kết nối",
+    "title": "Kiểm tra kết nối",
+    "intro": "Kiểm tra mức độ bạn có thể kết nối tới máy chủ họp từ mạng này. Mất khoảng 10 giây.",
+    "checking": "Đang kiểm tra…",
+    "measuring": "Đang đo…",
+    "again": "Kiểm tra lại",
+    "report": {
+      "copy": "Sao chép báo cáo chẩn đoán",
+      "copied": "Đã sao chép báo cáo chẩn đoán vào bộ nhớ tạm.",
+      "copyFailed": "Không thể sao chép báo cáo chẩn đoán.",
+      "skipped": "Chưa kiểm tra",
+      "missing": "Không có dữ liệu"
+    },
+    "server": {
+      "title": "Máy chủ họp",
+      "ok": "Có thể kết nối",
+      "failed": "Không thể kết nối"
+    },
+    "media": {
+      "title": "Kết nối âm thanh và video",
+      "ok": "Đã kết nối (không rõ giao thức truyền tải)",
+      "udp": "Kết nối trực tiếp (UDP)",
+      "tcp": "Qua TCP (UDP có vẻ bị chặn)",
+      "relay": "Qua máy chủ chuyển tiếp (TURN qua {{protocol}})",
+      "relayUnknown": "Qua máy chủ chuyển tiếp (TURN, không rõ giao thức)",
+      "failed": "Không thể kết nối"
+    },
+    "turn": {
+      "title": "Máy chủ chuyển tiếp (TURN)",
+      "notNeeded": "Không cần",
+      "inUse": "Đang dùng",
+      "ok": "Hoạt động",
+      "failed": "Bị chặn",
+      "blockedNotNeeded": "Bị chặn, nhưng không cần trên mạng này",
+      "unavailable": "Chưa được thiết lập trên máy chủ này"
+    },
+    "quality": {
+      "title": "Chất lượng kết nối",
+      "detail": "Tải lên {{upload}} · độ trễ {{rtt}} · mất gói {{loss}}"
+    },
+    "verdict": {
+      "good": "Bạn đã sẵn sàng cho các cuộc họp.",
+      "fair": "Bạn có thể tham gia nhưng chất lượng cuộc gọi có thể bị ảnh hưởng.",
+      "poor": "Kết nối của bạn có thể gặp khó khăn trong cuộc họp.",
+      "failed": "Hiện bạn không thể tham gia cuộc họp từ mạng này.",
+      "error": "Không thể chạy kiểm tra."
+    },
+    "hint": {
+      "server": "Trình duyệt không thể kết nối tới máy chủ họp. Hãy kiểm tra kết nối Internet: tường lửa, proxy hoặc VPN có thể đang chặn. Hoặc thử mạng khác.",
+      "blocked": "Mạng của bạn chặn các kết nối cần cho cuộc gọi, kể cả máy chủ chuyển tiếp. Hãy thử mạng khác (như điểm phát sóng của điện thoại) hoặc tắt VPN hay proxy.",
+      "noTurn": "Mạng của bạn chặn các cổng cần cho cuộc gọi và máy chủ này không có máy chủ chuyển tiếp (TURN) để vượt qua. Hãy thử mạng khác hoặc nhờ quản trị viên máy chủ thiết lập TURN qua TLS trên cổng 443.",
+      "tcp": "UDP bị chặn trên mạng của bạn nên âm thanh và video đi qua TCP. Cuộc gọi vẫn hoạt động nhưng có thể bị trễ hoặc đứng hình khi kết nối yếu. Cho phép lưu lượng UDP sẽ cho chất lượng tốt nhất.",
+      "relay": "Kết nối trực tiếp bị chặn trên mạng của bạn nên âm thanh và video đi qua máy chủ chuyển tiếp (TURN). Cuộc gọi vẫn hoạt động, với độ trễ cao hơn một chút.",
+      "upload": "Tốc độ tải lên của bạn thấp nên người khác có thể thấy video của bạn với chất lượng thấp hơn. Hãy đóng các ứng dụng dùng mạng, lại gần bộ định tuyến Wi-Fi hoặc tắt camera.",
+      "latency": "Độ trễ tới máy chủ cao nên cuộc trò chuyện có thể bị chậm. Kết nối có dây hoặc Wi-Fi mạnh hơn sẽ giúp ích.",
+      "loss": "Một số dữ liệu bị mất trên đường truyền nên âm thanh và video có thể bị ngắt quãng. Kết nối có dây hoặc Wi-Fi mạnh hơn sẽ giúp ích."
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  // For editors, which look for the nearest tsconfig.json: the browser app is checked with tsconfig.client.json.
+  "extends": "../../tsconfig.client.json"
+}

@@ -1,0 +1,8 @@
+{
+  // The server and shared/.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts", "shared/**/*.ts"]
+}

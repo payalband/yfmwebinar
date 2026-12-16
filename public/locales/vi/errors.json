@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Yêu cầu thất bại (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Quyền truy cập thiết bị bị từ chối. Hãy kiểm tra cài đặt trình duyệt.",
+    "notAllowed_camera": "Quyền truy cập camera bị từ chối. Hãy kiểm tra cài đặt trình duyệt.",
+    "notAllowed_microphone": "Quyền truy cập micrô bị từ chối. Hãy kiểm tra cài đặt trình duyệt.",
+    "notAllowed_speaker": "Quyền truy cập loa bị từ chối. Hãy kiểm tra cài đặt trình duyệt.",
+    "notFound": "Không tìm thấy thiết bị.",
+    "notFound_camera": "Không tìm thấy camera.",
+    "notFound_microphone": "Không tìm thấy micrô.",
+    "notFound_speaker": "Không tìm thấy loa.",
+    "notReadable": "Thiết bị đang được ứng dụng khác sử dụng.",
+    "notReadable_camera": "Camera đang được ứng dụng khác sử dụng.",
+    "notReadable_microphone": "Micrô đang được ứng dụng khác sử dụng.",
+    "notReadable_speaker": "Loa đang được ứng dụng khác sử dụng.",
+    "failed": "Lỗi thiết bị: {{message}}",
+    "failed_camera": "Lỗi camera: {{message}}",
+    "failed_microphone": "Lỗi micrô: {{message}}",
+    "failed_speaker": "Lỗi loa: {{message}}"
+  },
+  "join": {
+    "mediaServer": "Không thể kết nối tới máy chủ media (LiveKit). Hãy đảm bảo máy chủ đang chạy và LIVEKIT_URL chính xác.",
+    "network": "Lỗi mạng. Hãy kiểm tra kết nối và thử lại.",
+    "failed": "Không thể kết nối. Vui lòng thử lại."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Bạn có thể lưu tối đa {{max, number}} phông nền đã tải lên.",
+    "badType": "Vui lòng chọn hình ảnh JPG, PNG hoặc WebP.",
+    "tooLarge": "Hình ảnh phải nhỏ hơn {{size}}.",
+    "unreadable": "Không thể đọc hình ảnh đó.",
+    "storageFull": "Không thể lưu hình ảnh. Bộ nhớ trình duyệt có thể đã đầy hoặc bị tắt.",
+    "noBackend": "Thiết bị này không hỗ trợ phông nền ảo.",
+    "backgroundLoad": "Không thể tải hình ảnh phông nền.",
+    "videoStopped": "Phông nền ảo đã dừng. Camera của bạn được hiển thị không có phông nền ảo.",
+    "denoiseUnavailable": "Khử tiếng ồn hiện không khả dụng. Âm thanh từ micrô được gửi nguyên trạng.",
+    "applyBackground": "Không thể áp dụng hiệu ứng phông nền.",
+    "applyDenoise": "Không thể áp dụng khử tiếng ồn."
+  }
+}

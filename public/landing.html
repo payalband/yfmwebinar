@@ -1,0 +1,472 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- The home page at / when LANDING_ENABLED is on (see src/static.ts); its buttons open the lobby (index.html).
+     The server fills in the data-brand elements and the logo with the BRAND_* settings. -->
+<html lang="en" class="i18n-loading">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta
+            name="description"
+            content="Free, open source video meetings in your browser, powered by LiveKit. No sign-up, end-to-end encryption, recording, live captions and more."
+            data-i18n="[content]landing:description"
+        />
+        <meta name="theme-color" content="#0f1115" />
+        <title data-brand="title" data-i18n="landing:title">MiroTalk LK - Simple, secure video meetings</title>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="MiroTalk LK" />
+        <link rel="stylesheet" href="/css/base.css" />
+        <link rel="stylesheet" href="/css/landing.css" />
+        <link rel="stylesheet" href="/css/accessibility.css" />
+        <!-- Blocking on purpose: sets the dark / light theme before the page renders. -->
+        <script src="/js/theme-init.ts"></script>
+        <script type="module" src="/js/landing.ts"></script>
+    </head>
+    <body class="landing">
+        <a class="skip-link" href="#landing-main" data-i18n="landing:skip">Skip to content</a>
+        <header class="landing-nav">
+            <div class="landing-container landing-nav-inner">
+                <a class="landing-logo" href="/">
+                    <img src="/favicon.svg" alt="" width="32" height="32" />
+                    <!-- Shown in winter (js/landing.ts sets data-season="winter" on the body). -->
+                    <svg class="landing-hat" viewBox="0 0 40 30" width="28" height="21" aria-hidden="true">
+                        <path fill="#d62828" d="M6 23C8 14 13 6 21 4c6-1.5 12 1 15 7-4-2-8-1-9 3 0 4 2 7 4 9Z" />
+                        <path fill="#a4161a" d="M21 4c6-1.5 12 1 15 7-4-2-8-1-9 3-1-5-3-8-6-10Z" />
+                        <rect x="3" y="21" width="32" height="7" rx="3.5" fill="#f8f9fa" stroke="#0002" />
+                        <circle cx="36" cy="12" r="3.8" fill="#f8f9fa" stroke="#0002" />
+                    </svg>
+                    <span data-brand="name">MiroTalk <span class="brand-accent">LK</span></span>
+                </a>
+                <nav class="landing-links" aria-label="Sections" data-i18n="[aria-label]landing:nav.label">
+                    <a href="#features" data-i18n="landing:nav.features">Features</a>
+                    <a href="#how" data-i18n="landing:nav.how">How it works</a>
+                    <a href="#self-host" data-i18n="landing:nav.selfHost">Self-host</a>
+                    <a href="#faq" data-i18n="landing:nav.faq">FAQ</a>
+                </nav>
+                <div class="landing-tools">
+                    <label class="language-picker">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"
+                            />
+                        </svg>
+                        <select
+                            id="landing-language"
+                            aria-label="Language"
+                            data-i18n="[aria-label]common:language"
+                        ></select>
+                    </label>
+                    <button
+                        id="landing-theme"
+                        class="theme-toggle"
+                        type="button"
+                        title="Switch to light theme"
+                        aria-label="Switch to light theme"
+                        data-i18n="[title]common:theme.toLight;[aria-label]common:theme.toLight"
+                    >
+                        <svg viewBox="0 0 24 24" class="icon-to-light" aria-hidden="true">
+                            <path
+                                d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0ZM5.99 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58Zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06Zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06ZM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06Z"
+                            />
+                        </svg>
+                        <svg viewBox="0 0 24 24" class="icon-to-dark" aria-hidden="true">
+                            <path
+                                d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"
+                            />
+                        </svg>
+                    </button>
+                    <a
+                        class="primary-btn landing-nav-start"
+                        href="/?room="
+                        data-landing-start
+                        data-i18n="landing:nav.start"
+                        >Start meeting</a
+                    >
+                </div>
+            </div>
+        </header>
+
+        <main id="landing-main">
+            <!-- Hero -->
+            <section class="landing-hero" aria-labelledby="landing-title">
+                <div class="landing-container">
+                    <p class="landing-badge">
+                        <span class="landing-badge-dot" aria-hidden="true"></span>
+                        <span data-i18n="landing:hero.badge">Open source · Powered by LiveKit</span>
+                    </p>
+                    <h1 id="landing-title" class="landing-title">
+                        <span data-i18n="landing:hero.title">Video meetings</span>
+                        <span class="landing-gradient" data-i18n="landing:hero.titleAccent"
+                            >made simple and secure</span
+                        >
+                    </h1>
+                    <p class="landing-lead" data-i18n="landing:hero.lead">
+                        HD video, screen sharing, chat and a shared whiteboard, right in your browser. No sign-up,
+                        nothing to install.
+                    </p>
+                    <div class="landing-actions">
+                        <a class="primary-btn landing-cta" href="/?room=" data-landing-start>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"
+                                />
+                            </svg>
+                            <span data-i18n="landing:hero.start">Start a meeting</span>
+                        </a>
+                        <form id="landing-join" class="landing-join" action="/" method="get" novalidate>
+                            <label class="sr-only" for="landing-code" data-i18n="landing:hero.codeLabel"
+                                >Meeting name or invite link</label
+                            >
+                            <input
+                                id="landing-code"
+                                name="room"
+                                type="text"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="Enter a meeting name or link"
+                                data-i18n="[placeholder]landing:hero.codePlaceholder"
+                                aria-describedby="landing-code-error"
+                            />
+                            <button type="submit" class="landing-join-btn" data-i18n="landing:hero.join">Join</button>
+                        </form>
+                    </div>
+                    <p
+                        id="landing-code-error"
+                        class="error landing-code-error"
+                        role="alert"
+                        data-i18n="landing:hero.codeInvalid"
+                        hidden
+                    >
+                        Enter a meeting name (letters, numbers, - and _) or an invite link from this site.
+                    </p>
+                    <ul class="landing-points">
+                        <li data-i18n="landing:hero.noSignup">No sign-up</li>
+                        <li data-i18n="landing:hero.browser">Works in any modern browser</li>
+                        <li data-i18n="landing:hero.e2ee">Optional end-to-end encryption</li>
+                    </ul>
+                    <figure class="landing-shot">
+                        <img
+                            src="/images/screenshots/meeting-wide.jpg"
+                            alt="A meeting with six people in grid view"
+                            data-i18n="[alt]landing:hero.screenshot"
+                            width="1440"
+                            height="900"
+                            fetchpriority="high"
+                        />
+                    </figure>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="landing-section" aria-labelledby="features-title">
+                <div class="landing-container">
+                    <header class="landing-section-head">
+                        <h2 id="features-title" data-i18n="landing:features.title">Everything a meeting needs</h2>
+                        <p class="muted" data-i18n="landing:features.lead">
+                            Built on LiveKit's media server, so calls stay smooth from two people to a full webinar.
+                        </p>
+                    </header>
+                    <ul class="landing-grid">
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M20 3H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6v2H8v2h8v-2h-2v-2h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 13H4V5h16v11Zm-8-9-4 4h3v3h2v-3h3l-4-4Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.video.title">HD video and screen sharing</h3>
+                            <p class="muted" data-i18n="landing:features.video.text">
+                                Video that adapts to each connection, screen sharing with sound, and drawing on shared
+                                screens.
+                            </p>
+                        </li>
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 14H5.2L4 17.2V4h16v12Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.chat.title">Chat and files</h3>
+                            <p class="muted" data-i18n="landing:features.chat.text">
+                                Group and private messages, file sharing, emoji reactions and raised hands.
+                            </p>
+                        </li>
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="m18.85 10.39 1.06-1.06a2 2 0 0 0 0-2.83L18.5 5.09a2 2 0 0 0-2.83 0l-1.06 1.06 4.24 4.24Zm-5.66-2.83L4 16.76V21h4.24l9.19-9.19-4.24-4.25ZM19 17.5c0 2.19-2.54 3.5-5 3.5a1 1 0 0 1 0-2c1.54 0 3-.73 3-1.5 0-.47-.48-.87-1.23-1.2l1.48-1.48c1.07.63 1.75 1.47 1.75 2.68ZM4.58 13.35C3.61 12.79 3 12.06 3 11c0-1.8 1.89-2.63 3.56-3.36C7.59 7.18 9 6.56 9 6c0-.41-.78-1-2-1-1.26 0-1.8.61-1.83.64a1 1 0 0 1-1.55-1.26C3.73 4.24 4.76 3 7 3s4 1.32 4 3c0 1.87-1.93 2.72-3.64 3.47C6.42 9.88 5 10.5 5 11c0 .31.43.6 1.07.86l-1.49 1.49Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.whiteboard.title">Shared whiteboard</h3>
+                            <p class="muted" data-i18n="landing:features.whiteboard.text">
+                                Sketch ideas together on a whiteboard everyone can draw on.
+                            </p>
+                        </li>
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.e2ee.title">End-to-end encryption</h3>
+                            <p class="muted" data-i18n="landing:features.e2ee.text">
+                                Turn it on in the lobby: the key travels only in the invite link, so not even the server
+                                can see or hear the meeting.
+                            </p>
+                        </li>
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm0-13a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.recording.title">Recording and live streaming</h3>
+                            <p class="muted" data-i18n="landing:features.recording.text">
+                                Record on the server or in your browser, or stream live to YouTube, Twitch, Facebook or
+                                any RTMP server.
+                            </p>
+                        </li>
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1Zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.captions.title">Live captions</h3>
+                            <p class="muted" data-i18n="landing:features.captions.text">
+                                Real-time captions, with self-hosted Whisper or a cloud speech-to-text service.
+                            </p>
+                        </li>
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05A4.22 4.22 0 0 1 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.host.title">Host controls</h3>
+                            <p class="muted" data-i18n="landing:features.host.text">
+                                A waiting room, room passwords, co-hosts, moderation and a spotlight for everyone.
+                            </p>
+                        </li>
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M7.76 16.24A5.98 5.98 0 0 1 6 12c0-1.66.67-3.16 1.76-4.24l1.42 1.42A3.99 3.99 0 0 0 8 12c0 1.1.45 2.1 1.17 2.83l-1.41 1.41Zm8.48 0A5.98 5.98 0 0 0 18 12c0-1.66-.67-3.16-1.76-4.24l-1.42 1.42A3.99 3.99 0 0 1 16 12c0 1.1-.45 2.1-1.17 2.83l1.41 1.41ZM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 2c0 2.21-.9 4.21-2.35 5.65l1.42 1.42A9.97 9.97 0 0 0 22 12c0-2.76-1.12-5.26-2.93-7.07l-1.42 1.42A7.96 7.96 0 0 1 20 12ZM6.35 6.35 4.93 4.93A9.97 9.97 0 0 0 2 12c0 2.76 1.12 5.26 2.93 7.07l1.42-1.42A7.96 7.96 0 0 1 4 12c0-2.21.9-4.21 2.35-5.65Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.webinar.title">Webinar mode</h3>
+                            <p class="muted" data-i18n="landing:features.webinar.text">
+                                Attendees watch and listen; the host brings them on stage when it's their turn.
+                            </p>
+                        </li>
+                        <li class="landing-card">
+                            <span class="landing-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"
+                                    />
+                                </svg>
+                            </span>
+                            <h3 data-i18n="landing:features.everywhere.title">For everyone, everywhere</h3>
+                            <p class="muted" data-i18n="landing:features.everywhere.text">
+                                19 languages, dark and light themes, screen reader support, and an app you can install
+                                on computers and phones.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- How it works -->
+            <section id="how" class="landing-section" aria-labelledby="how-title">
+                <div class="landing-container">
+                    <header class="landing-section-head">
+                        <h2 id="how-title" data-i18n="landing:how.title">Meet in three steps</h2>
+                    </header>
+                    <ol class="landing-steps">
+                        <li class="landing-step">
+                            <h3 data-i18n="landing:how.start.title">Start a meeting</h3>
+                            <p class="muted" data-i18n="landing:how.start.text">
+                                Give it a name, or take the one suggested for you.
+                            </p>
+                        </li>
+                        <li class="landing-step">
+                            <h3 data-i18n="landing:how.check.title">Check your camera and microphone</h3>
+                            <p class="muted" data-i18n="landing:how.check.text">
+                                The lobby shows your preview and can test your connection before you join.
+                            </p>
+                        </li>
+                        <li class="landing-step">
+                            <h3 data-i18n="landing:how.invite.title">Invite people</h3>
+                            <p class="muted" data-i18n="landing:how.invite.text">
+                                Share the link or its QR code, or add the meeting to a calendar.
+                            </p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Self-host -->
+            <section id="self-host" class="landing-section" aria-labelledby="self-host-title">
+                <div class="landing-container landing-split">
+                    <div>
+                        <h2 id="self-host-title" data-i18n="landing:selfHost.title">Host it yourself</h2>
+                        <p class="muted" data-i18n="landing:selfHost.lead">
+                            Run MiroTalk LK on your own servers with Docker, next to your own LiveKit server. Your
+                            meetings, your data, your brand.
+                        </p>
+                        <ul class="landing-checks">
+                            <li data-i18n="landing:selfHost.docker">
+                                Docker setups, with TURN and optional horizontal scaling
+                            </li>
+                            <li data-i18n="landing:selfHost.auth">
+                                Host sign-in with passwords or single sign-on (OIDC)
+                            </li>
+                            <li data-i18n="landing:selfHost.ops">Webhooks, Prometheus metrics and error tracking</li>
+                            <li data-i18n="landing:selfHost.license">Open source under the AGPL-3.0 license</li>
+                        </ul>
+                        <div class="landing-buttons">
+                            <a
+                                class="primary-btn"
+                                href="https://github.com/miroslavpejic85/mirotalk-lk"
+                                target="_blank"
+                                rel="noopener"
+                                data-i18n="landing:selfHost.github"
+                                >View on GitHub</a
+                            >
+                            <a
+                                class="landing-secondary-btn"
+                                href="https://docs.mirotalk.com/mirotalk-lk/self-hosting/"
+                                target="_blank"
+                                rel="noopener"
+                                data-i18n="landing:selfHost.docs"
+                                >Read the docs</a
+                            >
+                        </div>
+                    </div>
+                    <div class="landing-terminal" aria-hidden="true">
+                        <div class="landing-terminal-bar"><span></span><span></span><span></span></div>
+                        <pre><code><span class="landing-prompt">$</span> git clone https://github.com/miroslavpejic85/mirotalk-lk
+<span class="landing-prompt">$</span> cd mirotalk-lk &amp;&amp; cp .env.example .env
+<span class="landing-prompt">$</span> docker compose up -d</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq" class="landing-section" aria-labelledby="faq-title">
+                <div class="landing-container landing-narrow">
+                    <header class="landing-section-head">
+                        <h2 id="faq-title" data-i18n="landing:faq.title">Frequently asked questions</h2>
+                    </header>
+                    <div class="landing-faq">
+                        <details>
+                            <summary data-i18n="landing:faq.free.q">Is it free?</summary>
+                            <p class="muted" data-i18n="landing:faq.free.a">
+                                Yes. MiroTalk LK is free and open source software under the AGPL-3.0 license.
+                            </p>
+                        </details>
+                        <details>
+                            <summary data-i18n="landing:faq.account.q">Do I need an account?</summary>
+                            <p class="muted" data-i18n="landing:faq.account.a">
+                                No. Enter your name and join. A site may ask hosts to sign in before they start a
+                                meeting; guests never need an account.
+                            </p>
+                        </details>
+                        <details>
+                            <summary data-i18n="landing:faq.privacy.q">How private are my meetings?</summary>
+                            <p class="muted" data-i18n="landing:faq.privacy.a">
+                                Audio, video and chat are encrypted on their way, and nothing is recorded unless a host
+                                starts a recording. With end-to-end encryption on, only the people with the invite link
+                                can see and hear the meeting.
+                            </p>
+                        </details>
+                        <details>
+                            <summary data-i18n="landing:faq.devices.q">Which devices and browsers work?</summary>
+                            <p class="muted" data-i18n="landing:faq.devices.a">
+                                Recent versions of Chrome, Edge, Firefox and Safari, on computers, tablets and phones.
+                                You can also install it as an app.
+                            </p>
+                        </details>
+                        <details>
+                            <summary data-i18n="landing:faq.selfHost.q">Can I run it on my own server?</summary>
+                            <p class="muted" data-i18n="landing:faq.selfHost.a">
+                                Yes. All you need is Docker and a LiveKit server; the documentation walks you through
+                                it.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to action -->
+            <section class="landing-section" aria-labelledby="cta-title">
+                <div class="landing-container">
+                    <div class="landing-cta-band">
+                        <h2 id="cta-title" data-i18n="landing:cta.title">Ready to meet?</h2>
+                        <p class="muted" data-i18n="landing:cta.text">
+                            Start a meeting now and share the link. It only takes a few seconds.
+                        </p>
+                        <a class="primary-btn landing-cta" href="/?room=" data-landing-start>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"
+                                />
+                            </svg>
+                            <span data-i18n="landing:hero.start">Start a meeting</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="landing-footer muted">
+            <div class="landing-container landing-footer-inner">
+                <a class="landing-logo" href="/">
+                    <img src="/favicon.svg" alt="" width="24" height="24" />
+                    <span data-brand="name">MiroTalk <span class="brand-accent">LK</span></span>
+                </a>
+                <span>
+                    <span data-i18n="landing:footer.poweredBy">Powered by</span>
+                    <a href="https://livekit.io" target="_blank" rel="noopener">LiveKit</a> · WebRTC
+                </span>
+                <span>
+                    © <span id="landing-years">2026</span> Miroslav Pejic ·
+                    <a
+                        href="https://github.com/miroslavpejic85/mirotalk-lk"
+                        target="_blank"
+                        rel="noopener"
+                        data-i18n="landing:footer.sourceCode"
+                        >Source code</a
+                    >
+                    ·
+                    <a
+                        href="https://docs.mirotalk.com/mirotalk-lk/"
+                        target="_blank"
+                        rel="noopener"
+                        data-i18n="landing:footer.docs"
+                        >Documentation</a
+                    >
+                    (AGPL-3.0)
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>

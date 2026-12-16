@@ -1,0 +1,90 @@
+{
+  "title": "Cài đặt",
+  "close": "Đóng cài đặt",
+  "done": "Xong",
+  "deviceSettings": "Cài đặt thiết bị",
+  "sections": {
+    "video": "Video",
+    "audio": "Âm thanh",
+    "dataSaver": "Tiết kiệm dữ liệu",
+    "general": "Chung"
+  },
+  "camera": {
+    "label": "Camera",
+    "loading": "Đang tải camera...",
+    "none": "Không có camera"
+  },
+  "microphone": {
+    "label": "Micrô"
+  },
+  "speaker": {
+    "label": "Loa",
+    "test": "Kiểm tra",
+    "testTitle": "Phát âm thanh thử",
+    "testFailed": "Không thể phát âm thanh thử: {{message}}",
+    "unsupported": "Trình duyệt này không hỗ trợ chọn loa. Âm thanh phát qua đầu ra mặc định của hệ thống."
+  },
+  "devices": {
+    "loading": "Đang tải thiết bị...",
+    "blocked": "Cho phép truy cập để chọn",
+    "blocked_camera": "Cho phép truy cập camera để chọn",
+    "blocked_microphone": "Cho phép truy cập micrô để chọn",
+    "blocked_speaker": "Cho phép truy cập loa để chọn",
+    "none": "Không tìm thấy thiết bị",
+    "none_camera": "Không tìm thấy camera",
+    "none_microphone": "Không tìm thấy micrô",
+    "none_speaker": "Không tìm thấy loa",
+    "numbered": "Thiết bị {{number}}",
+    "numbered_camera": "Camera {{number}}",
+    "numbered_microphone": "Micrô {{number}}",
+    "numbered_speaker": "Loa {{number}}"
+  },
+  "background": {
+    "label": "Phông nền",
+    "hint": "Bật camera để xem trước phông nền.",
+    "none": "Không",
+    "blur": "Làm mờ",
+    "upload": "Tải lên",
+    "uploadTitle": "Tải lên hình ảnh (JPG, PNG hoặc WebP, tối đa {{size}}, tối đa {{max, number}} ảnh)",
+    "uploadFailed": "Không thể tải lên hình ảnh.",
+    "defaultName": "Phông nền của tôi",
+    "delete": "Xóa phông nền",
+    "deleteName": "Xóa {{name}}",
+    "deleteTitle": "Xóa phông nền?",
+    "deleteMessage": "Hình ảnh này sẽ bị xóa khỏi trình duyệt này.",
+    "deleteConfirm": "Xóa",
+    "deleteFailed": "Không thể xóa phông nền.",
+    "images": {
+      "snowy-forest": "Rừng tuyết",
+      "modern-office": "Văn phòng hiện đại",
+      "bookshelf": "Giá sách",
+      "beach": "Bãi biển",
+      "mountain-lake": "Hồ trên núi",
+      "abstract-waves": "Sóng trừu tượng",
+      "living-room": "Phòng khách",
+      "cafe": "Quán cà phê",
+      "minimal-wall": "Bức tường tối giản",
+      "city-skyline": "Đường chân trời thành phố",
+      "soft-gradient": "Chuyển màu nhẹ",
+      "dark-studio": "Studio tối"
+    }
+  },
+  "denoise": {
+    "title": "Khử tiếng ồn",
+    "text": "AI loại bỏ tiếng ồn nền khỏi micrô của bạn"
+  },
+  "sounds": {
+    "title": "Thông báo âm thanh",
+    "text": "Chuông báo khi có tin nhắn trò chuyện, giơ tay, yêu cầu tham gia và khi có người vào hoặc rời"
+  },
+  "dataSaver": {
+    "video": "Video từ người khác",
+    "videoHigh": "Chất lượng tốt nhất",
+    "videoLow": "Chất lượng thấp",
+    "videoOff": "Tắt",
+    "videoHint": "Dùng ít dữ liệu hơn trên kết nối chậm hoặc giới hạn dung lượng. Chia sẻ màn hình luôn hiển thị.",
+    "selfView": "Ẩn video của tôi",
+    "selfViewText": "Người khác vẫn thấy bạn; chỉ ô của chính bạn không hiển thị nữa"
+  },
+  "permissionBlocked": "Quyền truy cập camera hoặc micrô bị chặn. Hãy cho phép trong cài đặt trang web của trình duyệt (biểu tượng trên thanh địa chỉ), rồi mở lại Cài đặt."
+}

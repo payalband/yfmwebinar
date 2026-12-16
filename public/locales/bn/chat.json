@@ -1,0 +1,62 @@
+{
+  "title": "চ্যাট",
+  "titleUnread_one": "চ্যাট ({{count, number}}টি অপঠিত মেসেজ)",
+  "titleUnread_other": "চ্যাট ({{count, number}}টি অপঠিত মেসেজ)",
+  "download": "চ্যাট ডাউনলোড করুন",
+  "close": "চ্যাট বন্ধ করুন",
+  "everyone": "সবাই",
+  "message": "মেসেজ",
+  "send": "পাঠান",
+  "placeholder": {
+    "everyone": "সবাইকে মেসেজ পাঠান...",
+    "private": "{{name}}-কে ব্যক্তিগত মেসেজ পাঠান...",
+    "off": "হোস্ট চ্যাট বন্ধ করেছেন",
+    "left": "{{name}} মিটিং ছেড়ে গেছেন",
+    "privateOff": "হোস্ট ব্যক্তিগত মেসেজ বন্ধ করেছেন"
+  },
+  "attach": {
+    "everyone": "সবাইকে ফাইল পাঠান",
+    "private": "{{name}}-কে ফাইল পাঠান"
+  },
+  "empty": "এখনো কোনো মেসেজ নেই। হ্যালো বলুন!",
+  "private": "ব্যক্তিগত",
+  "replyPrivately": "{{name}}-কে ব্যক্তিগতভাবে উত্তর দিন",
+  "dm": {
+    "searchLabel": "ব্যক্তিগত মেসেজের জন্য কাউকে খুঁজুন",
+    "back": "সব ব্যক্তিগত চ্যাট",
+    "empty": "এখানকার মেসেজ শুধু আপনি এবং {{name}} দেখতে পাবেন।",
+    "left": "মিটিং ছেড়ে গেছেন",
+    "you": "আপনি: {{text}}",
+    "nobody": "এখানে এখনো আর কেউ নেই।"
+  },
+  "emoji": {
+    "open": "ইমোজি যোগ করুন",
+    "title": "ইমোজি"
+  },
+  "presence": {
+    "joined": "{{names}} যোগ দিয়েছেন",
+    "left": "{{names}} চলে গেছেন"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (ব্যক্তিগত): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (ব্যক্তিগত): {{file}}"
+  },
+  "notSent": "মেসেজ পাঠানো যায়নি: {{message}}",
+  "file": {
+    "download": "{{name}} ডাউনলোড করুন",
+    "sending": "পাঠানো হচ্ছে… {{percent}}",
+    "notSent": "পাঠানো হয়নি",
+    "tooLarge": "ফাইল সর্বোচ্চ {{size}} হতে পারে।",
+    "empty": "এই ফাইলটি খালি।",
+    "failed": "ফাইল পাঠানো যায়নি: {{message}}"
+  },
+  "nothingToDownload": "ডাউনলোড করার মতো এখনো কোনো মেসেজ নেই।",
+  "transcript": {
+    "title": "চ্যাট · {{room}} · {{date}}",
+    "joined": "{{name}} যোগ দিয়েছেন",
+    "left": "{{name}} চলে গেছেন",
+    "private": "{{from}} → {{to}} (ব্যক্তিগত)"
+  }
+}

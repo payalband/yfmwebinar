@@ -1,0 +1,90 @@
+{
+  "title": "Ustawienia",
+  "close": "Zamknij ustawienia",
+  "done": "Gotowe",
+  "deviceSettings": "Ustawienia urządzeń",
+  "sections": {
+    "video": "Wideo",
+    "audio": "Dźwięk",
+    "dataSaver": "Oszczędzanie danych",
+    "general": "Ogólne"
+  },
+  "camera": {
+    "label": "Kamera",
+    "loading": "Ładowanie kamery...",
+    "none": "Brak dostępnej kamery"
+  },
+  "microphone": {
+    "label": "Mikrofon"
+  },
+  "speaker": {
+    "label": "Głośnik",
+    "test": "Testuj",
+    "testTitle": "Odtwórz dźwięk testowy",
+    "testFailed": "Nie można odtworzyć dźwięku testowego: {{message}}",
+    "unsupported": "Ta przeglądarka nie obsługuje wyboru głośnika. Dźwięk jest odtwarzany na domyślnym urządzeniu systemowym."
+  },
+  "devices": {
+    "loading": "Ładowanie urządzeń...",
+    "blocked": "Zezwól na dostęp, aby wybrać",
+    "blocked_camera": "Zezwól na dostęp do kamery, aby wybrać",
+    "blocked_microphone": "Zezwól na dostęp do mikrofonu, aby wybrać",
+    "blocked_speaker": "Zezwól na dostęp do głośnika, aby wybrać",
+    "none": "Nie znaleziono urządzenia",
+    "none_camera": "Nie znaleziono kamery",
+    "none_microphone": "Nie znaleziono mikrofonu",
+    "none_speaker": "Nie znaleziono głośnika",
+    "numbered": "Urządzenie {{number}}",
+    "numbered_camera": "Kamera {{number}}",
+    "numbered_microphone": "Mikrofon {{number}}",
+    "numbered_speaker": "Głośnik {{number}}"
+  },
+  "background": {
+    "label": "Tło",
+    "hint": "Włącz kamerę, aby zobaczyć podgląd tła.",
+    "none": "Brak",
+    "blur": "Rozmycie",
+    "upload": "Prześlij",
+    "uploadTitle": "Prześlij obraz (JPG, PNG lub WebP, do {{size}}, maks. {{max, number}})",
+    "uploadFailed": "Nie można przesłać obrazu.",
+    "defaultName": "Moje tło",
+    "delete": "Usuń tło",
+    "deleteName": "Usuń {{name}}",
+    "deleteTitle": "Usunąć tło?",
+    "deleteMessage": "Ten obraz zostanie usunięty z tej przeglądarki.",
+    "deleteConfirm": "Usuń",
+    "deleteFailed": "Nie można usunąć tła.",
+    "images": {
+      "snowy-forest": "Zaśnieżony las",
+      "modern-office": "Nowoczesne biuro",
+      "bookshelf": "Regał z książkami",
+      "beach": "Plaża",
+      "mountain-lake": "Górskie jezioro",
+      "abstract-waves": "Abstrakcyjne fale",
+      "living-room": "Salon",
+      "cafe": "Kawiarnia",
+      "minimal-wall": "Minimalistyczna ściana",
+      "city-skyline": "Panorama miasta",
+      "soft-gradient": "Delikatny gradient",
+      "dark-studio": "Ciemne studio"
+    }
+  },
+  "denoise": {
+    "title": "Redukcja szumów",
+    "text": "AI usuwa szumy tła z Twojego mikrofonu"
+  },
+  "sounds": {
+    "title": "Powiadomienia dźwiękowe",
+    "text": "Sygnał przy wiadomościach na czacie, podniesionych rękach, prośbach o dołączenie oraz gdy ktoś dołącza lub wychodzi"
+  },
+  "dataSaver": {
+    "video": "Wideo innych",
+    "videoHigh": "Najlepsza jakość",
+    "videoLow": "Niska jakość",
+    "videoOff": "Wyłączone",
+    "videoHint": "Zużywa mniej danych przy wolnych lub limitowanych połączeniach. Udostępnione ekrany są zawsze widoczne.",
+    "selfView": "Ukryj moje wideo",
+    "selfViewText": "Inni nadal cię widzą; tylko twój kafelek przestaje je pokazywać"
+  },
+  "permissionBlocked": "Dostęp do kamery lub mikrofonu jest zablokowany. Zezwól na niego w ustawieniach witryny w przeglądarce (ikona na pasku adresu), a następnie ponownie otwórz Ustawienia."
+}

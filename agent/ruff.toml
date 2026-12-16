@@ -1,0 +1,6 @@
+# Lint and format settings for the captions agent (CI runs `ruff check agent` and `ruff format --check agent`).
+line-length = 120
+target-version = "py313"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF"]

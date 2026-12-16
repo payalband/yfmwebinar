@@ -1,0 +1,35 @@
+{
+  "description": "MiroTalk LK — прості та безпечні відеозустрічі на базі LiveKit.",
+  "close": "Закрити",
+  "cancel": "Скасувати",
+  "confirm": "Підтвердити",
+  "dismiss": "Закрити",
+  "optional": "(необов'язково)",
+  "you": "Ви",
+  "youTag": "(Ви)",
+  "host": "Організатор",
+  "cohost": "Співорганізатор",
+  "attendee": "Глядач",
+  "participant": "Учасник",
+  "language": "Мова",
+  "theme": {
+    "toLight": "Увімкнути світлу тему",
+    "toDark": "Увімкнути темну тему"
+  },
+  "camera": {
+    "off": "Камеру вимкнено",
+    "switch": "Перемкнути камеру"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} та ще {{count, number}} особа",
+    "andOthers_few": "{{first}}, {{second}} та ще {{count, number}} особи",
+    "andOthers_many": "{{first}}, {{second}} та ще {{count, number}} осіб",
+    "andOthers_other": "{{first}}, {{second}} та ще {{count, number}} особи"
+  },
+  "offline": {
+    "title": "Ви офлайн",
+    "message": "Перевірте підключення до інтернету. Сторінка перезавантажиться, щойно з'єднання відновиться.",
+    "retry": "Спробувати ще раз"
+  }
+}

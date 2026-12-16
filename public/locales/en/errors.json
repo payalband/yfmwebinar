@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Request failed (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Device permission denied. Check your browser settings.",
+    "notAllowed_camera": "Camera permission denied. Check your browser settings.",
+    "notAllowed_microphone": "Microphone permission denied. Check your browser settings.",
+    "notAllowed_speaker": "Speaker permission denied. Check your browser settings.",
+    "notFound": "No device found.",
+    "notFound_camera": "No camera found.",
+    "notFound_microphone": "No microphone found.",
+    "notFound_speaker": "No speaker found.",
+    "notReadable": "The device is in use by another application.",
+    "notReadable_camera": "The camera is in use by another application.",
+    "notReadable_microphone": "The microphone is in use by another application.",
+    "notReadable_speaker": "The speaker is in use by another application.",
+    "failed": "Device error: {{message}}",
+    "failed_camera": "Camera error: {{message}}",
+    "failed_microphone": "Microphone error: {{message}}",
+    "failed_speaker": "Speaker error: {{message}}"
+  },
+  "join": {
+    "mediaServer": "Cannot reach the media server (LiveKit). Make sure it is running and LIVEKIT_URL is correct.",
+    "network": "Network error. Check your connection and try again.",
+    "failed": "Unable to connect. Please try again."
+  },
+  "effects": {
+    "tooManyBackgrounds": "You can keep up to {{max, number}} uploaded backgrounds.",
+    "badType": "Please choose a JPG, PNG or WebP image.",
+    "tooLarge": "The image must be smaller than {{size}}.",
+    "unreadable": "Couldn't read that image.",
+    "storageFull": "Couldn't save the image. Your browser's storage may be full or disabled.",
+    "noBackend": "Virtual backgrounds aren't supported on this device.",
+    "backgroundLoad": "Couldn't load the background image.",
+    "videoStopped": "Virtual background stopped. Your camera is shown without it.",
+    "denoiseUnavailable": "Noise suppression is unavailable right now. Your microphone is sent as is.",
+    "applyBackground": "Couldn't apply the background effect.",
+    "applyDenoise": "Couldn't apply noise suppression."
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.history/
+*.log
+.DS_Store
+coverage/
+recordings/
+playwright-report/
+test-results/
+agent/.venv/
+__pycache__/
+.ruff_cache/
+docker-compose.override.yml
+# Your own logo for BRAND_LOGO (docker-compose.yml mounts it at public/brand).
+/brand/

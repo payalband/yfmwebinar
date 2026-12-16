@@ -1,0 +1,90 @@
+{
+  "title": "Paramètres",
+  "close": "Fermer les paramètres",
+  "done": "Terminé",
+  "deviceSettings": "Paramètres des appareils",
+  "sections": {
+    "video": "Vidéo",
+    "audio": "Audio",
+    "dataSaver": "Économiseur de données",
+    "general": "Général"
+  },
+  "camera": {
+    "label": "Caméra",
+    "loading": "Chargement de la caméra...",
+    "none": "Aucune caméra disponible"
+  },
+  "microphone": {
+    "label": "Microphone"
+  },
+  "speaker": {
+    "label": "Haut-parleur",
+    "test": "Tester",
+    "testTitle": "Émettre un son de test",
+    "testFailed": "Impossible d'émettre le son de test : {{message}}",
+    "unsupported": "Ce navigateur ne permet pas de choisir le haut-parleur. Le son est diffusé sur la sortie par défaut du système."
+  },
+  "devices": {
+    "loading": "Chargement des appareils...",
+    "blocked": "Autorisez l'accès pour choisir",
+    "blocked_camera": "Autorisez l'accès à la caméra pour choisir",
+    "blocked_microphone": "Autorisez l'accès au microphone pour choisir",
+    "blocked_speaker": "Autorisez l'accès au haut-parleur pour choisir",
+    "none": "Aucun appareil trouvé",
+    "none_camera": "Aucune caméra trouvée",
+    "none_microphone": "Aucun microphone trouvé",
+    "none_speaker": "Aucun haut-parleur trouvé",
+    "numbered": "Appareil {{number}}",
+    "numbered_camera": "Caméra {{number}}",
+    "numbered_microphone": "Microphone {{number}}",
+    "numbered_speaker": "Haut-parleur {{number}}"
+  },
+  "background": {
+    "label": "Arrière-plan",
+    "hint": "Activez votre caméra pour prévisualiser l'arrière-plan.",
+    "none": "Aucun",
+    "blur": "Flou",
+    "upload": "Importer",
+    "uploadTitle": "Importer une image (JPG, PNG ou WebP, {{size}} max., {{max, number}} images max.)",
+    "uploadFailed": "Impossible d'importer l'image.",
+    "defaultName": "Mon arrière-plan",
+    "delete": "Supprimer l'arrière-plan",
+    "deleteName": "Supprimer {{name}}",
+    "deleteTitle": "Supprimer l'arrière-plan ?",
+    "deleteMessage": "Cette image sera supprimée de ce navigateur.",
+    "deleteConfirm": "Supprimer",
+    "deleteFailed": "Impossible de supprimer l'arrière-plan.",
+    "images": {
+      "snowy-forest": "Forêt enneigée",
+      "modern-office": "Bureau moderne",
+      "bookshelf": "Bibliothèque",
+      "beach": "Plage",
+      "mountain-lake": "Lac de montagne",
+      "abstract-waves": "Vagues abstraites",
+      "living-room": "Salon",
+      "cafe": "Café",
+      "minimal-wall": "Mur minimaliste",
+      "city-skyline": "Panorama urbain",
+      "soft-gradient": "Dégradé doux",
+      "dark-studio": "Studio sombre"
+    }
+  },
+  "denoise": {
+    "title": "Suppression du bruit",
+    "text": "L'IA supprime les bruits de fond captés par votre microphone"
+  },
+  "sounds": {
+    "title": "Notifications sonores",
+    "text": "Son pour les messages du chat, les mains levées, les demandes de participation et les arrivées ou départs de participants"
+  },
+  "dataSaver": {
+    "video": "Vidéo des autres",
+    "videoHigh": "Meilleure qualité",
+    "videoLow": "Qualité réduite",
+    "videoOff": "Désactivée",
+    "videoHint": "Consomme moins de données sur les connexions lentes ou limitées. Les partages d'écran s'affichent toujours.",
+    "selfView": "Masquer ma propre vidéo",
+    "selfViewText": "Les autres vous voient toujours ; seule votre propre vignette ne l'affiche plus"
+  },
+  "permissionBlocked": "L'accès à la caméra ou au microphone est bloqué. Autorisez-le dans les paramètres du site de votre navigateur (l'icône dans la barre d'adresse), puis rouvrez les Paramètres."
+}

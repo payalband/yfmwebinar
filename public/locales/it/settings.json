@@ -1,0 +1,90 @@
+{
+  "title": "Impostazioni",
+  "close": "Chiudi impostazioni",
+  "done": "Fine",
+  "deviceSettings": "Impostazioni dispositivo",
+  "sections": {
+    "video": "Video",
+    "audio": "Audio",
+    "dataSaver": "Risparmio dati",
+    "general": "Generale"
+  },
+  "camera": {
+    "label": "Videocamera",
+    "loading": "Caricamento videocamera...",
+    "none": "Nessuna videocamera disponibile"
+  },
+  "microphone": {
+    "label": "Microfono"
+  },
+  "speaker": {
+    "label": "Altoparlante",
+    "test": "Prova",
+    "testTitle": "Riproduci suono di prova",
+    "testFailed": "Impossibile riprodurre il suono di prova: {{message}}",
+    "unsupported": "Questo browser non supporta la selezione dell'altoparlante. L'audio viene riprodotto sull'uscita predefinita del sistema."
+  },
+  "devices": {
+    "loading": "Caricamento dispositivi...",
+    "blocked": "Consenti l'accesso per scegliere",
+    "blocked_camera": "Consenti l'accesso alla videocamera per scegliere",
+    "blocked_microphone": "Consenti l'accesso al microfono per scegliere",
+    "blocked_speaker": "Consenti l'accesso all'altoparlante per scegliere",
+    "none": "Nessun dispositivo trovato",
+    "none_camera": "Nessuna videocamera trovata",
+    "none_microphone": "Nessun microfono trovato",
+    "none_speaker": "Nessun altoparlante trovato",
+    "numbered": "Dispositivo {{number}}",
+    "numbered_camera": "Videocamera {{number}}",
+    "numbered_microphone": "Microfono {{number}}",
+    "numbered_speaker": "Altoparlante {{number}}"
+  },
+  "background": {
+    "label": "Sfondo",
+    "hint": "Attiva la videocamera per vedere l'anteprima dello sfondo.",
+    "none": "Nessuno",
+    "blur": "Sfocatura",
+    "upload": "Carica",
+    "uploadTitle": "Carica un'immagine (JPG, PNG o WebP, fino a {{size}}, massimo {{max, number}})",
+    "uploadFailed": "Impossibile caricare l'immagine.",
+    "defaultName": "Il mio sfondo",
+    "delete": "Elimina sfondo",
+    "deleteName": "Elimina {{name}}",
+    "deleteTitle": "Eliminare lo sfondo?",
+    "deleteMessage": "Questa immagine verrà rimossa da questo browser.",
+    "deleteConfirm": "Elimina",
+    "deleteFailed": "Impossibile eliminare lo sfondo.",
+    "images": {
+      "snowy-forest": "Foresta innevata",
+      "modern-office": "Ufficio moderno",
+      "bookshelf": "Libreria",
+      "beach": "Spiaggia",
+      "mountain-lake": "Lago di montagna",
+      "abstract-waves": "Onde astratte",
+      "living-room": "Soggiorno",
+      "cafe": "Caffè",
+      "minimal-wall": "Parete minimal",
+      "city-skyline": "Skyline urbano",
+      "soft-gradient": "Sfumatura delicata",
+      "dark-studio": "Studio scuro"
+    }
+  },
+  "denoise": {
+    "title": "Riduzione del rumore",
+    "text": "L'IA rimuove il rumore di fondo dal microfono"
+  },
+  "sounds": {
+    "title": "Notifiche sonore",
+    "text": "Suono per messaggi in chat, mani alzate, richieste di accesso e persone che entrano o escono"
+  },
+  "dataSaver": {
+    "video": "Video degli altri",
+    "videoHigh": "Qualità migliore",
+    "videoLow": "Qualità bassa",
+    "videoOff": "Disattivato",
+    "videoHint": "Usa meno dati su connessioni lente o a consumo. Le condivisioni dello schermo sono sempre visibili.",
+    "selfView": "Nascondi il mio video",
+    "selfViewText": "Gli altri ti vedono ancora; solo il tuo riquadro smette di mostrarlo"
+  },
+  "permissionBlocked": "L'accesso a videocamera o microfono è bloccato. Consentilo nelle impostazioni del sito del browser (l'icona nella barra degli indirizzi), poi riapri Impostazioni."
+}

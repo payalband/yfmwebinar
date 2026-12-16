@@ -1,0 +1,62 @@
+{
+  "title": "Chat",
+  "titleUnread_one": "Chat ({{count, number}} ungelesene Nachricht)",
+  "titleUnread_other": "Chat ({{count, number}} ungelesene Nachrichten)",
+  "download": "Chat herunterladen",
+  "close": "Chat schließen",
+  "everyone": "Alle",
+  "message": "Nachricht",
+  "send": "Senden",
+  "placeholder": {
+    "everyone": "Nachricht an alle...",
+    "private": "Private Nachricht an {{name}}...",
+    "off": "Der Host hat den Chat ausgeschaltet",
+    "left": "{{name}} hat die Besprechung verlassen",
+    "privateOff": "Der Host hat private Nachrichten ausgeschaltet"
+  },
+  "attach": {
+    "everyone": "Datei an alle senden",
+    "private": "Datei an {{name}} senden"
+  },
+  "empty": "Noch keine Nachrichten. Sagen Sie Hallo!",
+  "private": "Privat",
+  "replyPrivately": "{{name}} privat antworten",
+  "dm": {
+    "searchLabel": "Personen für private Nachrichten suchen",
+    "back": "Alle privaten Chats",
+    "empty": "Nur Sie und {{name}} sehen die Nachrichten hier.",
+    "left": "Hat die Besprechung verlassen",
+    "you": "Sie: {{text}}",
+    "nobody": "Noch ist niemand sonst hier."
+  },
+  "emoji": {
+    "open": "Emoji einfügen",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "Beigetreten: {{names}}",
+    "left": "Verlassen: {{names}}"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (privat): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (privat): {{file}}"
+  },
+  "notSent": "Nachricht nicht gesendet: {{message}}",
+  "file": {
+    "download": "{{name}} herunterladen",
+    "sending": "Wird gesendet… {{percent}}",
+    "notSent": "Nicht gesendet",
+    "tooLarge": "Dateien dürfen höchstens {{size}} groß sein.",
+    "empty": "Diese Datei ist leer.",
+    "failed": "Datei nicht gesendet: {{message}}"
+  },
+  "nothingToDownload": "Es gibt noch keine Nachrichten zum Herunterladen.",
+  "transcript": {
+    "title": "Chat · {{room}} · {{date}}",
+    "joined": "{{name}} ist beigetreten",
+    "left": "{{name}} hat die Besprechung verlassen",
+    "private": "{{from}} → {{to}} (privat)"
+  }
+}

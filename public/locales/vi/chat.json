@@ -1,0 +1,61 @@
+{
+  "title": "Trò chuyện",
+  "titleUnread_other": "Trò chuyện ({{count, number}} tin nhắn chưa đọc)",
+  "download": "Tải xuống cuộc trò chuyện",
+  "close": "Đóng trò chuyện",
+  "everyone": "Mọi người",
+  "message": "Tin nhắn",
+  "send": "Gửi",
+  "placeholder": {
+    "everyone": "Nhắn cho mọi người...",
+    "private": "Nhắn riêng cho {{name}}...",
+    "off": "Người chủ trì đã tắt trò chuyện",
+    "left": "{{name}} đã rời cuộc họp",
+    "privateOff": "Người chủ trì đã tắt tin nhắn riêng"
+  },
+  "attach": {
+    "everyone": "Gửi tệp cho mọi người",
+    "private": "Gửi tệp cho {{name}}"
+  },
+  "empty": "Chưa có tin nhắn nào. Hãy chào mọi người!",
+  "private": "Riêng tư",
+  "replyPrivately": "Trả lời riêng {{name}}",
+  "dm": {
+    "searchLabel": "Tìm người để nhắn riêng",
+    "back": "Tất cả cuộc trò chuyện riêng",
+    "empty": "Chỉ bạn và {{name}} có thể thấy tin nhắn ở đây.",
+    "left": "Đã rời cuộc họp",
+    "you": "Bạn: {{text}}",
+    "nobody": "Chưa có ai khác ở đây."
+  },
+  "emoji": {
+    "open": "Chèn biểu tượng cảm xúc",
+    "title": "Biểu tượng cảm xúc"
+  },
+  "presence": {
+    "joined": "{{names}} đã tham gia",
+    "left": "{{names}} đã rời đi"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (riêng): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (riêng): {{file}}"
+  },
+  "notSent": "Chưa gửi được tin nhắn: {{message}}",
+  "file": {
+    "download": "Tải xuống {{name}}",
+    "sending": "Đang gửi… {{percent}}",
+    "notSent": "Chưa gửi",
+    "tooLarge": "Tệp tối đa {{size}}.",
+    "empty": "Tệp này trống.",
+    "failed": "Chưa gửi được tệp: {{message}}"
+  },
+  "nothingToDownload": "Chưa có tin nhắn nào để tải xuống.",
+  "transcript": {
+    "title": "Trò chuyện · {{room}} · {{date}}",
+    "joined": "{{name}} đã tham gia",
+    "left": "{{name}} đã rời đi",
+    "private": "{{from}} → {{to}} (riêng)"
+  }
+}

@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* ---------- Offline page (offline.html, shown by the service worker) ---------- */
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(99, 102, 241, 0.25), transparent),
+        radial-gradient(900px 500px at 110% 110%, rgba(34, 211, 238, 0.15), transparent), var(--bg);
+}
+
+.offline-card {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 24px;
+    box-shadow: 0 20px 60px var(--shadow-soft);
+}
+
+.offline-card h1 {
+    margin: 8px 0 0;
+    font-size: 22px;
+}
+
+.offline-card p {
+    margin: 0 0 8px;
+    line-height: 1.5;
+}

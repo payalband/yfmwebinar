@@ -1,0 +1,87 @@
+{
+  "name": "mirotalk-lk",
+  "version": "2.1.0",
+  "description": "Simple, production-ready WebRTC video conferencing powered by LiveKit",
+  "main": "src/server.ts",
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-include='shared/**' --test-coverage-include='public/js/common/utils/**' --test-coverage-include='public/js/core/{lifecycle,messages}.ts' --test-coverage-include='public/js/features/chat/{model,transport}.ts' --test-coverage-include='public/js/features/host/policy.ts' --test-coverage-include='public/js/features/recording/{choice,recovery,media,uploader,browser-recording}.ts' --test-coverage-include='public/js/features/whiteboard/sync.ts' --test-coverage-include='public/js/features/network-check/report.ts' --test-coverage-include='public/js/features/invite/calendar.ts' --test-coverage-include='public/js/features/feedback/survey-link.ts' --test-coverage-include='public/js/features/attendance/report.ts' --test-coverage-include='public/js/features/lobby/launch.ts' --test-coverage-include='public/js/features/embed/messages.ts' --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=90",
+    "test:e2e": "playwright test",
+    "lint": "eslint . && oxlint && prettier --check .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.client.json && tsc -p tsconfig.sw.json && tsc -p tsconfig.test.json",
+    "lint:fix": "eslint . --fix && prettier --write . && oxlint",
+    "format": "prettier --write .",
+    "start": "node src/server.ts",
+    "dev": "node --watch-path=src --watch-path=shared src/server.ts",
+    "hash-password": "node src/cli/hash-password.ts",
+    "livekit:dev": "docker run --rm -p 7880:7880 -p 7881:7881 -p 7882:7882/udp --add-host=host.docker.internal:host-gateway -e LIVEKIT_CONFIG=\"webhook: {api_key: devkey, urls: [http://host.docker.internal:3030/api/webhooks/livekit], filter_params: {include_events: [room_started, room_finished, participant_joined, participant_left, egress_ended]}}\" livekit/livekit-server:v1.13.11 --dev --bind 0.0.0.0 --node-ip 127.0.0.1",
+    "recording:dev": "mkdir -p recordings && chmod 777 recordings && docker compose -f docker-compose.dev.yml up",
+    "captions:dev": "docker compose -f docker-compose.dev.yml --profile captions up --build livekit agent whisper whisper-model"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "Miroslav Pejic",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miroslavpejic85/mirotalk-lk.git"
+  },
+  "homepage": "https://github.com/miroslavpejic85/mirotalk-lk",
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/lib-storage": "^3.1189.0",
+    "@emoji-mart/data": "^1.2.1",
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@longpipe/livekit": "^0.0.3",
+    "@sentry/node": "^11.27.0",
+    "compression": "^1.8.2",
+    "emoji-mart": "^5.6.0",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "i18next": "^27.2.12",
+    "i18next-browser-languagedetector": "^8.3.1",
+    "i18next-http-backend": "^4.1.3",
+    "i18next-http-middleware": "^3.11.2",
+    "livekit-client": "^2.26.3",
+    "livekit-server-sdk": "^2.20.2",
+    "longpipe": "^0.0.29",
+    "openid-client": "^6.9.1",
+    "prom-client": "^15.1.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "redis": "^6.4.0",
+    "uqr": "^0.1.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "espree": "^11.2.0",
+    "globals": "^17.15.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@excalidraw/excalidraw": {
+      "nanoid": "^3.3.20",
+      "@excalidraw/mermaid-to-excalidraw": {
+        "nanoid": "^5.1.16",
+        "@mermaid-js/parser": "^1.2.1"
+      }
+    },
+    "katex": "^0.18.11",
+    "lodash-es": "^4.18.1"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "description": "MiroTalk LK - eenvoudige, veilige videovergaderingen, mogelijk gemaakt door LiveKit.",
+  "close": "Sluiten",
+  "cancel": "Annuleren",
+  "confirm": "Bevestigen",
+  "dismiss": "Negeren",
+  "optional": "(optioneel)",
+  "you": "Jij",
+  "youTag": "(Jij)",
+  "host": "Host",
+  "cohost": "Co-host",
+  "attendee": "Toeschouwer",
+  "participant": "Deelnemer",
+  "language": "Taal",
+  "theme": {
+    "toLight": "Naar licht thema",
+    "toDark": "Naar donker thema"
+  },
+  "camera": {
+    "off": "Camera staat uit",
+    "switch": "Camera wisselen"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} en {{count, number}} ander",
+    "andOthers_other": "{{first}}, {{second}} en {{count, number}} anderen"
+  },
+  "offline": {
+    "title": "Je bent offline",
+    "message": "Controleer je internetverbinding. De pagina wordt opnieuw geladen zodra je weer online bent.",
+    "retry": "Opnieuw proberen"
+  }
+}

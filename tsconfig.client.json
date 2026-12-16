@@ -1,0 +1,19 @@
+{
+  // The browser app and the shared/ code it uses.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2023", "dom", "dom.iterable", "dom.asynciterable"],
+    "types": [],
+    // URLs the server maps to npm packages (src/static.js), checked against those packages' own types.
+    "paths": {
+      "/vendor/i18next.js": ["./node_modules/i18next/index.d.mts"],
+      "/vendor/i18next-http-backend.js": ["./node_modules/i18next-http-backend/index.d.mts"],
+      "/vendor/i18next-browser-languagedetector.js": ["./node_modules/i18next-browser-languagedetector/index.d.mts"],
+      "/vendor/emoji-mart.js": ["./node_modules/emoji-mart/dist/index.d.ts"],
+      "/vendor/uqr.js": ["./node_modules/uqr/dist/index.d.mts"]
+    },
+    // Handlers return a promise when they start work and nothing when they don't (`if (busy) return;`).
+    "noImplicitReturns": false
+  },
+  "include": ["public/js/**/*.ts", "shared/**/*.ts", "types/browser.d.ts"]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Instellingen",
+  "close": "Instellingen sluiten",
+  "done": "Klaar",
+  "deviceSettings": "Apparaatinstellingen",
+  "sections": {
+    "video": "Video",
+    "audio": "Audio",
+    "dataSaver": "Databesparing",
+    "general": "Algemeen"
+  },
+  "camera": {
+    "label": "Camera",
+    "loading": "Camera laden...",
+    "none": "Geen camera beschikbaar"
+  },
+  "microphone": {
+    "label": "Microfoon"
+  },
+  "speaker": {
+    "label": "Luidspreker",
+    "test": "Testen",
+    "testTitle": "Testgeluid afspelen",
+    "testFailed": "Kan testgeluid niet afspelen: {{message}}",
+    "unsupported": "Deze browser ondersteunt het kiezen van een luidspreker niet. Audio wordt afgespeeld via de standaarduitvoer van het systeem."
+  },
+  "devices": {
+    "loading": "Apparaten laden...",
+    "blocked": "Sta toegang toe om te kiezen",
+    "blocked_camera": "Sta cameratoegang toe om te kiezen",
+    "blocked_microphone": "Sta microfoontoegang toe om te kiezen",
+    "blocked_speaker": "Sta luidsprekertoegang toe om te kiezen",
+    "none": "Geen apparaat gevonden",
+    "none_camera": "Geen camera gevonden",
+    "none_microphone": "Geen microfoon gevonden",
+    "none_speaker": "Geen luidspreker gevonden",
+    "numbered": "Apparaat {{number}}",
+    "numbered_camera": "Camera {{number}}",
+    "numbered_microphone": "Microfoon {{number}}",
+    "numbered_speaker": "Luidspreker {{number}}"
+  },
+  "background": {
+    "label": "Achtergrond",
+    "hint": "Zet je camera aan om de achtergrond te bekijken.",
+    "none": "Geen",
+    "blur": "Vervagen",
+    "upload": "Uploaden",
+    "uploadTitle": "Upload een afbeelding (JPG, PNG of WebP, tot {{size}}, max. {{max, number}})",
+    "uploadFailed": "Kan de afbeelding niet uploaden.",
+    "defaultName": "Mijn achtergrond",
+    "delete": "Achtergrond verwijderen",
+    "deleteName": "{{name}} verwijderen",
+    "deleteTitle": "Achtergrond verwijderen?",
+    "deleteMessage": "Deze afbeelding wordt uit deze browser verwijderd.",
+    "deleteConfirm": "Verwijderen",
+    "deleteFailed": "Kan de achtergrond niet verwijderen.",
+    "images": {
+      "snowy-forest": "Besneeuwd bos",
+      "modern-office": "Modern kantoor",
+      "bookshelf": "Boekenkast",
+      "beach": "Strand",
+      "mountain-lake": "Bergmeer",
+      "abstract-waves": "Abstracte golven",
+      "living-room": "Woonkamer",
+      "cafe": "Café",
+      "minimal-wall": "Minimalistische muur",
+      "city-skyline": "Skyline",
+      "soft-gradient": "Zacht verloop",
+      "dark-studio": "Donkere studio"
+    }
+  },
+  "denoise": {
+    "title": "Ruisonderdrukking",
+    "text": "AI verwijdert achtergrondgeluid uit je microfoon"
+  },
+  "sounds": {
+    "title": "Geluidsmeldingen",
+    "text": "Geluidje bij chatberichten, opgestoken handen, toegangsverzoeken en mensen die deelnemen of vertrekken"
+  },
+  "dataSaver": {
+    "video": "Video van anderen",
+    "videoHigh": "Beste kwaliteit",
+    "videoLow": "Lage kwaliteit",
+    "videoOff": "Uit",
+    "videoHint": "Gebruikt minder data bij trage of beperkte verbindingen. Schermdelingen worden altijd getoond.",
+    "selfView": "Mijn eigen video verbergen",
+    "selfViewText": "Anderen zien je nog steeds; alleen je eigen tegel toont het niet meer"
+  },
+  "permissionBlocked": "Toegang tot camera of microfoon is geblokkeerd. Sta dit toe in de site-instellingen van je browser (het pictogram in de adresbalk) en open daarna Instellingen opnieuw."
+}

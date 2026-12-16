@@ -1,0 +1,123 @@
+{
+  "tagline": "Visioconférences simples et sécurisées",
+  "home": "Aller à la page d'accueil",
+  "toggleMic": "Activer/désactiver le micro",
+  "toggleCam": "Activer/désactiver la caméra",
+  "toggleScreen": "Partager votre écran en rejoignant",
+  "name": "Votre nom",
+  "namePlaceholder": "ex. Alex",
+  "room": "Salle",
+  "randomRoom": "Générer une salle aléatoire",
+  "password": "Mot de passe",
+  "passwordPlaceholder": "Verrouillez une nouvelle salle ou rejoignez une salle verrouillée",
+  "e2ee": {
+    "label": "Chiffrement de bout en bout",
+    "text": "Seules les personnes ayant le lien peuvent voir et entendre une nouvelle réunion. Pas d'enregistrement sur le serveur ni de sous-titres.",
+    "unsupported": "Ce navigateur ne peut pas rejoindre les réunions chiffrées de bout en bout. Essayez une version récente de Chrome, Edge, Firefox ou Safari.",
+    "keyMissing": "Cette réunion est chiffrée de bout en bout. Ouvrez le lien d'invitation complet, avec sa clé, pour la rejoindre.",
+    "notEncrypted": "Cette réunion n'est pas chiffrée de bout en bout. Désactivez le chiffrement de bout en bout pour la rejoindre."
+  },
+  "security": {
+    "title": "Options de sécurité",
+    "hint": "Mot de passe, chiffrement de bout en bout"
+  },
+  "join": "Rejoindre la réunion",
+  "schedule": "Planifier pour plus tard",
+  "install": {
+    "button": "Installer",
+    "ios": "Pour installer l'app, touchez Partager, puis Sur l'écran d'accueil."
+  },
+  "joining": "Connexion...",
+  "poweredBy": "Propulsé par",
+  "sourceCode": "Code source",
+  "wait": {
+    "host": "En attente de l'hôte de cette réunion. Vous la rejoindrez automatiquement.",
+    "knock": "Demande de participation… Vous rejoindrez la réunion dès que l'hôte vous aura admis."
+  },
+  "nameRequired": "Veuillez saisir votre nom.",
+  "roomInvalid": "Le nom de la salle ne peut contenir que des lettres, des chiffres, « - » et « _ » (max. {{max}}).",
+  "passwordNotApplied": "Cette réunion était déjà en cours : votre mot de passe n'a donc pas été appliqué. Seul l'hôte peut la verrouiller.",
+  "preview": {
+    "permissionDenied": "Accès à la caméra refusé",
+    "unavailable": "Caméra indisponible"
+  },
+  "auth": {
+    "signedInAs": "Connecté en tant que {{user}}.",
+    "hostsOnly": "Seuls les hôtes peuvent démarrer de nouvelles réunions.",
+    "signIn": "Connexion hôte",
+    "signOut": "Se déconnecter",
+    "signedIn": "Connecté en tant que {{user}}",
+    "signedOut": "Déconnecté",
+    "ssoFailed": "L'authentification unique n'a pas fonctionné. Veuillez réessayer.",
+    "ssoNotAllowed": "Ce compte n'est pas autorisé à animer des réunions."
+  },
+  "login": {
+    "title": "Connexion hôte",
+    "hint": "Connectez-vous pour démarrer de nouvelles réunions. Les invités n'ont pas besoin de compte.",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "missing": "Veuillez saisir votre nom d'utilisateur et votre mot de passe.",
+    "sso": "Se connecter avec {{provider}}",
+    "or": "ou"
+  },
+  "netcheck": {
+    "open": "Tester votre connexion",
+    "title": "Test de connexion",
+    "intro": "Vérifie si vous pouvez bien joindre le serveur de réunion depuis ce réseau. Cela prend environ 10 secondes.",
+    "checking": "Vérification…",
+    "measuring": "Mesure en cours…",
+    "again": "Relancer le test",
+    "report": {
+      "copy": "Copier le rapport de diagnostic",
+      "copied": "Rapport de diagnostic copié dans le presse-papiers.",
+      "copyFailed": "Impossible de copier le rapport de diagnostic.",
+      "skipped": "Non testé",
+      "missing": "Indisponible"
+    },
+    "server": {
+      "title": "Serveur de réunion",
+      "ok": "Joignable",
+      "failed": "Injoignable"
+    },
+    "media": {
+      "title": "Connexion audio et vidéo",
+      "ok": "Connecté (transport inconnu)",
+      "udp": "Connexion directe (UDP)",
+      "tcp": "Via TCP (l'UDP semble bloqué)",
+      "relay": "Via le serveur relais (TURN sur {{protocol}})",
+      "relayUnknown": "Via le serveur relais (TURN, protocole inconnu)",
+      "failed": "Connexion impossible"
+    },
+    "turn": {
+      "title": "Serveur relais (TURN)",
+      "notNeeded": "Pas nécessaire",
+      "inUse": "Utilisé",
+      "ok": "Fonctionne",
+      "failed": "Bloqué",
+      "blockedNotNeeded": "Bloqué, mais pas nécessaire sur ce réseau",
+      "unavailable": "Non configuré sur ce serveur"
+    },
+    "quality": {
+      "title": "Qualité de la connexion",
+      "detail": "Envoi {{upload}} · délai {{rtt}} · perte de paquets {{loss}}"
+    },
+    "verdict": {
+      "good": "Tout est prêt pour vos réunions.",
+      "fair": "Vous pouvez rejoindre, mais la qualité de l'appel peut en souffrir.",
+      "poor": "Votre connexion risque d'avoir du mal pendant une réunion.",
+      "failed": "Vous ne pouvez pas rejoindre de réunion depuis ce réseau pour le moment.",
+      "error": "Le test n'a pas pu être effectué."
+    },
+    "hint": {
+      "server": "Votre navigateur ne peut pas joindre le serveur de réunion. Vérifiez votre connexion Internet : un pare-feu, un proxy ou un VPN le bloque peut-être. Ou essayez un autre réseau.",
+      "blocked": "Votre réseau bloque les connexions nécessaires aux appels, y compris le serveur relais. Essayez un autre réseau (comme le partage de connexion de votre téléphone) ou désactivez votre VPN ou proxy.",
+      "noTurn": "Votre réseau bloque les ports nécessaires aux appels, et ce serveur n'a pas de relais (TURN) pour les contourner. Essayez un autre réseau, ou demandez à l'administrateur du serveur de configurer TURN sur TLS sur le port 443.",
+      "tcp": "L'UDP est bloqué sur votre réseau, l'audio et la vidéo passent donc par TCP. Les appels fonctionnent, mais peuvent ralentir ou se figer avec une connexion faible. Autoriser le trafic UDP donne la meilleure qualité.",
+      "relay": "Les connexions directes sont bloquées sur votre réseau, l'audio et la vidéo passent donc par le serveur relais (TURN). Les appels fonctionnent, avec un peu plus de délai.",
+      "upload": "Votre débit d'envoi est faible, les autres risquent de voir votre vidéo en qualité réduite. Fermez les applications qui utilisent le réseau, rapprochez-vous de votre routeur Wi-Fi ou coupez votre caméra.",
+      "latency": "Le délai jusqu'au serveur est élevé, les conversations peuvent donc sembler lentes. Une connexion filaire ou un Wi-Fi plus puissant aide.",
+      "loss": "Une partie des données se perd en chemin, l'audio et la vidéo peuvent donc être hachés. Une connexion filaire ou un Wi-Fi plus puissant aide."
+    }
+  }
+}

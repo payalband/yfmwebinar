@@ -1,0 +1,26 @@
+# Weekly update proposals for everything that's pinned: npm and pip packages, the Docker base images (by digest)
+# and the GitHub Actions in CI (by commit).
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          npm-minor-and-patch:
+              update-types: [minor, patch]
+    - package-ecosystem: pip
+      directory: /agent
+      schedule:
+          interval: weekly
+    - package-ecosystem: docker
+      directories: [/, /agent]
+      schedule:
+          interval: weekly
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          actions:
+              patterns: ['*']

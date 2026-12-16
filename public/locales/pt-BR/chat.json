@@ -1,0 +1,63 @@
+{
+  "title": "Chat",
+  "titleUnread_one": "Chat ({{count, number}} mensagem não lida)",
+  "titleUnread_many": "Chat ({{count, number}} mensagens não lidas)",
+  "titleUnread_other": "Chat ({{count, number}} mensagens não lidas)",
+  "download": "Baixar chat",
+  "close": "Fechar chat",
+  "everyone": "Todos",
+  "message": "Mensagem",
+  "send": "Enviar",
+  "placeholder": {
+    "everyone": "Enviar mensagem para todos...",
+    "private": "Enviar mensagem privada para {{name}}...",
+    "off": "O anfitrião desativou o chat",
+    "left": "{{name}} saiu da reunião",
+    "privateOff": "O anfitrião desativou as mensagens privadas"
+  },
+  "attach": {
+    "everyone": "Enviar um arquivo para todos",
+    "private": "Enviar um arquivo para {{name}}"
+  },
+  "empty": "Nenhuma mensagem ainda. Diga oi!",
+  "private": "Privada",
+  "replyPrivately": "Responder a {{name}} em particular",
+  "dm": {
+    "searchLabel": "Pesquisar pessoas para enviar mensagem privada",
+    "back": "Todas as conversas privadas",
+    "empty": "Só você e {{name}} veem as mensagens aqui.",
+    "left": "Saiu da reunião",
+    "you": "Você: {{text}}",
+    "nobody": "Ainda não há mais ninguém aqui."
+  },
+  "emoji": {
+    "open": "Inserir emoji",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "Entrada de {{names}}",
+    "left": "Saída de {{names}}"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (privada): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (privada): {{file}}"
+  },
+  "notSent": "Mensagem não enviada: {{message}}",
+  "file": {
+    "download": "Baixar {{name}}",
+    "sending": "Enviando… {{percent}}",
+    "notSent": "Não enviado",
+    "tooLarge": "Os arquivos podem ter até {{size}}.",
+    "empty": "Este arquivo está vazio.",
+    "failed": "Arquivo não enviado: {{message}}"
+  },
+  "nothingToDownload": "Ainda não há mensagens para baixar.",
+  "transcript": {
+    "title": "Chat · {{room}} · {{date}}",
+    "joined": "{{name}} entrou",
+    "left": "{{name}} saiu",
+    "private": "{{from}} → {{to}} (privada)"
+  }
+}

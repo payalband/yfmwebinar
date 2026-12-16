@@ -1,0 +1,39 @@
+{
+  "requestFailed": "リクエストに失敗しました（HTTP {{status}}）",
+  "media": {
+    "notAllowed": "デバイスへのアクセスが拒否されました。ブラウザの設定を確認してください。",
+    "notAllowed_camera": "カメラへのアクセスが拒否されました。ブラウザの設定を確認してください。",
+    "notAllowed_microphone": "マイクへのアクセスが拒否されました。ブラウザの設定を確認してください。",
+    "notAllowed_speaker": "スピーカーへのアクセスが拒否されました。ブラウザの設定を確認してください。",
+    "notFound": "デバイスが見つかりません。",
+    "notFound_camera": "カメラが見つかりません。",
+    "notFound_microphone": "マイクが見つかりません。",
+    "notFound_speaker": "スピーカーが見つかりません。",
+    "notReadable": "デバイスは別のアプリで使用中です。",
+    "notReadable_camera": "カメラは別のアプリで使用中です。",
+    "notReadable_microphone": "マイクは別のアプリで使用中です。",
+    "notReadable_speaker": "スピーカーは別のアプリで使用中です。",
+    "failed": "デバイスのエラー：{{message}}",
+    "failed_camera": "カメラのエラー：{{message}}",
+    "failed_microphone": "マイクのエラー：{{message}}",
+    "failed_speaker": "スピーカーのエラー：{{message}}"
+  },
+  "join": {
+    "mediaServer": "メディアサーバー（LiveKit）に接続できません。サーバーが起動していること、LIVEKIT_URL が正しいことを確認してください。",
+    "network": "ネットワークエラーです。接続を確認して、もう一度お試しください。",
+    "failed": "接続できません。もう一度お試しください。"
+  },
+  "effects": {
+    "tooManyBackgrounds": "アップロードした背景は {{max, number}} 個まで保存できます。",
+    "badType": "JPG、PNG、または WebP の画像を選択してください。",
+    "tooLarge": "画像のサイズは {{size}} 未満にしてください。",
+    "unreadable": "画像を読み込めませんでした。",
+    "storageFull": "画像を保存できませんでした。ブラウザのストレージがいっぱいか、無効になっている可能性があります。",
+    "noBackend": "このデバイスはバーチャル背景に対応していません。",
+    "backgroundLoad": "背景画像を読み込めませんでした。",
+    "videoStopped": "バーチャル背景が停止しました。カメラ映像は背景なしで表示されています。",
+    "denoiseUnavailable": "現在、ノイズ抑制を使用できません。マイクの音声はそのまま送信されます。",
+    "applyBackground": "背景エフェクトを適用できませんでした。",
+    "applyDenoise": "ノイズ抑制を適用できませんでした。"
+  }
+}

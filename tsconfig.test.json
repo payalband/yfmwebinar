@@ -1,0 +1,17 @@
+{
+  // The unit, API and architecture tests (Node, with fakes of the browser modules' DOM and LiveKit parts) and the
+  // Playwright end-to-end tests, whose callbacks run in the page.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2023", "dom", "dom.iterable", "dom.asynciterable"],
+    "types": ["node"],
+    // Test callbacks return a promise when they start work and nothing when they don't.
+    "noImplicitReturns": false,
+    // Modules the tests import in the page, by the URL the server serves them at.
+    "paths": {
+      "/js/*": ["./public/js/*"],
+      "/shared/*": ["./shared/*"]
+    }
+  },
+  "include": ["test/**/*.ts", "e2e/**/*.ts", "playwright.config.ts", "types/browser.d.ts"]
+}

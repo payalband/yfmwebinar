@@ -1,0 +1,61 @@
+{
+  "title": "チャット",
+  "titleUnread_other": "チャット（未読 {{count, number}} 件）",
+  "download": "チャットをダウンロード",
+  "close": "チャットを閉じる",
+  "everyone": "全員",
+  "message": "メッセージ",
+  "send": "送信",
+  "placeholder": {
+    "everyone": "全員にメッセージを送信...",
+    "private": "{{name}} さんにプライベートメッセージを送信...",
+    "off": "ホストがチャットをオフにしました",
+    "left": "{{name}} さんは会議から退出しました",
+    "privateOff": "ホストがプライベートメッセージをオフにしました"
+  },
+  "attach": {
+    "everyone": "全員にファイルを送信",
+    "private": "{{name}} さんにファイルを送信"
+  },
+  "empty": "まだメッセージはありません。挨拶してみましょう！",
+  "private": "プライベート",
+  "replyPrivately": "{{name}} さんにプライベートで返信",
+  "dm": {
+    "searchLabel": "プライベートメッセージを送る相手を検索",
+    "back": "すべてのプライベートチャット",
+    "empty": "ここでのメッセージはあなたと {{name}} さんだけに表示されます。",
+    "left": "会議から退出しました",
+    "you": "自分: {{text}}",
+    "nobody": "まだ他の参加者はいません。"
+  },
+  "emoji": {
+    "open": "絵文字を挿入",
+    "title": "絵文字"
+  },
+  "presence": {
+    "joined": "{{names}} が参加しました",
+    "left": "{{names}} が退出しました"
+  },
+  "notify": {
+    "message": "{{name}}：{{text}}",
+    "message_private": "{{name}}（プライベート）：{{text}}",
+    "file": "{{name}}：{{file}}",
+    "file_private": "{{name}}（プライベート）：{{file}}"
+  },
+  "notSent": "メッセージを送信できませんでした：{{message}}",
+  "file": {
+    "download": "{{name}} をダウンロード",
+    "sending": "送信しています… {{percent}}",
+    "notSent": "未送信",
+    "tooLarge": "ファイルのサイズは {{size}} までです。",
+    "empty": "このファイルは空です。",
+    "failed": "ファイルを送信できませんでした：{{message}}"
+  },
+  "nothingToDownload": "ダウンロードできるメッセージはまだありません。",
+  "transcript": {
+    "title": "チャット · {{room}} · {{date}}",
+    "joined": "{{name}} さんが参加しました",
+    "left": "{{name}} さんが退出しました",
+    "private": "{{from}} → {{to}}（プライベート）"
+  }
+}

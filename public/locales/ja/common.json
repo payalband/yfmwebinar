@@ -1,0 +1,32 @@
+{
+  "description": "MiroTalk LK - LiveKit を利用した、シンプルで安全なビデオ会議。",
+  "close": "閉じる",
+  "cancel": "キャンセル",
+  "confirm": "確認",
+  "dismiss": "閉じる",
+  "optional": "（任意）",
+  "you": "自分",
+  "youTag": "（自分）",
+  "host": "ホスト",
+  "cohost": "共同ホスト",
+  "attendee": "視聴者",
+  "participant": "参加者",
+  "language": "言語",
+  "theme": {
+    "toLight": "ライトテーマに切り替え",
+    "toDark": "ダークテーマに切り替え"
+  },
+  "camera": {
+    "off": "カメラはオフです",
+    "switch": "カメラを切り替え"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_other": "{{first}}、{{second}}、他 {{count, number}} 人"
+  },
+  "offline": {
+    "title": "オフラインです",
+    "message": "インターネット接続を確認してください。オンラインに戻るとページが再読み込みされます。",
+    "retry": "再試行"
+  }
+}

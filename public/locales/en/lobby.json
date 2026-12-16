@@ -1,0 +1,123 @@
+{
+  "tagline": "Simple, secure video meetings",
+  "home": "Go to the home page",
+  "toggleMic": "Toggle microphone",
+  "toggleCam": "Toggle camera",
+  "toggleScreen": "Share your screen when you join",
+  "name": "Your name",
+  "namePlaceholder": "e.g. Alex",
+  "room": "Room",
+  "randomRoom": "Generate random room",
+  "password": "Password",
+  "passwordPlaceholder": "Lock a new room or join a locked one",
+  "e2ee": {
+    "label": "End-to-end encryption",
+    "text": "Only people with the link can see and hear a new meeting. No server recording or captions.",
+    "unsupported": "This browser can't join end-to-end encrypted meetings. Try an up-to-date Chrome, Edge, Firefox or Safari.",
+    "keyMissing": "This meeting is end-to-end encrypted. Open the full invite link, with its key, to join.",
+    "notEncrypted": "This meeting isn't end-to-end encrypted. Turn off end-to-end encryption to join it."
+  },
+  "security": {
+    "title": "Security options",
+    "hint": "Password, end-to-end encryption"
+  },
+  "join": "Join meeting",
+  "schedule": "Schedule for later",
+  "install": {
+    "button": "Install app",
+    "ios": "To install the app, tap Share, then Add to Home Screen."
+  },
+  "joining": "Joining...",
+  "poweredBy": "Powered by",
+  "sourceCode": "Source code",
+  "wait": {
+    "host": "Waiting for the host to join this meeting. You'll join automatically.",
+    "knock": "Asking to join… You'll join as soon as the host lets you in."
+  },
+  "nameRequired": "Please enter your name.",
+  "roomInvalid": "Room name can contain only letters, numbers, \"-\" and \"_\" (max {{max}}).",
+  "passwordNotApplied": "This meeting was already running, so your password was not applied. Only the host can lock it.",
+  "preview": {
+    "permissionDenied": "Camera permission denied",
+    "unavailable": "Camera unavailable"
+  },
+  "auth": {
+    "signedInAs": "Signed in as {{user}}.",
+    "hostsOnly": "Only hosts can start new meetings.",
+    "signIn": "Host sign in",
+    "signOut": "Sign out",
+    "signedIn": "Signed in as {{user}}",
+    "signedOut": "Signed out",
+    "ssoFailed": "Single sign-on didn't work. Please try again.",
+    "ssoNotAllowed": "This account isn't allowed to host meetings."
+  },
+  "login": {
+    "title": "Host sign in",
+    "hint": "Sign in to start new meetings. Guests don't need an account.",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "missing": "Please enter your username and password.",
+    "sso": "Sign in with {{provider}}",
+    "or": "or"
+  },
+  "netcheck": {
+    "open": "Test your connection",
+    "title": "Connection test",
+    "intro": "Checks how well you can reach the meeting server from this network. It takes about 10 seconds.",
+    "checking": "Checking…",
+    "measuring": "Measuring…",
+    "again": "Test again",
+    "report": {
+      "copy": "Copy diagnostic report",
+      "copied": "Diagnostic report copied to the clipboard.",
+      "copyFailed": "Couldn't copy the diagnostic report.",
+      "skipped": "Not tested",
+      "missing": "Unavailable"
+    },
+    "server": {
+      "title": "Meeting server",
+      "ok": "Reachable",
+      "failed": "Can't be reached"
+    },
+    "media": {
+      "title": "Audio and video connection",
+      "ok": "Connected (transport unknown)",
+      "udp": "Direct connection (UDP)",
+      "tcp": "Over TCP (UDP seems to be blocked)",
+      "relay": "Through the relay server (TURN over {{protocol}})",
+      "relayUnknown": "Through the relay server (TURN, protocol unknown)",
+      "failed": "Couldn't connect"
+    },
+    "turn": {
+      "title": "Relay server (TURN)",
+      "notNeeded": "Not needed",
+      "inUse": "In use",
+      "ok": "Works",
+      "failed": "Blocked",
+      "blockedNotNeeded": "Blocked, but not needed on this network",
+      "unavailable": "Not set up on this server"
+    },
+    "quality": {
+      "title": "Connection quality",
+      "detail": "Upload {{upload}} · delay {{rtt}} · packet loss {{loss}}"
+    },
+    "verdict": {
+      "good": "You're all set for meetings.",
+      "fair": "You can join, but call quality may suffer.",
+      "poor": "Your connection may struggle in a meeting.",
+      "failed": "You can't join meetings from this network right now.",
+      "error": "The test couldn't run."
+    },
+    "hint": {
+      "server": "Your browser can't reach the meeting server. Check your internet connection: a firewall, proxy or VPN may be blocking it. Or try another network.",
+      "blocked": "Your network blocks the connections calls need, including the relay server. Try another network (such as your phone's hotspot) or turn off your VPN or proxy.",
+      "noTurn": "Your network blocks the ports calls need, and this server has no relay (TURN) to get around that. Try another network, or ask the server's admin to set up TURN over TLS on port 443.",
+      "tcp": "UDP is blocked on your network, so audio and video go over TCP. Calls work, but may lag or freeze on a weak connection. Allowing UDP traffic gives the best quality.",
+      "relay": "Direct connections are blocked on your network, so audio and video go through the relay server (TURN). Calls work, with a little more delay.",
+      "upload": "Your upload speed is low, so others may see your video in lower quality. Close apps that use the network, move closer to your Wi-Fi router, or turn your camera off.",
+      "latency": "The delay to the server is high, so conversations may feel sluggish. A wired connection or stronger Wi-Fi helps.",
+      "loss": "Some data gets lost on the way, so audio and video may break up. A wired connection or stronger Wi-Fi helps."
+    }
+  }
+}

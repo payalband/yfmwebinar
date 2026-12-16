@@ -1,0 +1,35 @@
+{
+  "description": "MiroTalk LK — proste i bezpieczne spotkania wideo oparte na LiveKit.",
+  "close": "Zamknij",
+  "cancel": "Anuluj",
+  "confirm": "Potwierdź",
+  "dismiss": "Odrzuć",
+  "optional": "(opcjonalnie)",
+  "you": "Ty",
+  "youTag": "(Ty)",
+  "host": "Gospodarz",
+  "cohost": "Współgospodarz",
+  "attendee": "Widz",
+  "participant": "Uczestnik",
+  "language": "Język",
+  "theme": {
+    "toLight": "Przełącz na jasny motyw",
+    "toDark": "Przełącz na ciemny motyw"
+  },
+  "camera": {
+    "off": "Kamera jest wyłączona",
+    "switch": "Przełącz kamerę"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} i {{count, number}} inna osoba",
+    "andOthers_few": "{{first}}, {{second}} i {{count, number}} inne osoby",
+    "andOthers_many": "{{first}}, {{second}} i {{count, number}} innych osób",
+    "andOthers_other": "{{first}}, {{second}} i {{count, number}} innej osoby"
+  },
+  "offline": {
+    "title": "Jesteś offline",
+    "message": "Sprawdź połączenie z internetem. Strona odświeży się, gdy połączenie wróci.",
+    "retry": "Spróbuj ponownie"
+  }
+}

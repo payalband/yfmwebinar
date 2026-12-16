@@ -1,0 +1,5 @@
+{
+  // For editors, which look for the nearest tsconfig.json: the service worker (sw.ts) is checked with
+  // tsconfig.sw.json. The browser app has its own in js/.
+  "extends": "../tsconfig.sw.json"
+}

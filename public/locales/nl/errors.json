@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Verzoek mislukt (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Toegang tot apparaat geweigerd. Controleer je browserinstellingen.",
+    "notAllowed_camera": "Toegang tot camera geweigerd. Controleer je browserinstellingen.",
+    "notAllowed_microphone": "Toegang tot microfoon geweigerd. Controleer je browserinstellingen.",
+    "notAllowed_speaker": "Toegang tot luidspreker geweigerd. Controleer je browserinstellingen.",
+    "notFound": "Geen apparaat gevonden.",
+    "notFound_camera": "Geen camera gevonden.",
+    "notFound_microphone": "Geen microfoon gevonden.",
+    "notFound_speaker": "Geen luidspreker gevonden.",
+    "notReadable": "Het apparaat wordt gebruikt door een andere app.",
+    "notReadable_camera": "De camera wordt gebruikt door een andere app.",
+    "notReadable_microphone": "De microfoon wordt gebruikt door een andere app.",
+    "notReadable_speaker": "De luidspreker wordt gebruikt door een andere app.",
+    "failed": "Apparaatfout: {{message}}",
+    "failed_camera": "Camerafout: {{message}}",
+    "failed_microphone": "Microfoonfout: {{message}}",
+    "failed_speaker": "Luidsprekerfout: {{message}}"
+  },
+  "join": {
+    "mediaServer": "De mediaserver (LiveKit) is niet bereikbaar. Controleer of deze draait en of LIVEKIT_URL klopt.",
+    "network": "Netwerkfout. Controleer je verbinding en probeer het opnieuw.",
+    "failed": "Verbinden mislukt. Probeer het opnieuw."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Je kunt maximaal {{max, number}} geüploade achtergronden bewaren.",
+    "badType": "Kies een JPG-, PNG- of WebP-afbeelding.",
+    "tooLarge": "De afbeelding moet kleiner zijn dan {{size}}.",
+    "unreadable": "Kan deze afbeelding niet lezen.",
+    "storageFull": "Kan de afbeelding niet opslaan. De opslag van je browser is mogelijk vol of uitgeschakeld.",
+    "noBackend": "Virtuele achtergronden worden niet ondersteund op dit apparaat.",
+    "backgroundLoad": "Kan de achtergrondafbeelding niet laden.",
+    "videoStopped": "Virtuele achtergrond gestopt. Je camera wordt zonder achtergrond getoond.",
+    "denoiseUnavailable": "Ruisonderdrukking is nu niet beschikbaar. Je microfoon wordt ongewijzigd verstuurd.",
+    "applyBackground": "Kan het achtergrondeffect niet toepassen.",
+    "applyDenoise": "Kan ruisonderdrukking niet toepassen."
+  }
+}

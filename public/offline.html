@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Shown by the service worker (sw.ts) when a page can't be loaded without a connection. -->
+<html lang="en" class="i18n-loading">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#0f1115" />
+        <title data-brand="name">MiroTalk LK</title>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="/css/base.css" />
+        <link rel="stylesheet" href="/css/offline.css" />
+        <script src="/js/theme-init.ts"></script>
+        <script type="module" src="/js/offline.ts"></script>
+    </head>
+    <body>
+        <main class="offline-card">
+            <img src="/favicon.svg" alt="" width="56" height="56" />
+            <h1 data-i18n="common:offline.title">You're offline</h1>
+            <p class="muted" data-i18n="common:offline.message">
+                Check your internet connection. The page will reload when you're back online.
+            </p>
+            <button id="offline-retry" class="primary-btn" type="button" data-i18n="common:offline.retry">
+                Try again
+            </button>
+        </main>
+    </body>
+</html>

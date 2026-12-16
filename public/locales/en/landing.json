@@ -1,0 +1,125 @@
+{
+  "title": "MiroTalk LK - Simple, secure video meetings",
+  "description": "Free, open source video meetings in your browser, powered by LiveKit. No sign-up, end-to-end encryption, recording, live captions and more.",
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Sections",
+    "features": "Features",
+    "how": "How it works",
+    "selfHost": "Self-host",
+    "faq": "FAQ",
+    "start": "Start meeting"
+  },
+  "hero": {
+    "badge": "Open source · Powered by LiveKit",
+    "title": "Video meetings",
+    "titleAccent": "made simple and secure",
+    "lead": "HD video, screen sharing, chat and a shared whiteboard, right in your browser. No sign-up, nothing to install.",
+    "start": "Start a meeting",
+    "codeLabel": "Meeting name or invite link",
+    "codePlaceholder": "Enter a meeting name or link",
+    "join": "Join",
+    "codeInvalid": "Enter a meeting name (letters, numbers, - and _) or an invite link from this site.",
+    "noSignup": "No sign-up",
+    "browser": "Works in any modern browser",
+    "e2ee": "Optional end-to-end encryption",
+    "screenshot": "A meeting with six people in grid view"
+  },
+  "features": {
+    "title": "Everything a meeting needs",
+    "lead": "Built on LiveKit's media server, so calls stay smooth from two people to a full webinar.",
+    "video": {
+      "title": "HD video and screen sharing",
+      "text": "Video that adapts to each connection, screen sharing with sound, and drawing on shared screens."
+    },
+    "chat": {
+      "title": "Chat and files",
+      "text": "Group and private messages, file sharing, emoji reactions and raised hands."
+    },
+    "whiteboard": {
+      "title": "Shared whiteboard",
+      "text": "Sketch ideas together on a whiteboard everyone can draw on."
+    },
+    "e2ee": {
+      "title": "End-to-end encryption",
+      "text": "Turn it on in the lobby: the key travels only in the invite link, so not even the server can see or hear the meeting."
+    },
+    "recording": {
+      "title": "Recording and live streaming",
+      "text": "Record on the server or in your browser, or stream live to YouTube, Twitch, Facebook or any RTMP server."
+    },
+    "captions": {
+      "title": "Live captions",
+      "text": "Real-time captions, with self-hosted Whisper or a cloud speech-to-text service."
+    },
+    "host": {
+      "title": "Host controls",
+      "text": "A waiting room, room passwords, co-hosts, moderation and a spotlight for everyone."
+    },
+    "webinar": {
+      "title": "Webinar mode",
+      "text": "Attendees watch and listen; the host brings them on stage when it's their turn."
+    },
+    "everywhere": {
+      "title": "For everyone, everywhere",
+      "text": "19 languages, dark and light themes, screen reader support, and an app you can install on computers and phones."
+    }
+  },
+  "how": {
+    "title": "Meet in three steps",
+    "start": {
+      "title": "Start a meeting",
+      "text": "Give it a name, or take the one suggested for you."
+    },
+    "check": {
+      "title": "Check your camera and microphone",
+      "text": "The lobby shows your preview and can test your connection before you join."
+    },
+    "invite": {
+      "title": "Invite people",
+      "text": "Share the link or its QR code, or add the meeting to a calendar."
+    }
+  },
+  "selfHost": {
+    "title": "Host it yourself",
+    "lead": "Run MiroTalk LK on your own servers with Docker, next to your own LiveKit server. Your meetings, your data, your brand.",
+    "docker": "Docker setups, with TURN and optional horizontal scaling",
+    "auth": "Host sign-in with passwords or single sign-on (OIDC)",
+    "ops": "Webhooks, Prometheus metrics and error tracking",
+    "license": "Open source under the AGPL-3.0 license",
+    "github": "View on GitHub",
+    "docs": "Read the docs"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "free": {
+      "q": "Is it free?",
+      "a": "Yes. MiroTalk LK is free and open source software under the AGPL-3.0 license."
+    },
+    "account": {
+      "q": "Do I need an account?",
+      "a": "No. Enter your name and join. A site may ask hosts to sign in before they start a meeting; guests never need an account."
+    },
+    "privacy": {
+      "q": "How private are my meetings?",
+      "a": "Audio, video and chat are encrypted on their way, and nothing is recorded unless a host starts a recording. With end-to-end encryption on, only the people with the invite link can see and hear the meeting."
+    },
+    "devices": {
+      "q": "Which devices and browsers work?",
+      "a": "Recent versions of Chrome, Edge, Firefox and Safari, on computers, tablets and phones. You can also install it as an app."
+    },
+    "selfHost": {
+      "q": "Can I run it on my own server?",
+      "a": "Yes. All you need is Docker and a LiveKit server; the documentation walks you through it."
+    }
+  },
+  "cta": {
+    "title": "Ready to meet?",
+    "text": "Start a meeting now and share the link. It only takes a few seconds."
+  },
+  "footer": {
+    "poweredBy": "Powered by",
+    "sourceCode": "Source code",
+    "docs": "Documentation"
+  }
+}

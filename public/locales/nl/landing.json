@@ -1,0 +1,125 @@
+{
+  "title": "MiroTalk LK - Eenvoudige, veilige videovergaderingen",
+  "description": "Gratis open source videovergaderingen in je browser, mogelijk gemaakt door LiveKit. Zonder account, met end-to-end-versleuteling, opnemen, live ondertiteling en meer.",
+  "skip": "Naar de inhoud",
+  "nav": {
+    "label": "Secties",
+    "features": "Functies",
+    "how": "Hoe het werkt",
+    "selfHost": "Zelf hosten",
+    "faq": "FAQ",
+    "start": "Vergadering starten"
+  },
+  "hero": {
+    "badge": "Open source · Mogelijk gemaakt door LiveKit",
+    "title": "Videovergaderen",
+    "titleAccent": "eenvoudig en veilig",
+    "lead": "HD-video, scherm delen, chat en een gedeeld whiteboard, gewoon in je browser. Zonder account, niets te installeren.",
+    "start": "Start een vergadering",
+    "codeLabel": "Naam van de vergadering of uitnodigingslink",
+    "codePlaceholder": "Voer een vergadernaam of link in",
+    "join": "Deelnemen",
+    "codeInvalid": "Voer een vergadernaam in (letters, cijfers, - en _) of een uitnodigingslink van deze site.",
+    "noSignup": "Geen account nodig",
+    "browser": "Werkt in elke moderne browser",
+    "e2ee": "Optionele end-to-end-versleuteling",
+    "screenshot": "Een vergadering met zes mensen in rasterweergave"
+  },
+  "features": {
+    "title": "Alles wat een vergadering nodig heeft",
+    "lead": "Gebouwd op de mediaserver van LiveKit, zodat gesprekken soepel lopen, van twee personen tot een vol webinar.",
+    "video": {
+      "title": "HD-video en scherm delen",
+      "text": "Video die zich aanpast aan elke verbinding, scherm delen met geluid en tekenen op gedeelde schermen."
+    },
+    "chat": {
+      "title": "Chat en bestanden",
+      "text": "Groeps- en privéberichten, bestanden delen, emoji-reacties en opgestoken handen."
+    },
+    "whiteboard": {
+      "title": "Gedeeld whiteboard",
+      "text": "Schets samen ideeën op een whiteboard waarop iedereen kan tekenen."
+    },
+    "e2ee": {
+      "title": "End-to-end-versleuteling",
+      "text": "Zet het aan voordat je deelneemt: de sleutel zit alleen in de uitnodigingslink, dus zelfs de server kan de vergadering niet zien of horen."
+    },
+    "recording": {
+      "title": "Opnemen en livestreamen",
+      "text": "Neem op via de server of in je browser, of stream live naar YouTube, Twitch, Facebook of elke RTMP-server."
+    },
+    "captions": {
+      "title": "Live ondertiteling",
+      "text": "Ondertiteling in realtime, met zelf gehoste Whisper of een spraak-naar-tekstdienst in de cloud."
+    },
+    "host": {
+      "title": "Hostbediening",
+      "text": "Een wachtruimte, wachtwoorden voor ruimtes, co-hosts, moderatie en uitlichten voor iedereen."
+    },
+    "webinar": {
+      "title": "Webinarmodus",
+      "text": "Toeschouwers kijken en luisteren; de host haalt ze op het podium als ze aan de beurt zijn."
+    },
+    "everywhere": {
+      "title": "Voor iedereen, overal",
+      "text": "19 talen, lichte en donkere thema's, ondersteuning voor schermlezers en een app die je op computer en telefoon kunt installeren."
+    }
+  },
+  "how": {
+    "title": "Vergaderen in drie stappen",
+    "start": {
+      "title": "Start een vergadering",
+      "text": "Geef hem een naam, of neem de naam die we voorstellen."
+    },
+    "check": {
+      "title": "Controleer je camera en microfoon",
+      "text": "Voordat je deelneemt, zie je een voorbeeld van jezelf en kun je je verbinding testen."
+    },
+    "invite": {
+      "title": "Nodig mensen uit",
+      "text": "Deel de link of de QR-code, of zet de vergadering in een agenda."
+    }
+  },
+  "selfHost": {
+    "title": "Host het zelf",
+    "lead": "Draai MiroTalk LK op je eigen servers met Docker, naast je eigen LiveKit-server. Jouw vergaderingen, jouw data, jouw merk.",
+    "docker": "Docker-configuraties, met TURN en optionele horizontale schaling",
+    "auth": "Inloggen als host met wachtwoord of single sign-on (OIDC)",
+    "ops": "Webhooks, Prometheus-metrics en foutmonitoring",
+    "license": "Open source onder de AGPL-3.0-licentie",
+    "github": "Bekijken op GitHub",
+    "docs": "Lees de documentatie"
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "free": {
+      "q": "Is het gratis?",
+      "a": "Ja. MiroTalk LK is gratis en open source software onder de AGPL-3.0-licentie."
+    },
+    "account": {
+      "q": "Heb ik een account nodig?",
+      "a": "Nee. Vul je naam in en neem deel. Een site kan hosts vragen in te loggen voordat ze een vergadering starten; gasten hebben nooit een account nodig."
+    },
+    "privacy": {
+      "q": "Hoe privé zijn mijn vergaderingen?",
+      "a": "Audio, video en chat worden versleuteld verzonden, en er wordt niets opgenomen tenzij een host een opname start. Met end-to-end-versleuteling aan kunnen alleen mensen met de uitnodigingslink de vergadering zien en horen."
+    },
+    "devices": {
+      "q": "Welke apparaten en browsers werken?",
+      "a": "Recente versies van Chrome, Edge, Firefox en Safari, op computers, tablets en telefoons. Je kunt het ook als app installeren."
+    },
+    "selfHost": {
+      "q": "Kan ik het op mijn eigen server draaien?",
+      "a": "Ja. Je hebt alleen Docker en een LiveKit-server nodig; de documentatie helpt je stap voor stap."
+    }
+  },
+  "cta": {
+    "title": "Klaar om te vergaderen?",
+    "text": "Start nu een vergadering en deel de link. Het duurt maar een paar seconden."
+  },
+  "footer": {
+    "poweredBy": "Mogelijk gemaakt door",
+    "sourceCode": "Broncode",
+    "docs": "Documentatie"
+  }
+}

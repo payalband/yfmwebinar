@@ -1,0 +1,33 @@
+{
+  "description": "MiroTalk LK – einfache, sichere Videobesprechungen mit LiveKit.",
+  "close": "Schließen",
+  "cancel": "Abbrechen",
+  "confirm": "Bestätigen",
+  "dismiss": "Ausblenden",
+  "optional": "(optional)",
+  "you": "Sie",
+  "youTag": "(Sie)",
+  "host": "Host",
+  "cohost": "Co-Host",
+  "attendee": "Zuschauer",
+  "participant": "Teilnehmer",
+  "language": "Sprache",
+  "theme": {
+    "toLight": "Zum hellen Design wechseln",
+    "toDark": "Zum dunklen Design wechseln"
+  },
+  "camera": {
+    "off": "Kamera ist aus",
+    "switch": "Kamera wechseln"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_one": "{{first}}, {{second}} und {{count, number}} weitere Person",
+    "andOthers_other": "{{first}}, {{second}} und {{count, number}} weitere Personen"
+  },
+  "offline": {
+    "title": "Sie sind offline",
+    "message": "Prüfen Sie Ihre Internetverbindung. Die Seite wird neu geladen, sobald Sie wieder online sind.",
+    "retry": "Erneut versuchen"
+  }
+}

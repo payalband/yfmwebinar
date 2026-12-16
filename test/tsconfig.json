@@ -1,0 +1,4 @@
+{
+  // For editors, which look for the nearest tsconfig.json: the tests are checked with tsconfig.test.json.
+  "extends": "../tsconfig.test.json"
+}

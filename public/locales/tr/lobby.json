@@ -1,0 +1,123 @@
+{
+  "tagline": "Basit ve güvenli görüntülü toplantılar",
+  "home": "Ana sayfaya git",
+  "toggleMic": "Mikrofonu aç/kapat",
+  "toggleCam": "Kamerayı aç/kapat",
+  "toggleScreen": "Katıldığınızda ekranınızı paylaşın",
+  "name": "Adınız",
+  "namePlaceholder": "ör. Alex",
+  "room": "Oda",
+  "randomRoom": "Rastgele oda oluştur",
+  "password": "Şifre",
+  "passwordPlaceholder": "Yeni bir odayı kilitleyin veya kilitli bir odaya katılın",
+  "e2ee": {
+    "label": "Uçtan uca şifreleme",
+    "text": "Yeni bir toplantıyı yalnızca bağlantıya sahip kişiler görüp duyabilir. Sunucuda kayıt ve altyazı yoktur.",
+    "unsupported": "Bu tarayıcı uçtan uca şifreli toplantılara katılamıyor. Güncel bir Chrome, Edge, Firefox veya Safari deneyin.",
+    "keyMissing": "Bu toplantı uçtan uca şifreli. Katılmak için davet bağlantısının tamamını, anahtarıyla birlikte açın.",
+    "notEncrypted": "Bu toplantı uçtan uca şifreli değil. Katılmak için uçtan uca şifrelemeyi kapatın."
+  },
+  "security": {
+    "title": "Güvenlik seçenekleri",
+    "hint": "Şifre, uçtan uca şifreleme"
+  },
+  "join": "Toplantıya katıl",
+  "schedule": "Sonrası için planla",
+  "install": {
+    "button": "Yükle",
+    "ios": "Uygulamayı yüklemek için Paylaş’a, ardından Ana Ekrana Ekle’ye dokunun."
+  },
+  "joining": "Katılınıyor...",
+  "poweredBy": "Altyapı",
+  "sourceCode": "Kaynak kodu",
+  "wait": {
+    "host": "Toplantı sahibinin katılması bekleniyor. Otomatik olarak katılacaksınız.",
+    "knock": "Katılma isteği gönderildi… Toplantı sahibi sizi içeri aldığında katılacaksınız."
+  },
+  "nameRequired": "Lütfen adınızı girin.",
+  "roomInvalid": "Oda adı yalnızca harf, rakam, \"-\" ve \"_\" içerebilir (en fazla {{max}}).",
+  "passwordNotApplied": "Bu toplantı zaten devam ediyordu, bu yüzden şifreniz uygulanmadı. Yalnızca toplantı sahibi kilitleyebilir.",
+  "preview": {
+    "permissionDenied": "Kamera izni reddedildi",
+    "unavailable": "Kamera kullanılamıyor"
+  },
+  "auth": {
+    "signedInAs": "{{user}} olarak oturum açıldı.",
+    "hostsOnly": "Yalnızca toplantı sahipleri yeni toplantı başlatabilir.",
+    "signIn": "Toplantı sahibi girişi",
+    "signOut": "Oturumu kapat",
+    "signedIn": "{{user}} olarak oturum açıldı",
+    "signedOut": "Oturum kapatıldı",
+    "ssoFailed": "Çoklu oturum açma çalışmadı. Lütfen tekrar deneyin.",
+    "ssoNotAllowed": "Bu hesabın toplantı düzenlemesine izin verilmiyor."
+  },
+  "login": {
+    "title": "Toplantı sahibi girişi",
+    "hint": "Yeni toplantılar başlatmak için oturum açın. Misafirlerin hesaba ihtiyacı yoktur.",
+    "username": "Kullanıcı adı",
+    "password": "Şifre",
+    "submit": "Oturum aç",
+    "missing": "Lütfen kullanıcı adınızı ve şifrenizi girin.",
+    "sso": "{{provider}} ile oturum aç",
+    "or": "veya"
+  },
+  "netcheck": {
+    "open": "Bağlantınızı test edin",
+    "title": "Bağlantı testi",
+    "intro": "Bu ağdan toplantı sunucusuna ne kadar iyi ulaşabildiğinizi kontrol eder. Yaklaşık 10 saniye sürer.",
+    "checking": "Kontrol ediliyor…",
+    "measuring": "Ölçülüyor…",
+    "again": "Tekrar test et",
+    "report": {
+      "copy": "Tanılama raporunu kopyala",
+      "copied": "Tanılama raporu panoya kopyalandı.",
+      "copyFailed": "Tanılama raporu kopyalanamadı.",
+      "skipped": "Test edilmedi",
+      "missing": "Kullanılamıyor"
+    },
+    "server": {
+      "title": "Toplantı sunucusu",
+      "ok": "Erişilebilir",
+      "failed": "Erişilemiyor"
+    },
+    "media": {
+      "title": "Ses ve görüntü bağlantısı",
+      "ok": "Bağlandı (aktarım protokolü bilinmiyor)",
+      "udp": "Doğrudan bağlantı (UDP)",
+      "tcp": "TCP üzerinden (UDP engellenmiş görünüyor)",
+      "relay": "Aktarma sunucusu üzerinden ({{protocol}} üzerinden TURN)",
+      "relayUnknown": "Aktarma sunucusu üzerinden (TURN, protokol bilinmiyor)",
+      "failed": "Bağlanılamadı"
+    },
+    "turn": {
+      "title": "Aktarma sunucusu (TURN)",
+      "notNeeded": "Gerekli değil",
+      "inUse": "Kullanımda",
+      "ok": "Çalışıyor",
+      "failed": "Engellendi",
+      "blockedNotNeeded": "Engellendi, ancak bu ağda gerekli değil",
+      "unavailable": "Bu sunucuda yapılandırılmamış"
+    },
+    "quality": {
+      "title": "Bağlantı kalitesi",
+      "detail": "Yükleme {{upload}} · gecikme {{rtt}} · paket kaybı {{loss}}"
+    },
+    "verdict": {
+      "good": "Toplantılar için her şey hazır.",
+      "fair": "Katılabilirsiniz, ancak görüşme kalitesi düşebilir.",
+      "poor": "Bağlantınız bir toplantıda zorlanabilir.",
+      "failed": "Şu anda bu ağdan toplantılara katılamazsınız.",
+      "error": "Test çalıştırılamadı."
+    },
+    "hint": {
+      "server": "Tarayıcınız toplantı sunucusuna ulaşamıyor. İnternet bağlantınızı kontrol edin: bir güvenlik duvarı, proxy veya VPN engelliyor olabilir. Ya da başka bir ağ deneyin.",
+      "blocked": "Ağınız, aktarma sunucusu dahil görüşmelerin ihtiyaç duyduğu bağlantıları engelliyor. Başka bir ağ deneyin (ör. telefonunuzun hotspot'u) veya VPN ya da proxy'nizi kapatın.",
+      "noTurn": "Ağınız görüşmelerin ihtiyaç duyduğu portları engelliyor ve bu sunucuda bunu aşmak için bir aktarma (TURN) yok. Başka bir ağ deneyin veya sunucu yöneticisinden 443 numaralı portta TLS üzerinden TURN kurmasını isteyin.",
+      "tcp": "Ağınızda UDP engelli, bu yüzden ses ve görüntü TCP üzerinden gidiyor. Görüşmeler çalışır, ancak zayıf bir bağlantıda gecikebilir veya donabilir. UDP trafiğine izin vermek en iyi kaliteyi sağlar.",
+      "relay": "Ağınızda doğrudan bağlantılar engelli, bu yüzden ses ve görüntü aktarma sunucusu (TURN) üzerinden gidiyor. Görüşmeler biraz daha fazla gecikmeyle çalışır.",
+      "upload": "Yükleme hızınız düşük, bu yüzden diğerleri görüntünüzü daha düşük kalitede görebilir. Ağı kullanan uygulamaları kapatın, Wi-Fi yönlendiricinize yaklaşın veya kameranızı kapatın.",
+      "latency": "Sunucuya gecikme yüksek, bu yüzden konuşmalar ağır hissedilebilir. Kablolu bağlantı veya daha güçlü bir Wi-Fi yardımcı olur.",
+      "loss": "Bazı veriler yolda kayboluyor, bu yüzden ses ve görüntü kesilebilir. Kablolu bağlantı veya daha güçlü bir Wi-Fi yardımcı olur."
+    }
+  }
+}

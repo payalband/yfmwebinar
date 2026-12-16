@@ -1,0 +1,123 @@
+{
+  "tagline": "Videochamadas simples e seguras",
+  "home": "Ir para a página inicial",
+  "toggleMic": "Ativar/desativar microfone",
+  "toggleCam": "Ativar/desativar câmera",
+  "toggleScreen": "Compartilhar sua tela ao entrar",
+  "name": "Seu nome",
+  "namePlaceholder": "ex.: Alex",
+  "room": "Sala",
+  "randomRoom": "Gerar sala aleatória",
+  "password": "Senha",
+  "passwordPlaceholder": "Bloqueie uma nova sala ou entre em uma bloqueada",
+  "e2ee": {
+    "label": "Criptografia de ponta a ponta",
+    "text": "Só quem tiver o link poderá ver e ouvir uma nova reunião. Sem gravação no servidor nem legendas.",
+    "unsupported": "Este navegador não consegue entrar em reuniões criptografadas de ponta a ponta. Experimente uma versão atualizada do Chrome, Edge, Firefox ou Safari.",
+    "keyMissing": "Esta reunião é criptografada de ponta a ponta. Abra o link de convite completo, com a chave, para entrar.",
+    "notEncrypted": "Esta reunião não é criptografada de ponta a ponta. Desative a criptografia de ponta a ponta para entrar."
+  },
+  "security": {
+    "title": "Opções de segurança",
+    "hint": "Senha, criptografia de ponta a ponta"
+  },
+  "join": "Participar da reunião",
+  "schedule": "Agendar para depois",
+  "install": {
+    "button": "Instalar",
+    "ios": "Para instalar o app, toque em Compartilhar e depois em Adicionar à Tela de Início."
+  },
+  "joining": "Entrando...",
+  "poweredBy": "Com tecnologia",
+  "sourceCode": "Código-fonte",
+  "wait": {
+    "host": "Aguardando o anfitrião entrar nesta reunião. Você entrará automaticamente.",
+    "knock": "Pedindo para participar… Você entrará assim que o anfitrião permitir."
+  },
+  "nameRequired": "Digite seu nome.",
+  "roomInvalid": "O nome da sala pode conter apenas letras, números, \"-\" e \"_\" (máx. {{max}}).",
+  "passwordNotApplied": "Esta reunião já estava em andamento, então sua senha não foi aplicada. Somente o anfitrião pode bloqueá-la.",
+  "preview": {
+    "permissionDenied": "Permissão da câmera negada",
+    "unavailable": "Câmera indisponível"
+  },
+  "auth": {
+    "signedInAs": "Conectado como {{user}}.",
+    "hostsOnly": "Somente anfitriões podem iniciar novas reuniões.",
+    "signIn": "Login do anfitrião",
+    "signOut": "Sair",
+    "signedIn": "Conectado como {{user}}",
+    "signedOut": "Você saiu da conta",
+    "ssoFailed": "O login único não funcionou. Tente novamente.",
+    "ssoNotAllowed": "Esta conta não tem permissão para organizar reuniões."
+  },
+  "login": {
+    "title": "Login do anfitrião",
+    "hint": "Faça login para iniciar novas reuniões. Convidados não precisam de conta.",
+    "username": "Nome de usuário",
+    "password": "Senha",
+    "submit": "Entrar",
+    "missing": "Digite seu nome de usuário e senha.",
+    "sso": "Entrar com {{provider}}",
+    "or": "ou"
+  },
+  "netcheck": {
+    "open": "Testar sua conexão",
+    "title": "Teste de conexão",
+    "intro": "Verifica se você consegue acessar bem o servidor de reuniões a partir desta rede. Leva cerca de 10 segundos.",
+    "checking": "Verificando…",
+    "measuring": "Medindo…",
+    "again": "Testar de novo",
+    "report": {
+      "copy": "Copiar relatório de diagnóstico",
+      "copied": "Relatório de diagnóstico copiado para a área de transferência.",
+      "copyFailed": "Não foi possível copiar o relatório de diagnóstico.",
+      "skipped": "Não testado",
+      "missing": "Indisponível"
+    },
+    "server": {
+      "title": "Servidor de reuniões",
+      "ok": "Acessível",
+      "failed": "Inacessível"
+    },
+    "media": {
+      "title": "Conexão de áudio e vídeo",
+      "ok": "Conectado (transporte desconhecido)",
+      "udp": "Conexão direta (UDP)",
+      "tcp": "Via TCP (o UDP parece estar bloqueado)",
+      "relay": "Pelo servidor de retransmissão (TURN via {{protocol}})",
+      "relayUnknown": "Pelo servidor de retransmissão (TURN, protocolo desconhecido)",
+      "failed": "Não foi possível conectar"
+    },
+    "turn": {
+      "title": "Servidor de retransmissão (TURN)",
+      "notNeeded": "Não é necessário",
+      "inUse": "Em uso",
+      "ok": "Funciona",
+      "failed": "Bloqueado",
+      "blockedNotNeeded": "Bloqueado, mas não é necessário nesta rede",
+      "unavailable": "Não configurado neste servidor"
+    },
+    "quality": {
+      "title": "Qualidade da conexão",
+      "detail": "Upload {{upload}} · atraso {{rtt}} · perda de pacotes {{loss}}"
+    },
+    "verdict": {
+      "good": "Tudo pronto para as suas reuniões.",
+      "fair": "Você pode entrar, mas a qualidade da chamada pode ser afetada.",
+      "poor": "Sua conexão pode ter dificuldades em uma reunião.",
+      "failed": "No momento, você não consegue entrar em reuniões a partir desta rede.",
+      "error": "Não foi possível fazer o teste."
+    },
+    "hint": {
+      "server": "Seu navegador não consegue acessar o servidor de reuniões. Verifique sua conexão com a internet: um firewall, proxy ou VPN pode estar bloqueando o acesso. Ou tente outra rede.",
+      "blocked": "Sua rede bloqueia as conexões de que as chamadas precisam, inclusive o servidor de retransmissão. Tente outra rede (como o roteador do seu celular) ou desative sua VPN ou proxy.",
+      "noTurn": "Sua rede bloqueia as portas de que as chamadas precisam, e este servidor não tem retransmissão (TURN) para contornar isso. Tente outra rede ou peça ao administrador do servidor para configurar TURN via TLS na porta 443.",
+      "tcp": "O UDP está bloqueado na sua rede, então o áudio e o vídeo passam por TCP. As chamadas funcionam, mas podem atrasar ou travar com uma conexão fraca. Liberar o tráfego UDP garante a melhor qualidade.",
+      "relay": "As conexões diretas estão bloqueadas na sua rede, então o áudio e o vídeo passam pelo servidor de retransmissão (TURN). As chamadas funcionam, com um pouco mais de atraso.",
+      "upload": "Sua velocidade de upload está baixa, então os outros podem ver seu vídeo com qualidade menor. Feche apps que usam a rede, aproxime-se do roteador Wi-Fi ou desligue sua câmera.",
+      "latency": "O atraso até o servidor está alto, então as conversas podem parecer lentas. Uma conexão por cabo ou um Wi-Fi mais forte ajuda.",
+      "loss": "Parte dos dados se perde no caminho, então o áudio e o vídeo podem falhar. Uma conexão por cabo ou um Wi-Fi mais forte ajuda."
+    }
+  }
+}

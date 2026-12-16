@@ -1,0 +1,39 @@
+{
+  "requestFailed": "İstek başarısız oldu (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Cihaz izni reddedildi. Tarayıcı ayarlarınızı kontrol edin.",
+    "notAllowed_camera": "Kamera izni reddedildi. Tarayıcı ayarlarınızı kontrol edin.",
+    "notAllowed_microphone": "Mikrofon izni reddedildi. Tarayıcı ayarlarınızı kontrol edin.",
+    "notAllowed_speaker": "Hoparlör izni reddedildi. Tarayıcı ayarlarınızı kontrol edin.",
+    "notFound": "Cihaz bulunamadı.",
+    "notFound_camera": "Kamera bulunamadı.",
+    "notFound_microphone": "Mikrofon bulunamadı.",
+    "notFound_speaker": "Hoparlör bulunamadı.",
+    "notReadable": "Cihaz başka bir uygulama tarafından kullanılıyor.",
+    "notReadable_camera": "Kamera başka bir uygulama tarafından kullanılıyor.",
+    "notReadable_microphone": "Mikrofon başka bir uygulama tarafından kullanılıyor.",
+    "notReadable_speaker": "Hoparlör başka bir uygulama tarafından kullanılıyor.",
+    "failed": "Cihaz hatası: {{message}}",
+    "failed_camera": "Kamera hatası: {{message}}",
+    "failed_microphone": "Mikrofon hatası: {{message}}",
+    "failed_speaker": "Hoparlör hatası: {{message}}"
+  },
+  "join": {
+    "mediaServer": "Medya sunucusuna (LiveKit) ulaşılamıyor. Çalıştığından ve LIVEKIT_URL değerinin doğru olduğundan emin olun.",
+    "network": "Ağ hatası. Bağlantınızı kontrol edip tekrar deneyin.",
+    "failed": "Bağlanılamadı. Lütfen tekrar deneyin."
+  },
+  "effects": {
+    "tooManyBackgrounds": "En fazla {{max, number}} yüklenmiş arka plan saklayabilirsiniz.",
+    "badType": "Lütfen bir JPG, PNG veya WebP görseli seçin.",
+    "tooLarge": "Görsel {{size}} boyutundan küçük olmalıdır.",
+    "unreadable": "Bu görsel okunamadı.",
+    "storageFull": "Görsel kaydedilemedi. Tarayıcınızın depolama alanı dolu veya devre dışı olabilir.",
+    "noBackend": "Sanal arka planlar bu cihazda desteklenmiyor.",
+    "backgroundLoad": "Arka plan görseli yüklenemedi.",
+    "videoStopped": "Sanal arka plan durduruldu. Kameranız arka plan olmadan gösteriliyor.",
+    "denoiseUnavailable": "Gürültü engelleme şu anda kullanılamıyor. Mikrofonunuz olduğu gibi gönderiliyor.",
+    "applyBackground": "Arka plan efekti uygulanamadı.",
+    "applyDenoise": "Gürültü engelleme uygulanamadı."
+  }
+}

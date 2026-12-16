@@ -1,0 +1,123 @@
+{
+  "tagline": "简单、安全的视频会议",
+  "home": "前往首页",
+  "toggleMic": "开启/关闭麦克风",
+  "toggleCam": "开启/关闭摄像头",
+  "toggleScreen": "加入时共享屏幕",
+  "name": "您的名称",
+  "namePlaceholder": "例如：小明",
+  "room": "会议室",
+  "randomRoom": "随机生成会议室",
+  "password": "密码",
+  "passwordPlaceholder": "为新会议室设置密码，或输入密码加入已锁定的会议室",
+  "e2ee": {
+    "label": "端到端加密",
+    "text": "只有拥有链接的人才能看到和听到新会议。不提供服务器录制和字幕。",
+    "unsupported": "此浏览器无法加入端到端加密的会议。请尝试最新版的 Chrome、Edge、Firefox 或 Safari。",
+    "keyMissing": "此会议已启用端到端加密。请打开完整的邀请链接（包含密钥）以加入。",
+    "notEncrypted": "此会议未启用端到端加密。请关闭端到端加密后加入。"
+  },
+  "security": {
+    "title": "安全选项",
+    "hint": "密码、端到端加密"
+  },
+  "join": "加入会议",
+  "schedule": "安排在稍后",
+  "install": {
+    "button": "安装",
+    "ios": "要安装应用，请轻点“分享”，然后选择“添加到主屏幕”。"
+  },
+  "joining": "正在加入…",
+  "poweredBy": "技术支持",
+  "sourceCode": "源代码",
+  "wait": {
+    "host": "正在等待主持人加入会议，主持人加入后您将自动入会。",
+    "knock": "正在申请入会…主持人准许后您将立即入会。"
+  },
+  "nameRequired": "请输入您的名称。",
+  "roomInvalid": "会议室名称只能包含字母、数字、“-”和“_”（最多 {{max}} 个字符）。",
+  "passwordNotApplied": "该会议已在进行中，您设置的密码未生效。只有主持人可以锁定会议。",
+  "preview": {
+    "permissionDenied": "摄像头权限被拒绝",
+    "unavailable": "摄像头不可用"
+  },
+  "auth": {
+    "signedInAs": "已登录为 {{user}}。",
+    "hostsOnly": "只有主持人可以发起新会议。",
+    "signIn": "主持人登录",
+    "signOut": "退出登录",
+    "signedIn": "已登录为 {{user}}",
+    "signedOut": "已退出登录",
+    "ssoFailed": "单点登录失败，请重试。",
+    "ssoNotAllowed": "此账号无权主持会议。"
+  },
+  "login": {
+    "title": "主持人登录",
+    "hint": "登录后即可发起新会议。访客无需账号。",
+    "username": "用户名",
+    "password": "密码",
+    "submit": "登录",
+    "missing": "请输入用户名和密码。",
+    "sso": "使用 {{provider}} 登录",
+    "or": "或"
+  },
+  "netcheck": {
+    "open": "测试网络连接",
+    "title": "连接测试",
+    "intro": "检查你在当前网络下连接会议服务器的情况，大约需要 10 秒。",
+    "checking": "正在检查…",
+    "measuring": "正在测量…",
+    "again": "重新测试",
+    "report": {
+      "copy": "复制诊断报告",
+      "copied": "诊断报告已复制到剪贴板。",
+      "copyFailed": "无法复制诊断报告。",
+      "skipped": "未测试",
+      "missing": "无可用数据"
+    },
+    "server": {
+      "title": "会议服务器",
+      "ok": "可以访问",
+      "failed": "无法访问"
+    },
+    "media": {
+      "title": "音视频连接",
+      "ok": "已连接（传输协议未知）",
+      "udp": "直接连接（UDP）",
+      "tcp": "通过 TCP（UDP 似乎被阻止）",
+      "relay": "通过中继服务器（基于 {{protocol}} 的 TURN）",
+      "relayUnknown": "通过中继服务器（TURN，协议未知）",
+      "failed": "无法连接"
+    },
+    "turn": {
+      "title": "中继服务器（TURN）",
+      "notNeeded": "不需要",
+      "inUse": "正在使用",
+      "ok": "可用",
+      "failed": "被阻止",
+      "blockedNotNeeded": "被阻止，但在此网络中不需要",
+      "unavailable": "此服务器未配置"
+    },
+    "quality": {
+      "title": "连接质量",
+      "detail": "上传 {{upload}} · 延迟 {{rtt}} · 丢包 {{loss}}"
+    },
+    "verdict": {
+      "good": "一切就绪，可以开会了。",
+      "fair": "你可以加入，但通话质量可能受影响。",
+      "poor": "你的网络在会议中可能会比较吃力。",
+      "failed": "目前无法从此网络加入会议。",
+      "error": "测试无法运行。"
+    },
+    "hint": {
+      "server": "你的浏览器无法访问会议服务器。请检查网络连接：防火墙、代理或 VPN 可能阻止了访问。也可以换一个网络试试。",
+      "blocked": "你的网络阻止了通话所需的连接，包括中继服务器。请换一个网络（例如手机热点），或关闭 VPN 或代理。",
+      "noTurn": "你的网络阻止了通话所需的端口，而此服务器没有可绕过限制的中继（TURN）。请换一个网络，或请服务器管理员在 443 端口上配置基于 TLS 的 TURN。",
+      "tcp": "你的网络阻止了 UDP，因此音视频通过 TCP 传输。通话可以进行，但网络较差时可能卡顿或延迟。允许 UDP 流量可获得最佳质量。",
+      "relay": "你的网络阻止了直接连接，因此音视频通过中继服务器（TURN）传输。通话可以进行，但延迟会稍高。",
+      "upload": "你的上传速度较低，其他人看到的视频画质可能较差。请关闭占用网络的应用、靠近 Wi-Fi 路由器，或关闭摄像头。",
+      "latency": "到服务器的延迟较高，对话可能会有迟滞感。使用有线连接或更强的 Wi-Fi 会有帮助。",
+      "loss": "部分数据在传输中丢失，音视频可能会断断续续。使用有线连接或更强的 Wi-Fi 会有帮助。"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Chat",
+  "titleUnread_one": "Chat ({{count, number}} mensaje sin leer)",
+  "titleUnread_many": "Chat ({{count, number}} mensajes sin leer)",
+  "titleUnread_other": "Chat ({{count, number}} mensajes sin leer)",
+  "download": "Descargar chat",
+  "close": "Cerrar chat",
+  "everyone": "Todos",
+  "message": "Mensaje",
+  "send": "Enviar",
+  "placeholder": {
+    "everyone": "Escribe un mensaje a todos...",
+    "private": "Escribe un mensaje privado a {{name}}...",
+    "off": "El anfitrión desactivó el chat",
+    "left": "{{name}} salió de la reunión",
+    "privateOff": "El anfitrión desactivó los mensajes privados"
+  },
+  "attach": {
+    "everyone": "Enviar un archivo a todos",
+    "private": "Enviar un archivo a {{name}}"
+  },
+  "empty": "Aún no hay mensajes. ¡Saluda!",
+  "private": "Privado",
+  "replyPrivately": "Responder a {{name}} en privado",
+  "dm": {
+    "searchLabel": "Buscar personas para enviar un mensaje privado",
+    "back": "Todos los chats privados",
+    "empty": "Solo tú y {{name}} pueden ver los mensajes aquí.",
+    "left": "Salió de la reunión",
+    "you": "Tú: {{text}}",
+    "nobody": "Todavía no hay nadie más aquí."
+  },
+  "emoji": {
+    "open": "Insertar emoji",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "{{names}} se unió",
+    "left": "{{names}} salió"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (privado): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (privado): {{file}}"
+  },
+  "notSent": "Mensaje no enviado: {{message}}",
+  "file": {
+    "download": "Descargar {{name}}",
+    "sending": "Enviando… {{percent}}",
+    "notSent": "No enviado",
+    "tooLarge": "Los archivos pueden ocupar hasta {{size}}.",
+    "empty": "Este archivo está vacío.",
+    "failed": "Archivo no enviado: {{message}}"
+  },
+  "nothingToDownload": "Aún no hay mensajes para descargar.",
+  "transcript": {
+    "title": "Chat · {{room}} · {{date}}",
+    "joined": "{{name}} se unió",
+    "left": "{{name}} salió",
+    "private": "{{from}} → {{to}} (privado)"
+  }
+}

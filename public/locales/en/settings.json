@@ -1,0 +1,90 @@
+{
+  "title": "Settings",
+  "close": "Close settings",
+  "done": "Done",
+  "deviceSettings": "Device settings",
+  "sections": {
+    "video": "Video",
+    "audio": "Audio",
+    "dataSaver": "Data saver",
+    "general": "General"
+  },
+  "camera": {
+    "label": "Camera",
+    "loading": "Loading camera...",
+    "none": "No camera available"
+  },
+  "microphone": {
+    "label": "Microphone"
+  },
+  "speaker": {
+    "label": "Speaker",
+    "test": "Test",
+    "testTitle": "Play test sound",
+    "testFailed": "Unable to play test sound: {{message}}",
+    "unsupported": "Speaker selection isn't supported by this browser. Audio plays on the system default output."
+  },
+  "devices": {
+    "loading": "Loading devices...",
+    "blocked": "Allow access to choose",
+    "blocked_camera": "Allow camera access to choose",
+    "blocked_microphone": "Allow microphone access to choose",
+    "blocked_speaker": "Allow speaker access to choose",
+    "none": "No device found",
+    "none_camera": "No camera found",
+    "none_microphone": "No microphone found",
+    "none_speaker": "No speaker found",
+    "numbered": "Device {{number}}",
+    "numbered_camera": "Camera {{number}}",
+    "numbered_microphone": "Microphone {{number}}",
+    "numbered_speaker": "Speaker {{number}}"
+  },
+  "background": {
+    "label": "Background",
+    "hint": "Turn on your camera to preview the background.",
+    "none": "None",
+    "blur": "Blur",
+    "upload": "Upload",
+    "uploadTitle": "Upload an image (JPG, PNG or WebP, up to {{size}}, {{max, number}} max)",
+    "uploadFailed": "Unable to upload the image.",
+    "defaultName": "My background",
+    "delete": "Delete background",
+    "deleteName": "Delete {{name}}",
+    "deleteTitle": "Delete background?",
+    "deleteMessage": "This image will be removed from this browser.",
+    "deleteConfirm": "Delete",
+    "deleteFailed": "Unable to delete the background.",
+    "images": {
+      "snowy-forest": "Snowy forest",
+      "modern-office": "Modern office",
+      "bookshelf": "Bookshelf",
+      "beach": "Beach",
+      "mountain-lake": "Mountain lake",
+      "abstract-waves": "Abstract waves",
+      "living-room": "Living room",
+      "cafe": "Café",
+      "minimal-wall": "Minimal wall",
+      "city-skyline": "City skyline",
+      "soft-gradient": "Soft gradient",
+      "dark-studio": "Dark studio"
+    }
+  },
+  "denoise": {
+    "title": "Noise suppression",
+    "text": "AI removes background noise from your microphone"
+  },
+  "sounds": {
+    "title": "Sound notifications",
+    "text": "Chime for chat messages, raised hands, join requests and people joining or leaving"
+  },
+  "dataSaver": {
+    "video": "Video from others",
+    "videoHigh": "Best quality",
+    "videoLow": "Low quality",
+    "videoOff": "Off",
+    "videoHint": "Uses less data on slow or metered connections. Screen shares always show.",
+    "selfView": "Hide my own video",
+    "selfViewText": "Others still see you; only your own tile stops showing it"
+  },
+  "permissionBlocked": "Camera or microphone access is blocked. Allow it in your browser's site settings (the icon in the address bar), then reopen Settings."
+}

@@ -1,0 +1,32 @@
+{
+  "description": "MiroTalk LK - 基于 LiveKit 的简单、安全的视频会议。",
+  "close": "关闭",
+  "cancel": "取消",
+  "confirm": "确定",
+  "dismiss": "忽略",
+  "optional": "（可选）",
+  "you": "我",
+  "youTag": "（我）",
+  "host": "主持人",
+  "cohost": "联席主持人",
+  "attendee": "观众",
+  "participant": "成员",
+  "language": "语言",
+  "theme": {
+    "toLight": "切换到浅色主题",
+    "toDark": "切换到深色主题"
+  },
+  "camera": {
+    "off": "摄像头已关闭",
+    "switch": "切换摄像头"
+  },
+  "names": {
+    "list": "{{names, list}}",
+    "andOthers_other": "{{first}}、{{second}} 和其他 {{count, number}} 人"
+  },
+  "offline": {
+    "title": "你已离线",
+    "message": "请检查你的网络连接。恢复联网后，页面会自动重新加载。",
+    "retry": "重试"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  // The service worker: a worker, not a page, so it has the WebWorker library instead of the DOM's.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2023", "webworker"],
+    "types": []
+  },
+  "include": ["public/sw.ts"]
+}

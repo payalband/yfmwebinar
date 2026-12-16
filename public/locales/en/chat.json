@@ -1,0 +1,62 @@
+{
+  "title": "Chat",
+  "titleUnread_one": "Chat ({{count, number}} unread message)",
+  "titleUnread_other": "Chat ({{count, number}} unread messages)",
+  "download": "Download chat",
+  "close": "Close chat",
+  "everyone": "Everyone",
+  "message": "Message",
+  "send": "Send",
+  "placeholder": {
+    "everyone": "Message everyone...",
+    "private": "Message {{name}} privately...",
+    "off": "The host turned off chat",
+    "left": "{{name}} left the meeting",
+    "privateOff": "The host turned off private messages"
+  },
+  "attach": {
+    "everyone": "Send a file to everyone",
+    "private": "Send a file to {{name}}"
+  },
+  "empty": "No messages yet. Say hi!",
+  "private": "Private",
+  "replyPrivately": "Reply to {{name}} privately",
+  "dm": {
+    "searchLabel": "Search people to message privately",
+    "back": "All private chats",
+    "empty": "Only you and {{name}} can see messages here.",
+    "left": "Left the meeting",
+    "you": "You: {{text}}",
+    "nobody": "No one else is here yet."
+  },
+  "emoji": {
+    "open": "Insert emoji",
+    "title": "Emoji"
+  },
+  "presence": {
+    "joined": "{{names}} joined",
+    "left": "{{names}} left"
+  },
+  "notify": {
+    "message": "{{name}}: {{text}}",
+    "message_private": "{{name}} (private): {{text}}",
+    "file": "{{name}}: {{file}}",
+    "file_private": "{{name}} (private): {{file}}"
+  },
+  "notSent": "Message not sent: {{message}}",
+  "file": {
+    "download": "Download {{name}}",
+    "sending": "Sending… {{percent}}",
+    "notSent": "Not sent",
+    "tooLarge": "Files can be up to {{size}}.",
+    "empty": "This file is empty.",
+    "failed": "File not sent: {{message}}"
+  },
+  "nothingToDownload": "There are no messages to download yet.",
+  "transcript": {
+    "title": "Chat · {{room}} · {{date}}",
+    "joined": "{{name}} joined",
+    "left": "{{name}} left",
+    "private": "{{from}} → {{to}} (private)"
+  }
+}

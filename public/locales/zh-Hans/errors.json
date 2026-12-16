@@ -1,0 +1,39 @@
+{
+  "requestFailed": "请求失败（HTTP {{status}}）",
+  "media": {
+    "notAllowed": "设备权限被拒绝，请检查浏览器设置。",
+    "notAllowed_camera": "摄像头权限被拒绝，请检查浏览器设置。",
+    "notAllowed_microphone": "麦克风权限被拒绝，请检查浏览器设置。",
+    "notAllowed_speaker": "扬声器权限被拒绝，请检查浏览器设置。",
+    "notFound": "未找到设备。",
+    "notFound_camera": "未找到摄像头。",
+    "notFound_microphone": "未找到麦克风。",
+    "notFound_speaker": "未找到扬声器。",
+    "notReadable": "设备正被其他应用占用。",
+    "notReadable_camera": "摄像头正被其他应用占用。",
+    "notReadable_microphone": "麦克风正被其他应用占用。",
+    "notReadable_speaker": "扬声器正被其他应用占用。",
+    "failed": "设备错误：{{message}}",
+    "failed_camera": "摄像头错误：{{message}}",
+    "failed_microphone": "麦克风错误：{{message}}",
+    "failed_speaker": "扬声器错误：{{message}}"
+  },
+  "join": {
+    "mediaServer": "无法连接媒体服务器（LiveKit）。请确认服务器正在运行且 LIVEKIT_URL 配置正确。",
+    "network": "网络错误，请检查网络连接后重试。",
+    "failed": "连接失败，请重试。"
+  },
+  "effects": {
+    "tooManyBackgrounds": "最多可保存 {{max, number}} 张上传的背景。",
+    "badType": "请选择 JPG、PNG 或 WebP 格式的图片。",
+    "tooLarge": "图片大小必须小于 {{size}}。",
+    "unreadable": "无法读取该图片。",
+    "storageFull": "无法保存图片，浏览器存储空间可能已满或已被禁用。",
+    "noBackend": "此设备不支持虚拟背景。",
+    "backgroundLoad": "无法加载背景图片。",
+    "videoStopped": "虚拟背景已停止，当前显示原始摄像头画面。",
+    "denoiseUnavailable": "降噪功能暂不可用，麦克风将以原声发送。",
+    "applyBackground": "无法应用背景效果。",
+    "applyDenoise": "无法应用降噪。"
+  }
+}

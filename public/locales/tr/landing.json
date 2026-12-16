@@ -1,0 +1,125 @@
+{
+  "title": "MiroTalk LK - Basit ve güvenli görüntülü toplantılar",
+  "description": "Tarayıcınızda ücretsiz, açık kaynaklı görüntülü toplantılar, LiveKit altyapısıyla. Kayıt olmadan; uçtan uca şifreleme, kayıt, canlı altyazılar ve daha fazlası.",
+  "skip": "İçeriğe geç",
+  "nav": {
+    "label": "Bölümler",
+    "features": "Özellikler",
+    "how": "Nasıl çalışır",
+    "selfHost": "Kendi sunucunuzda",
+    "faq": "SSS",
+    "start": "Toplantı başlat"
+  },
+  "hero": {
+    "badge": "Açık kaynak · LiveKit altyapısı",
+    "title": "Görüntülü toplantılar",
+    "titleAccent": "basit ve güvenli",
+    "lead": "HD video, ekran paylaşımı, sohbet ve ortak beyaz tahta, doğrudan tarayıcınızda. Kayıt yok, kurulum yok.",
+    "start": "Toplantı başlat",
+    "codeLabel": "Toplantı adı veya davet bağlantısı",
+    "codePlaceholder": "Toplantı adı veya bağlantı girin",
+    "join": "Katıl",
+    "codeInvalid": "Bir toplantı adı (harfler, rakamlar, - ve _) veya bu siteden bir davet bağlantısı girin.",
+    "noSignup": "Kayıt gerekmez",
+    "browser": "Tüm modern tarayıcılarda çalışır",
+    "e2ee": "İsteğe bağlı uçtan uca şifreleme",
+    "screenshot": "Izgara görünümünde altı kişilik bir toplantı"
+  },
+  "features": {
+    "title": "Bir toplantının ihtiyacı olan her şey",
+    "lead": "LiveKit'in medya sunucusu üzerine kurulu; iki kişilik görüşmeden kalabalık bir webinara kadar akıcı.",
+    "video": {
+      "title": "HD video ve ekran paylaşımı",
+      "text": "Her bağlantıya uyum sağlayan video, sesli ekran paylaşımı ve paylaşılan ekranlar üzerinde çizim."
+    },
+    "chat": {
+      "title": "Sohbet ve dosyalar",
+      "text": "Grup ve özel mesajlar, dosya paylaşımı, emoji tepkileri ve el kaldırma."
+    },
+    "whiteboard": {
+      "title": "Ortak beyaz tahta",
+      "text": "Herkesin çizebildiği bir beyaz tahtada fikirlerinizi birlikte çizin."
+    },
+    "e2ee": {
+      "title": "Uçtan uca şifreleme",
+      "text": "Katılmadan önce açın: anahtar yalnızca davet bağlantısında bulunur, böylece sunucu bile toplantıyı göremez veya duyamaz."
+    },
+    "recording": {
+      "title": "Kayıt ve canlı yayın",
+      "text": "Sunucuda ya da tarayıcınızda kaydedin veya YouTube, Twitch, Facebook ya da herhangi bir RTMP sunucusuna canlı yayın yapın."
+    },
+    "captions": {
+      "title": "Canlı altyazılar",
+      "text": "Kendi sunucunuzdaki Whisper veya bir bulut konuşmadan metne hizmetiyle gerçek zamanlı altyazılar."
+    },
+    "host": {
+      "title": "Toplantı sahibi kontrolleri",
+      "text": "Bekleme odası, oda şifreleri, ortak sahipler, moderasyon ve herkes için öne çıkarma."
+    },
+    "webinar": {
+      "title": "Webinar modu",
+      "text": "Katılanlar izler ve dinler; sıraları geldiğinde toplantı sahibi onları sahneye alır."
+    },
+    "everywhere": {
+      "title": "Herkes için, her yerde",
+      "text": "19 dil, koyu ve açık temalar, ekran okuyucu desteği ve bilgisayarlara ve telefonlara kurabileceğiniz bir uygulama."
+    }
+  },
+  "how": {
+    "title": "Üç adımda buluşun",
+    "start": {
+      "title": "Toplantı başlatın",
+      "text": "Bir ad verin veya size önerileni kullanın."
+    },
+    "check": {
+      "title": "Kameranızı ve mikrofonunuzu kontrol edin",
+      "text": "Katılmadan önce önizlemenizi görün ve bağlantınızı test edin."
+    },
+    "invite": {
+      "title": "Kişileri davet edin",
+      "text": "Bağlantıyı veya QR kodunu paylaşın ya da toplantıyı bir takvime ekleyin."
+    }
+  },
+  "selfHost": {
+    "title": "Kendi sunucunuzda barındırın",
+    "lead": "MiroTalk LK'yi Docker ile kendi sunucularınızda, kendi LiveKit sunucunuzun yanında çalıştırın. Sizin toplantılarınız, sizin verileriniz, sizin markanız.",
+    "docker": "TURN ve isteğe bağlı yatay ölçeklendirme ile Docker kurulumları",
+    "auth": "Şifreler veya çoklu oturum açma (OIDC) ile toplantı sahibi girişi",
+    "ops": "Webhook'lar, Prometheus metrikleri ve hata izleme",
+    "license": "AGPL-3.0 lisansı altında açık kaynak",
+    "github": "GitHub'da görüntüle",
+    "docs": "Belgeleri okuyun"
+  },
+  "faq": {
+    "title": "Sıkça sorulan sorular",
+    "free": {
+      "q": "Ücretsiz mi?",
+      "a": "Evet. MiroTalk LK, AGPL-3.0 lisansı altında ücretsiz ve açık kaynaklı bir yazılımdır."
+    },
+    "account": {
+      "q": "Bir hesaba ihtiyacım var mı?",
+      "a": "Hayır. Adınızı girin ve katılın. Bir site, toplantı başlatmadan önce toplantı sahiplerinden giriş yapmalarını isteyebilir; misafirlerin hiçbir zaman hesaba ihtiyacı yoktur."
+    },
+    "privacy": {
+      "q": "Toplantılarım ne kadar gizli?",
+      "a": "Ses, görüntü ve sohbet iletim sırasında şifrelenir ve bir toplantı sahibi kayıt başlatmadıkça hiçbir şey kaydedilmez. Uçtan uca şifreleme açıkken toplantıyı yalnızca davet bağlantısına sahip kişiler görebilir ve duyabilir."
+    },
+    "devices": {
+      "q": "Hangi cihazlar ve tarayıcılar çalışır?",
+      "a": "Bilgisayarlarda, tabletlerde ve telefonlarda Chrome, Edge, Firefox ve Safari'nin güncel sürümleri. Uygulama olarak da kurabilirsiniz."
+    },
+    "selfHost": {
+      "q": "Kendi sunucumda çalıştırabilir miyim?",
+      "a": "Evet. Tek ihtiyacınız Docker ve bir LiveKit sunucusu; belgeler size adım adım yol gösterir."
+    }
+  },
+  "cta": {
+    "title": "Buluşmaya hazır mısınız?",
+    "text": "Hemen bir toplantı başlatın ve bağlantıyı paylaşın. Yalnızca birkaç saniye sürer."
+  },
+  "footer": {
+    "poweredBy": "Altyapı",
+    "sourceCode": "Kaynak kodu",
+    "docs": "Belgeler"
+  }
+}

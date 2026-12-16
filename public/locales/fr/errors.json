@@ -1,0 +1,39 @@
+{
+  "requestFailed": "Échec de la requête (HTTP {{status}})",
+  "media": {
+    "notAllowed": "Accès à l'appareil refusé. Vérifiez les paramètres de votre navigateur.",
+    "notAllowed_camera": "Accès à la caméra refusé. Vérifiez les paramètres de votre navigateur.",
+    "notAllowed_microphone": "Accès au microphone refusé. Vérifiez les paramètres de votre navigateur.",
+    "notAllowed_speaker": "Accès au haut-parleur refusé. Vérifiez les paramètres de votre navigateur.",
+    "notFound": "Aucun appareil trouvé.",
+    "notFound_camera": "Aucune caméra trouvée.",
+    "notFound_microphone": "Aucun microphone trouvé.",
+    "notFound_speaker": "Aucun haut-parleur trouvé.",
+    "notReadable": "L'appareil est utilisé par une autre application.",
+    "notReadable_camera": "La caméra est utilisée par une autre application.",
+    "notReadable_microphone": "Le microphone est utilisé par une autre application.",
+    "notReadable_speaker": "Le haut-parleur est utilisé par une autre application.",
+    "failed": "Erreur de l'appareil : {{message}}",
+    "failed_camera": "Erreur de la caméra : {{message}}",
+    "failed_microphone": "Erreur du microphone : {{message}}",
+    "failed_speaker": "Erreur du haut-parleur : {{message}}"
+  },
+  "join": {
+    "mediaServer": "Impossible de joindre le serveur multimédia (LiveKit). Vérifiez qu'il est en cours d'exécution et que LIVEKIT_URL est correct.",
+    "network": "Erreur réseau. Vérifiez votre connexion et réessayez.",
+    "failed": "Connexion impossible. Veuillez réessayer."
+  },
+  "effects": {
+    "tooManyBackgrounds": "Vous pouvez conserver jusqu'à {{max, number}} arrière-plans importés.",
+    "badType": "Veuillez choisir une image JPG, PNG ou WebP.",
+    "tooLarge": "L'image doit faire moins de {{size}}.",
+    "unreadable": "Impossible de lire cette image.",
+    "storageFull": "Impossible d'enregistrer l'image. Le stockage de votre navigateur est peut-être plein ou désactivé.",
+    "noBackend": "Les arrière-plans virtuels ne sont pas pris en charge sur cet appareil.",
+    "backgroundLoad": "Impossible de charger l'image d'arrière-plan.",
+    "videoStopped": "Arrière-plan virtuel désactivé. Votre caméra est affichée sans arrière-plan.",
+    "denoiseUnavailable": "La suppression du bruit est indisponible pour le moment. Le son de votre microphone est envoyé tel quel.",
+    "applyBackground": "Impossible d'appliquer l'effet d'arrière-plan.",
+    "applyDenoise": "Impossible d'appliquer la suppression du bruit."
+  }
+}

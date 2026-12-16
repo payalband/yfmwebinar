@@ -1,0 +1,125 @@
+{
+  "title": "MiroTalk LK - Proste i bezpieczne spotkania wideo",
+  "description": "Darmowe spotkania wideo open source w Twojej przeglądarce, oparte na LiveKit. Bez rejestracji, z szyfrowaniem end-to-end, nagrywaniem, napisami na żywo i nie tylko.",
+  "skip": "Przejdź do treści",
+  "nav": {
+    "label": "Sekcje",
+    "features": "Funkcje",
+    "how": "Jak to działa",
+    "selfHost": "Własny serwer",
+    "faq": "FAQ",
+    "start": "Rozpocznij spotkanie"
+  },
+  "hero": {
+    "badge": "Open source · Oparte na LiveKit",
+    "title": "Spotkania wideo",
+    "titleAccent": "proste i bezpieczne",
+    "lead": "Wideo HD, udostępnianie ekranu, czat i wspólna tablica, prosto w przeglądarce. Bez rejestracji i bez instalowania czegokolwiek.",
+    "start": "Rozpocznij spotkanie",
+    "codeLabel": "Nazwa spotkania lub link z zaproszeniem",
+    "codePlaceholder": "Wpisz nazwę spotkania lub link",
+    "join": "Dołącz",
+    "codeInvalid": "Wpisz nazwę spotkania (litery, cyfry, - i _) lub link z zaproszeniem z tej strony.",
+    "noSignup": "Bez rejestracji",
+    "browser": "Działa w każdej nowoczesnej przeglądarce",
+    "e2ee": "Opcjonalne szyfrowanie end-to-end",
+    "screenshot": "Spotkanie sześciu osób w widoku siatki"
+  },
+  "features": {
+    "title": "Wszystko, czego potrzebuje spotkanie",
+    "lead": "Zbudowane na serwerze mediów LiveKit, więc rozmowy działają płynnie, od dwóch osób po pełny webinar.",
+    "video": {
+      "title": "Wideo HD i udostępnianie ekranu",
+      "text": "Wideo dopasowane do każdego połączenia, udostępnianie ekranu z dźwiękiem i rysowanie na udostępnionych ekranach."
+    },
+    "chat": {
+      "title": "Czat i pliki",
+      "text": "Wiadomości grupowe i prywatne, udostępnianie plików, reakcje emoji i podniesione ręce."
+    },
+    "whiteboard": {
+      "title": "Wspólna tablica",
+      "text": "Szkicujcie pomysły razem na tablicy, na której każdy może rysować."
+    },
+    "e2ee": {
+      "title": "Szyfrowanie end-to-end",
+      "text": "Włącz je przed dołączeniem: klucz trafia tylko do linku z zaproszeniem, więc nawet serwer nie widzi ani nie słyszy spotkania."
+    },
+    "recording": {
+      "title": "Nagrywanie i transmisja na żywo",
+      "text": "Nagrywaj na serwerze lub w przeglądarce albo transmituj na żywo do YouTube, Twitch, Facebook lub dowolnego serwera RTMP."
+    },
+    "captions": {
+      "title": "Napisy na żywo",
+      "text": "Napisy w czasie rzeczywistym, z własnym Whisper lub chmurową usługą zamiany mowy na tekst."
+    },
+    "host": {
+      "title": "Narzędzia gospodarza",
+      "text": "Poczekalnia, hasła do pokoi, współgospodarze, moderacja i wyróżnianie dla wszystkich."
+    },
+    "webinar": {
+      "title": "Tryb webinaru",
+      "text": "Uczestnicy oglądają i słuchają, a gospodarz zaprasza ich na scenę, gdy przyjdzie ich kolej."
+    },
+    "everywhere": {
+      "title": "Dla każdego, wszędzie",
+      "text": "19 języków, ciemny i jasny motyw, obsługa czytników ekranu oraz aplikacja do zainstalowania na komputerach i telefonach."
+    }
+  },
+  "how": {
+    "title": "Spotkanie w trzech krokach",
+    "start": {
+      "title": "Rozpocznij spotkanie",
+      "text": "Nadaj mu nazwę lub użyj zaproponowanej."
+    },
+    "check": {
+      "title": "Sprawdź kamerę i mikrofon",
+      "text": "Przed dołączeniem zobaczysz swój podgląd i możesz przetestować połączenie."
+    },
+    "invite": {
+      "title": "Zaproś innych",
+      "text": "Udostępnij link lub jego kod QR albo dodaj spotkanie do kalendarza."
+    }
+  },
+  "selfHost": {
+    "title": "Hostuj u siebie",
+    "lead": "Uruchom MiroTalk LK na własnych serwerach z Docker, obok własnego serwera LiveKit. Twoje spotkania, Twoje dane, Twoja marka.",
+    "docker": "Konfiguracje Docker, z TURN i opcjonalnym skalowaniem poziomym",
+    "auth": "Logowanie gospodarzy hasłem lub przez jednokrotne logowanie (OIDC)",
+    "ops": "Webhooki, metryki Prometheus i śledzenie błędów",
+    "license": "Open source na licencji AGPL-3.0",
+    "github": "Zobacz w GitHub",
+    "docs": "Przeczytaj dokumentację"
+  },
+  "faq": {
+    "title": "Najczęstsze pytania",
+    "free": {
+      "q": "Czy to jest darmowe?",
+      "a": "Tak. MiroTalk LK to darmowe oprogramowanie open source na licencji AGPL-3.0."
+    },
+    "account": {
+      "q": "Czy potrzebuję konta?",
+      "a": "Nie. Wpisz swoje imię i dołącz. Strona może wymagać od gospodarzy zalogowania się przed rozpoczęciem spotkania; goście nigdy nie potrzebują konta."
+    },
+    "privacy": {
+      "q": "Na ile prywatne są moje spotkania?",
+      "a": "Dźwięk, obraz i czat są szyfrowane w trakcie przesyłania, a nic nie jest nagrywane, dopóki gospodarz nie rozpocznie nagrywania. Przy włączonym szyfrowaniu end-to-end spotkanie mogą widzieć i słyszeć tylko osoby z linkiem z zaproszeniem."
+    },
+    "devices": {
+      "q": "Jakie urządzenia i przeglądarki są obsługiwane?",
+      "a": "Aktualne wersje Chrome, Edge, Firefox i Safari, na komputerach, tabletach i telefonach. Możesz też zainstalować je jako aplikację."
+    },
+    "selfHost": {
+      "q": "Czy mogę uruchomić je na własnym serwerze?",
+      "a": "Tak. Potrzebujesz tylko Docker i serwera LiveKit; dokumentacja przeprowadzi Cię przez cały proces."
+    }
+  },
+  "cta": {
+    "title": "Gotowi na spotkanie?",
+    "text": "Rozpocznij spotkanie teraz i udostępnij link. To zajmie tylko kilka sekund."
+  },
+  "footer": {
+    "poweredBy": "Oparte na",
+    "sourceCode": "Kod źródłowy",
+    "docs": "Dokumentacja"
+  }
+}

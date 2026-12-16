@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!--
+    The support widget on a page of "another site", to try it locally (see docs/development.md, "Support widget").
+    1. In .env: EMBED_ALLOWED_ORIGINS=http://localhost:8080 (calls open inside the widget; without it, in a new tab)
+       and WIDGET_ONLINE_ROOMS=support (for "We are online").
+    2. npm run livekit:dev, and npm run dev (the app at http://localhost:3030).
+    3. Serve this folder on another port: python3 -m http.server 8080 -d examples (or npx serve examples -l 8080),
+       and open http://localhost:8080/widget.html.
+    4. To be "online", join http://localhost:3030/?room=support first, in another browser or a private window.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>MiroTalk LK support widget example</title>
+        <script src="http://localhost:3030/widget.js"></script>
+        <style>
+            body {
+                margin: 0;
+                padding: 48px;
+                font-family: system-ui, sans-serif;
+                background: #f6f7fb;
+                color: #1a1d24;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Acme Store</h1>
+        <p>The support widget is in the bottom right corner.</p>
+
+        <!-- The widget, set up from data-* attributes (all optional, see the Integration docs). -->
+        <div
+            data-mirotalk-auto
+            data-room="support"
+            data-name="Guest"
+            data-theme="dark"
+            data-widget-state="normal"
+            data-position="bottom-right"
+            data-draggable="true"
+            data-check-online="true"
+            data-buttons="audio,video,join"
+            data-heading="Need help?"
+            data-subheading="Talk to our team in a call, right from this page."
+            data-connect-text="Connects in a few seconds"
+            data-online-text="We are online"
+            data-offline-text="We are offline"
+            data-powered-by="Powered by MiroTalk"
+        ></div>
+
+        <!--
+            Or from JavaScript, instead of the element above:
+            <script>
+                const widget = new MiroTalkWidget('http://localhost:3030', 'support', 'Guest', {
+                    theme: 'light',
+                    supportWidget: { position: 'bottom-left', checkOnlineStatus: true },
+                });
+            </script>
+        -->
+    </body>
+</html>

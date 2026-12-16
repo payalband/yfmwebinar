@@ -1,0 +1,90 @@
+{
+  "title": "設定",
+  "close": "設定を閉じる",
+  "done": "完了",
+  "deviceSettings": "デバイスの設定",
+  "sections": {
+    "video": "ビデオ",
+    "audio": "オーディオ",
+    "dataSaver": "データセーバー",
+    "general": "一般"
+  },
+  "camera": {
+    "label": "カメラ",
+    "loading": "カメラを読み込んでいます...",
+    "none": "使用できるカメラがありません"
+  },
+  "microphone": {
+    "label": "マイク"
+  },
+  "speaker": {
+    "label": "スピーカー",
+    "test": "テスト",
+    "testTitle": "テスト音を再生",
+    "testFailed": "テスト音を再生できません：{{message}}",
+    "unsupported": "このブラウザはスピーカーの選択に対応していません。音声はシステムのデフォルト出力で再生されます。"
+  },
+  "devices": {
+    "loading": "デバイスを読み込んでいます...",
+    "blocked": "選択するにはアクセスを許可してください",
+    "blocked_camera": "選択するにはカメラへのアクセスを許可してください",
+    "blocked_microphone": "選択するにはマイクへのアクセスを許可してください",
+    "blocked_speaker": "選択するにはスピーカーへのアクセスを許可してください",
+    "none": "デバイスが見つかりません",
+    "none_camera": "カメラが見つかりません",
+    "none_microphone": "マイクが見つかりません",
+    "none_speaker": "スピーカーが見つかりません",
+    "numbered": "デバイス {{number}}",
+    "numbered_camera": "カメラ {{number}}",
+    "numbered_microphone": "マイク {{number}}",
+    "numbered_speaker": "スピーカー {{number}}"
+  },
+  "background": {
+    "label": "背景",
+    "hint": "背景をプレビューするにはカメラをオンにしてください。",
+    "none": "なし",
+    "blur": "ぼかし",
+    "upload": "アップロード",
+    "uploadTitle": "画像をアップロード（JPG、PNG、WebP、{{size}} まで、最大 {{max, number}} 個）",
+    "uploadFailed": "画像をアップロードできません。",
+    "defaultName": "マイ背景",
+    "delete": "背景を削除",
+    "deleteName": "{{name}} を削除",
+    "deleteTitle": "背景を削除しますか？",
+    "deleteMessage": "この画像はこのブラウザから削除されます。",
+    "deleteConfirm": "削除",
+    "deleteFailed": "背景を削除できません。",
+    "images": {
+      "snowy-forest": "雪の森",
+      "modern-office": "モダンなオフィス",
+      "bookshelf": "本棚",
+      "beach": "ビーチ",
+      "mountain-lake": "山の湖",
+      "abstract-waves": "抽象的な波",
+      "living-room": "リビングルーム",
+      "cafe": "カフェ",
+      "minimal-wall": "シンプルな壁",
+      "city-skyline": "街のスカイライン",
+      "soft-gradient": "やわらかなグラデーション",
+      "dark-studio": "ダークスタジオ"
+    }
+  },
+  "denoise": {
+    "title": "ノイズ抑制",
+    "text": "AI がマイクの背景ノイズを除去します"
+  },
+  "sounds": {
+    "title": "通知音",
+    "text": "チャットメッセージ、挙手、参加リクエスト、参加者の入室・退出時に通知音を鳴らします"
+  },
+  "dataSaver": {
+    "video": "他の参加者のビデオ",
+    "videoHigh": "最高画質",
+    "videoLow": "低画質",
+    "videoOff": "オフ",
+    "videoHint": "低速または従量制の接続でデータ使用量を減らします。画面共有は常に表示されます。",
+    "selfView": "自分のビデオを非表示",
+    "selfViewText": "他の参加者には引き続き表示されます。自分のタイルにだけ表示されなくなります"
+  },
+  "permissionBlocked": "カメラまたはマイクへのアクセスがブロックされています。ブラウザのサイト設定（アドレスバーのアイコン）で許可してから、設定を開き直してください。"
+}

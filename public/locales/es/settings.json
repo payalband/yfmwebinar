@@ -1,0 +1,90 @@
+{
+  "title": "Configuración",
+  "close": "Cerrar configuración",
+  "done": "Listo",
+  "deviceSettings": "Configuración de dispositivos",
+  "sections": {
+    "video": "Vídeo",
+    "audio": "Audio",
+    "dataSaver": "Ahorro de datos",
+    "general": "General"
+  },
+  "camera": {
+    "label": "Cámara",
+    "loading": "Cargando cámara...",
+    "none": "No hay ninguna cámara disponible"
+  },
+  "microphone": {
+    "label": "Micrófono"
+  },
+  "speaker": {
+    "label": "Altavoz",
+    "test": "Probar",
+    "testTitle": "Reproducir sonido de prueba",
+    "testFailed": "No se pudo reproducir el sonido de prueba: {{message}}",
+    "unsupported": "Este navegador no permite seleccionar el altavoz. El audio se reproduce en la salida predeterminada del sistema."
+  },
+  "devices": {
+    "loading": "Cargando dispositivos...",
+    "blocked": "Permite el acceso para elegir",
+    "blocked_camera": "Permite el acceso a la cámara para elegir",
+    "blocked_microphone": "Permite el acceso al micrófono para elegir",
+    "blocked_speaker": "Permite el acceso al altavoz para elegir",
+    "none": "No se encontró ningún dispositivo",
+    "none_camera": "No se encontró ninguna cámara",
+    "none_microphone": "No se encontró ningún micrófono",
+    "none_speaker": "No se encontró ningún altavoz",
+    "numbered": "Dispositivo {{number}}",
+    "numbered_camera": "Cámara {{number}}",
+    "numbered_microphone": "Micrófono {{number}}",
+    "numbered_speaker": "Altavoz {{number}}"
+  },
+  "background": {
+    "label": "Fondo",
+    "hint": "Activa la cámara para previsualizar el fondo.",
+    "none": "Ninguno",
+    "blur": "Desenfocar",
+    "upload": "Subir",
+    "uploadTitle": "Sube una imagen (JPG, PNG o WebP, hasta {{size}}, máx. {{max, number}})",
+    "uploadFailed": "No se pudo subir la imagen.",
+    "defaultName": "Mi fondo",
+    "delete": "Eliminar fondo",
+    "deleteName": "Eliminar {{name}}",
+    "deleteTitle": "¿Eliminar el fondo?",
+    "deleteMessage": "Esta imagen se eliminará de este navegador.",
+    "deleteConfirm": "Eliminar",
+    "deleteFailed": "No se pudo eliminar el fondo.",
+    "images": {
+      "snowy-forest": "Bosque nevado",
+      "modern-office": "Oficina moderna",
+      "bookshelf": "Estantería",
+      "beach": "Playa",
+      "mountain-lake": "Lago de montaña",
+      "abstract-waves": "Ondas abstractas",
+      "living-room": "Sala de estar",
+      "cafe": "Cafetería",
+      "minimal-wall": "Pared minimalista",
+      "city-skyline": "Horizonte urbano",
+      "soft-gradient": "Degradado suave",
+      "dark-studio": "Estudio oscuro"
+    }
+  },
+  "denoise": {
+    "title": "Supresión de ruido",
+    "text": "La IA elimina el ruido de fondo de tu micrófono"
+  },
+  "sounds": {
+    "title": "Notificaciones de sonido",
+    "text": "Aviso sonoro para mensajes de chat, manos levantadas, solicitudes para unirse y personas que entran o salen"
+  },
+  "dataSaver": {
+    "video": "Vídeo de los demás",
+    "videoHigh": "Mejor calidad",
+    "videoLow": "Baja calidad",
+    "videoOff": "Desactivado",
+    "videoHint": "Usa menos datos en conexiones lentas o limitadas. Las pantallas compartidas siempre se muestran.",
+    "selfView": "Ocultar mi propio vídeo",
+    "selfViewText": "Los demás te siguen viendo; solo tu propio mosaico deja de mostrarlo"
+  },
+  "permissionBlocked": "El acceso a la cámara o al micrófono está bloqueado. Permítelo en la configuración del sitio del navegador (el icono de la barra de direcciones) y vuelve a abrir Configuración."
+}
