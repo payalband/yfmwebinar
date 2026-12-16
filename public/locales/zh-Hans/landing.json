@@ -1,5 +1,5 @@
 {
-  "title": "MiroTalk LK - 简单、安全的视频会议",
+  "title": "YFM Webinar - 简单、安全的视频会议",
   "description": "在浏览器中即可使用的免费开源视频会议，基于 LiveKit。无需注册，支持端到端加密、录制、实时字幕等功能。",
   "skip": "跳到主要内容",
   "nav": {
@@ -82,7 +82,7 @@
   },
   "selfHost": {
     "title": "自行部署",
-    "lead": "使用 Docker 在您自己的服务器上运行 MiroTalk LK，搭配您自己的 LiveKit 服务器。您的会议、您的数据、您的品牌。",
+    "lead": "使用 Docker 在您自己的服务器上运行 YFM Webinar，搭配您自己的 LiveKit 服务器。您的会议、您的数据、您的品牌。",
     "docker": "Docker 部署方案，含 TURN 和可选的水平扩展",
     "auth": "主持人可通过密码或单点登录（OIDC）登录",
     "ops": "Webhook、Prometheus 指标和错误跟踪",
@@ -94,7 +94,7 @@
     "title": "常见问题",
     "free": {
       "q": "免费吗？",
-      "a": "是的。MiroTalk LK 是基于 AGPL-3.0 许可证的免费开源软件。"
+      "a": "是的。YFM Webinar 是基于 AGPL-3.0 许可证的免费开源软件。"
     },
     "account": {
       "q": "需要注册账号吗？",

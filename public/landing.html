@@ -12,11 +12,11 @@
             data-i18n="[content]landing:description"
         />
         <meta name="theme-color" content="#0f1115" />
-        <title data-brand="title" data-i18n="landing:title">MiroTalk LK - Simple, secure video meetings</title>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <title data-brand="title" data-i18n="landing:title">YFM Webinar</title>
+        <link rel="icon" href="/images/brand/yfm-webinar-icon.png" type="image/png" />
         <link rel="manifest" href="/manifest.webmanifest" />
-        <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
-        <meta name="apple-mobile-web-app-title" content="MiroTalk LK" />
+        <link rel="apple-touch-icon" href="/images/brand/yfm-webinar-icon-180.png" />
+        <meta name="apple-mobile-web-app-title" content="YFM Webinar" />
         <link rel="stylesheet" href="/css/base.css" />
         <link rel="stylesheet" href="/css/landing.css" />
         <link rel="stylesheet" href="/css/accessibility.css" />
@@ -29,7 +29,8 @@
         <header class="landing-nav">
             <div class="landing-container landing-nav-inner">
                 <a class="landing-logo" href="/">
-                    <img src="/favicon.svg" alt="" width="32" height="32" />
+                    <img data-brand-logo src="/images/brand/yfm-webinar-logo.png" alt="" width="200" height="40" />
+                    <span data-brand="name" class="sr-only">YFM Webinar</span>
                     <!-- Shown in winter (js/landing.ts sets data-season="winter" on the body). -->
                     <svg class="landing-hat" viewBox="0 0 40 30" width="28" height="21" aria-hidden="true">
                         <path fill="#d62828" d="M6 23C8 14 13 6 21 4c6-1.5 12 1 15 7-4-2-8-1-9 3 0 4 2 7 4 9Z" />
@@ -37,7 +38,7 @@
                         <rect x="3" y="21" width="32" height="7" rx="3.5" fill="#f8f9fa" stroke="#0002" />
                         <circle cx="36" cy="12" r="3.8" fill="#f8f9fa" stroke="#0002" />
                     </svg>
-                    <span data-brand="name">MiroTalk <span class="brand-accent">LK</span></span>
+                    <span data-brand="name">YFM Webinar</span>
                 </a>
                 <nav class="landing-links" aria-label="Sections" data-i18n="[aria-label]landing:nav.label">
                     <a href="#features" data-i18n="landing:nav.features">Features</a>
@@ -46,18 +47,6 @@
                     <a href="#faq" data-i18n="landing:nav.faq">FAQ</a>
                 </nav>
                 <div class="landing-tools">
-                    <label class="language-picker">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"
-                            />
-                        </svg>
-                        <select
-                            id="landing-language"
-                            aria-label="Language"
-                            data-i18n="[aria-label]common:language"
-                        ></select>
-                    </label>
                     <button
                         id="landing-theme"
                         class="theme-toggle"
@@ -329,7 +318,7 @@
                     <div>
                         <h2 id="self-host-title" data-i18n="landing:selfHost.title">Host it yourself</h2>
                         <p class="muted" data-i18n="landing:selfHost.lead">
-                            Run MiroTalk LK on your own servers with Docker, next to your own LiveKit server. Your
+                            Run YFM Webinar on your own servers with Docker, next to your own LiveKit server. Your
                             meetings, your data, your brand.
                         </p>
                         <ul class="landing-checks">
@@ -380,7 +369,7 @@
                         <details>
                             <summary data-i18n="landing:faq.free.q">Is it free?</summary>
                             <p class="muted" data-i18n="landing:faq.free.a">
-                                Yes. MiroTalk LK is free and open source software under the AGPL-3.0 license.
+                                Yes. YFM Webinar is free and open source software under the AGPL-3.0 license.
                             </p>
                         </details>
                         <details>
@@ -440,31 +429,13 @@
         <footer class="landing-footer muted">
             <div class="landing-container landing-footer-inner">
                 <a class="landing-logo" href="/">
-                    <img src="/favicon.svg" alt="" width="24" height="24" />
-                    <span data-brand="name">MiroTalk <span class="brand-accent">LK</span></span>
+                    <img data-brand-logo src="/images/brand/yfm-webinar-logo.png" alt="" width="150" height="30" />
+                    <span data-brand="name" class="sr-only">YFM Webinar</span>
                 </a>
                 <span>
-                    <span data-i18n="landing:footer.poweredBy">Powered by</span>
-                    <a href="https://livekit.io" target="_blank" rel="noopener">LiveKit</a> · WebRTC
-                </span>
-                <span>
-                    © <span id="landing-years">2026</span> Miroslav Pejic ·
-                    <a
-                        href="https://github.com/miroslavpejic85/mirotalk-lk"
-                        target="_blank"
-                        rel="noopener"
-                        data-i18n="landing:footer.sourceCode"
-                        >Source code</a
-                    >
-                    ·
-                    <a
-                        href="https://docs.mirotalk.com/mirotalk-lk/"
-                        target="_blank"
-                        rel="noopener"
-                        data-i18n="landing:footer.docs"
-                        >Documentation</a
-                    >
-                    (AGPL-3.0)
+                    © <span id="landing-years">2026</span>
+                    <a href="https://webmediaindia.com/home.html" target="_blank" rel="noopener">WEBMEDIA</a>. All
+                    rights reserved.
                 </span>
             </div>
         </footer>

@@ -4,20 +4,16 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta
-            name="description"
-            content="MiroTalk LK - simple, secure video meetings powered by LiveKit."
-            data-i18n="[content]common:description"
-        />
+        <meta name="description" content="YFM Webinar" data-i18n="[content]common:description" />
         <meta name="theme-color" content="#0f1115" />
-        <title data-brand="name">MiroTalk LK</title>
+        <title data-brand="name">YFM Webinar</title>
         <!-- The app's name (BRAND_NAME), also in the meeting's tab title (js/features/meeting/room-view.ts). -->
-        <meta name="application-name" content="MiroTalk LK" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <meta name="application-name" content="YFM Webinar" />
+        <link rel="icon" href="/images/brand/yfm-webinar-icon.png" type="image/png" />
         <!-- Installable app (see js/features/pwa/); iOS takes the home screen icon and name from these. -->
         <link rel="manifest" href="/manifest.webmanifest" />
-        <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
-        <meta name="apple-mobile-web-app-title" content="MiroTalk LK" />
+        <link rel="apple-touch-icon" href="/images/brand/yfm-webinar-icon-180.png" />
+        <meta name="apple-mobile-web-app-title" content="YFM Webinar" />
         <!-- Order matters: later files override earlier ones (responsive.css, then accessibility.css last). -->
         <link rel="stylesheet" href="/css/base.css" />
         <link rel="stylesheet" href="/css/lobby.css" />
@@ -28,34 +24,13 @@
         <link rel="stylesheet" href="/css/toasts.css" />
         <link rel="stylesheet" href="/css/responsive.css" />
         <link rel="stylesheet" href="/css/accessibility.css" />
-        <!-- Blocking on purpose: sets the dark / light theme before the page renders. -->
+        <!-- Blocking on purpose: applies the saved theme or light default before the page renders. -->
         <script src="/js/theme-init.ts"></script>
     </head>
     <body>
         <!-- Lobby -->
         <main id="lobby" class="lobby">
             <header class="lobby-header">
-                <button
-                    id="lobby-install"
-                    class="install-btn"
-                    type="button"
-                    title="Install app"
-                    data-i18n="[title]lobby:install.button"
-                    hidden
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM5 18h14v2H5v-2Z" />
-                    </svg>
-                    <span data-i18n="lobby:install.button">Install app</span>
-                </button>
-                <label class="language-picker">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                            d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8ZM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96ZM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38Z"
-                        />
-                    </svg>
-                    <select id="lobby-language" aria-label="Language" data-i18n="[aria-label]common:language"></select>
-                </label>
                 <button
                     id="lobby-theme"
                     class="theme-toggle"
@@ -81,9 +56,17 @@
                     <!-- A link to the home page only with LANDING_ENABLED: the lobby gives it its href then.
                          The server fills in the data-brand elements and the logo with the BRAND_* settings. -->
                     <a id="lobby-home" class="brand-home">
-                        <img src="/favicon.svg" alt="" width="40" height="40" />
                         <div>
-                            <h1 data-brand="name">MiroTalk <span class="brand-accent">LK</span></h1>
+                            <h1>
+                                <img
+                                    data-brand-logo
+                                    src="/images/brand/yfm-webinar-logo.png"
+                                    alt=""
+                                    width="250"
+                                    height="50"
+                                />
+                                <span class="sr-only" data-brand="name">YFM Webinar</span>
+                            </h1>
                             <p class="muted" data-brand="tagline" data-i18n="lobby:tagline">
                                 Simple, secure video meetings
                             </p>
@@ -305,19 +288,9 @@
             </section>
             <footer class="lobby-footer muted">
                 <span>
-                    <span data-i18n="lobby:poweredBy">Powered by</span>
-                    <a href="https://livekit.io" target="_blank" rel="noopener">LiveKit</a> · WebRTC
-                </span>
-                <span>
-                    © <span id="copyright-years">2026</span> Miroslav Pejic ·
-                    <a
-                        href="https://github.com/miroslavpejic85/mirotalk-lk"
-                        target="_blank"
-                        rel="noopener"
-                        data-i18n="lobby:sourceCode"
-                        >Source code</a
-                    >
-                    (AGPL-3.0)
+                    © <span id="copyright-years">2026</span>
+                    <a href="https://webmediaindia.com/home.html" target="_blank" rel="noopener">WEBMEDIA</a>. All
+                    rights reserved.
                 </span>
             </footer>
         </main>
@@ -1767,10 +1740,6 @@
                                 >
                             </span>
                             <input id="sounds-toggle" type="checkbox" role="switch" />
-                        </label>
-                        <label>
-                            <span data-i18n="common:language">Language</span>
-                            <select id="settings-language"></select>
                         </label>
                     </section>
                     <p id="settings-permission" class="error" data-i18n="settings:permissionBlocked" hidden>

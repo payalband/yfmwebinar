@@ -286,12 +286,12 @@ public/                 browser client (TypeScript ES modules, served type-strip
                         people, settings, errors; landing for the home page)
   js/                   see Client architecture below; every folder has the same rules
     main.ts             entry point: loads translations, then sets up every feature, once, in order
-    theme-init.ts       classic script in <head>: sets the dark / light theme before the page renders
+    theme-init.ts       classic script in <head>: applies the saved theme or light default before the page renders
     landing.ts          the home page (landing.html): translations, theme, Start / Join buttons, winter snow and hat
     offline.ts          the offline page (offline.html)
     widget.ts           the support widget other sites add (served at /widget.js as a classic script)
-    common/             helpers without app state: dom.ts (element references), i18n.ts (i18next: detection,
-                        language selector, data-i18n, RTL), ui/ (toast, confirm, focus, menu, panels, stage-layout, snow,
+    common/             helpers without app state: dom.ts (element references), i18n.ts (English UI via i18next,
+                        data-i18n), ui/ (toast, confirm, focus, menu, panels, stage-layout, snow,
                         avatar), utils.ts (pure helpers, unit tested, re-exported from utils/ by area;
                         createEmitter)
     infrastructure/     the outside world: api.ts (HTTP client for /api), storage.ts (preferences in localStorage),
@@ -362,8 +362,8 @@ public/                 browser client (TypeScript ES modules, served type-strip
                         file (report.ts, unit tested)
       network-check/    the lobby's network check (report.ts: pure, unit tested)
       sounds/           speaker test sound & notification chimes
-      theme/            theme buttons: switch and remember the theme, follow the system setting until then
-      pwa/              registers the service worker and the lobby's Install app button (installable app)
+      theme/            theme buttons: switch and remember the theme; light is the default until chosen
+      pwa/              registers the service worker for offline support (the browser handles app installation)
 test/                   unit & API tests (node --test), one file per feature
   helpers.ts            in-memory LiveKit fakes and a throwaway test server
   dom.test.ts           every element common/dom.ts looks up is in index.html, with the type of its tag

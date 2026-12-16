@@ -1,5 +1,5 @@
 {
-  "title": "MiroTalk LK – Einfache, sichere Videobesprechungen",
+  "title": "YFM Webinar – Einfache, sichere Videobesprechungen",
   "description": "Kostenlose Open-Source-Videobesprechungen im Browser, mit LiveKit. Ohne Registrierung, mit Ende-zu-Ende-Verschlüsselung, Aufzeichnung, Live-Untertiteln und mehr.",
   "skip": "Zum Inhalt springen",
   "nav": {
@@ -82,7 +82,7 @@
   },
   "selfHost": {
     "title": "Selbst hosten",
-    "lead": "Betreiben Sie MiroTalk LK mit Docker auf Ihren eigenen Servern, neben Ihrem eigenen LiveKit-Server. Ihre Besprechungen, Ihre Daten, Ihre Marke.",
+    "lead": "Betreiben Sie YFM Webinar mit Docker auf Ihren eigenen Servern, neben Ihrem eigenen LiveKit-Server. Ihre Besprechungen, Ihre Daten, Ihre Marke.",
     "docker": "Docker-Setups mit TURN und optionaler horizontaler Skalierung",
     "auth": "Host-Anmeldung per Passwort oder Single Sign-on (OIDC)",
     "ops": "Webhooks, Prometheus-Metriken und Fehlerverfolgung",
@@ -94,7 +94,7 @@
     "title": "Häufig gestellte Fragen",
     "free": {
       "q": "Ist es kostenlos?",
-      "a": "Ja. MiroTalk LK ist freie Open-Source-Software unter der AGPL-3.0-Lizenz."
+      "a": "Ja. YFM Webinar ist freie Open-Source-Software unter der AGPL-3.0-Lizenz."
     },
     "account": {
       "q": "Brauche ich ein Konto?",

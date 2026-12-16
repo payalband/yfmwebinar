@@ -239,11 +239,18 @@ function openGraphErrors(cfg: Config): string[] {
     return errors;
 }
 
-// The pages' Content-Security-Policy only allows this server's images, so BRAND_LOGO is a path on it.
+// The pages' Content-Security-Policy only allows this server's images, so BRAND_LOGO and BRAND_FAVICON are local paths.
 function brandingErrors(cfg: Config): string[] {
-    const logo = cfg.branding?.logo;
-    if (!logo || /^\/(?!\/)/.test(logo)) return [];
-    return ['BRAND_LOGO must be a path on this server starting with "/", e.g. /brand/logo.svg'];
+    const errors: string[] = [];
+    for (const [setting, value] of [
+        ['BRAND_LOGO', cfg.branding?.logo],
+        ['BRAND_FAVICON', cfg.branding?.favicon],
+    ] as const) {
+        if (value && !/^\/(?!\/)/.test(value)) {
+            errors.push(`${setting} must be a path on this server starting with "/", e.g. /brand/logo.png`);
+        }
+    }
+    return errors;
 }
 
 function errorReportingErrors(cfg: Config): string[] {

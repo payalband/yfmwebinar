@@ -1,5 +1,5 @@
 {
-  "title": "MiroTalk LK - Rapat video yang sederhana dan aman",
+  "title": "YFM Webinar - Rapat video yang sederhana dan aman",
   "description": "Rapat video gratis dan open source di browser Anda, didukung oleh LiveKit. Tanpa daftar, dengan enkripsi end-to-end, rekaman, teks langsung, dan banyak lagi.",
   "skip": "Langsung ke konten",
   "nav": {
@@ -82,7 +82,7 @@
   },
   "selfHost": {
     "title": "Host sendiri",
-    "lead": "Jalankan MiroTalk LK di server Anda sendiri dengan Docker, berdampingan dengan server LiveKit Anda sendiri. Rapat Anda, data Anda, merek Anda.",
+    "lead": "Jalankan YFM Webinar di server Anda sendiri dengan Docker, berdampingan dengan server LiveKit Anda sendiri. Rapat Anda, data Anda, merek Anda.",
     "docker": "Penyiapan Docker, dengan TURN dan penskalaan horizontal opsional",
     "auth": "Login host dengan kata sandi atau single sign-on (OIDC)",
     "ops": "Webhook, metrik Prometheus, dan pelacakan error",
@@ -94,7 +94,7 @@
     "title": "Pertanyaan yang sering diajukan",
     "free": {
       "q": "Apakah gratis?",
-      "a": "Ya. MiroTalk LK adalah perangkat lunak gratis dan open source dengan lisensi AGPL-3.0."
+      "a": "Ya. YFM Webinar adalah perangkat lunak gratis dan open source dengan lisensi AGPL-3.0."
     },
     "account": {
       "q": "Apakah saya perlu akun?",

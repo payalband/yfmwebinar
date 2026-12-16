@@ -150,11 +150,11 @@ export function buildIcs(meeting: CalendarMeeting, { description = '', now = Dat
     const lines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//MiroTalk LK//Meeting invitation//EN',
+        'PRODID:-//YFM Webinar//Meeting invitation//EN',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
-        `UID:${escapeIcs(meeting.uid || `${icsTime(meeting.start)}-${Math.random().toString(36).slice(2)}@mirotalk`)}`,
+        `UID:${escapeIcs(meeting.uid || `${icsTime(meeting.start)}-${Math.random().toString(36).slice(2)}@yfmwebinar`)}`,
         `DTSTAMP:${icsTime(now)}`,
         `DTSTART:${icsTime(meeting.start)}`,
         `DTEND:${icsTime(meeting.end)}`,

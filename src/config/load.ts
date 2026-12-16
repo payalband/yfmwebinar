@@ -194,23 +194,23 @@ export function loadConfig(env: Env, { rootDir, version }: { rootDir: string; ve
             // Snow on the home page from December 1 to January 6.
             snow: toBool(env.LANDING_SNOW, true),
         },
-        // Custom branding: the app's name, the lobby's tagline and the logo, in place of MiroTalk LK's (see
-        // services/branding.ts). The footer's copyright, license and source link stay.
+        // The app's default branding, with BRAND_* settings available for deployments that need another name/logo.
         branding: {
-            name: env.BRAND_NAME?.trim() || '',
+            name: env.BRAND_NAME?.trim() || 'YFM Webinar',
             // Unset: the translated tagline; set but empty: none.
             tagline: env.BRAND_TAGLINE === undefined ? null : env.BRAND_TAGLINE.trim(),
             logo: env.BRAND_LOGO?.trim() || '',
+            favicon: env.BRAND_FAVICON?.trim() || '',
         },
         // Link previews (Open Graph / Twitter Card) added to the pages; every text and the image can be rebranded.
         openGraph: {
             enabled: toBool(env.OG_ENABLED, true),
             url: env.OG_URL || '',
-            siteName: env.OG_SITE_NAME || env.BRAND_NAME?.trim() || 'MiroTalk LK',
-            title: env.OG_TITLE || env.BRAND_NAME?.trim() || 'MiroTalk LK',
-            description: env.OG_DESCRIPTION || 'Simple, secure video meetings powered by LiveKit.',
-            image: env.OG_IMAGE || '/images/og-image.jpg',
-            imageAlt: env.OG_IMAGE_ALT || 'MiroTalk LK video meeting',
+            siteName: env.OG_SITE_NAME || env.BRAND_NAME?.trim() || 'YFM Webinar',
+            title: env.OG_TITLE || env.BRAND_NAME?.trim() || 'YFM Webinar',
+            description: env.OG_DESCRIPTION?.trim() || '',
+            image: env.OG_IMAGE || '/images/brand/yfm-webinar-logo.png',
+            imageAlt: env.OG_IMAGE_ALT || 'YFM Webinar logo',
             twitterSite: env.OG_TWITTER_SITE || '',
         },
         // Optional error tracking with any Sentry-compatible DSN (Sentry, Better Stack Errors, GlitchTip...).

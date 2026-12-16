@@ -394,13 +394,17 @@ test('LANDING_SNOW=false marks the home page so it leaves out the winter snow', 
 });
 
 test('adds Open Graph tags with absolute URLs, from OG_URL or the request, and serves the default image', async () => {
+    const defaultServer = await startServer(
+        { ...config, openGraph: { ...config.openGraph, enabled: true } },
+        { roomService: fakeRoomService() },
+    );
     const openGraph = {
         enabled: true,
         url: '',
         siteName: 'Acme Meet',
         title: 'Acme "Meet"',
         description: 'Meetings <for> everyone',
-        image: '/images/og-image.jpg',
+        image: '/images/brand/yfm-webinar-logo.png',
         imageAlt: 'Acme',
         twitterSite: '@acme',
     };
@@ -410,22 +414,35 @@ test('adds Open Graph tags with absolute URLs, from OG_URL or the request, and s
         { roomService: fakeRoomService() },
     );
     try {
+        const defaults = await (await fetch(`${defaultServer.base}/?room=secret-room`)).text();
+        assert.ok(defaults.includes('<meta property="og:title" content="YFM Webinar" />'));
+        assert.ok(
+            defaults.includes(
+                `<meta property="og:image" content="${defaultServer.base}/images/brand/yfm-webinar-logo.png" />`,
+            ),
+        );
+        assert.ok(!defaults.includes('og:description'));
+        assert.ok(defaults.includes('<meta name="description" content="YFM Webinar" />'));
+
         const html = await (await fetch(`${ogServer.base}/?room=secret-room`)).text();
         assert.ok(html.includes(`<meta property="og:url" content="${ogServer.base}/" />`));
-        assert.ok(html.includes(`<meta property="og:image" content="${ogServer.base}/images/og-image.jpg" />`));
+        assert.ok(
+            html.includes(`<meta property="og:image" content="${ogServer.base}/images/brand/yfm-webinar-logo.png" />`),
+        );
         assert.ok(html.includes('<meta property="og:title" content="Acme &quot;Meet&quot;" />'));
         assert.ok(html.includes('<meta name="twitter:description" content="Meetings &lt;for&gt; everyone" />'));
         assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image" />'));
         assert.ok(html.includes('<meta name="twitter:site" content="@acme" />'));
         assert.ok(!html.includes('secret-room'));
-        const image = await fetch(`${ogServer.base}/images/og-image.jpg`);
+        const image = await fetch(`${ogServer.base}/images/brand/yfm-webinar-logo.png`);
         assert.equal(image.status, 200);
-        assert.equal(image.headers.get('content-type'), 'image/jpeg');
+        assert.equal(image.headers.get('content-type'), 'image/png');
 
         const branded = await (await fetch(`${brandedServer.base}/`)).text();
         assert.ok(branded.includes('<meta property="og:url" content="https://meet.acme.com/" />'));
         assert.ok(branded.includes('<meta property="og:image" content="https://cdn.acme.com/og.png" />'));
     } finally {
+        await defaultServer.close();
         await ogServer.close();
         await brandedServer.close();
     }
@@ -433,10 +450,15 @@ test('adds Open Graph tags with absolute URLs, from OG_URL or the request, and s
 });
 
 test('BRAND_* puts your name, tagline and logo in the pages and the installable app, and nothing else changes', async () => {
-    const branding = { name: 'Acme <Meet> $1', tagline: 'Team calls', logo: '/images/brand/icon-512.png' };
+    const branding = {
+        name: 'Acme <Meet> $1',
+        tagline: 'Team calls',
+        logo: '/images/brand/logo.png',
+        favicon: '/images/brand/favicon.png',
+    };
     const brandedServer = await startServer({ ...config, branding }, { roomService: fakeRoomService() });
     const untagged = await startServer(
-        { ...config, branding: { name: '', tagline: '', logo: '' } },
+        { ...config, branding: { name: '', tagline: '', logo: '', favicon: '' } },
         { roomService: fakeRoomService() },
     );
     try {
@@ -445,19 +467,19 @@ test('BRAND_* puts your name, tagline and logo in the pages and the installable 
         assert.ok(html.includes('<meta name="application-name" content="Acme &lt;Meet&gt; $1" />'));
         assert.ok(html.includes('<meta name="apple-mobile-web-app-title" content="Acme &lt;Meet&gt; $1" />'));
         assert.ok(html.includes('<meta name="description" content="Acme &lt;Meet&gt; $1 - Team calls" />'));
-        assert.ok(html.includes('<h1 data-brand="name">Acme &lt;Meet&gt; $1</h1>'));
+        assert.ok(html.includes('<span class="sr-only" data-brand="name">Acme &lt;Meet&gt; $1</span>'));
         // Not translated, so i18n doesn't put the default tagline back.
         assert.ok(html.includes('<p class="muted" data-brand="tagline">Team calls</p>'));
-        assert.ok(html.includes('<link rel="icon" href="/images/brand/icon-512.png" />'));
-        assert.ok(html.includes('<link rel="apple-touch-icon" href="/images/brand/icon-512.png" />'));
-        assert.ok(html.includes('<img src="/images/brand/icon-512.png" alt=""'));
+        assert.ok(html.includes('<link rel="icon" href="/images/brand/favicon.png" />'));
+        assert.ok(html.includes('<link rel="apple-touch-icon" href="/images/brand/favicon.png" />'));
+        assert.match(html, /data-brand-logo\s+src="\/images\/brand\/logo\.png"/);
         assert.ok(!/MiroTalk|favicon\.svg|lobby:tagline|common:description/.test(html));
 
         const offline = await fetch(`${brandedServer.base}/offline.html`);
         assert.equal(offline.headers.get('content-type'), 'text/html; charset=utf-8');
         const offlineHtml = await offline.text();
         assert.ok(offlineHtml.includes('<title data-brand="name">Acme &lt;Meet&gt; $1</title>'));
-        assert.ok(offlineHtml.includes('<img src="/images/brand/icon-512.png" alt=""'));
+        assert.match(offlineHtml, /data-brand-icon[\s\S]*?src="\/images\/brand\/favicon\.png"/);
         assert.ok(offlineHtml.includes('data-i18n="common:offline.title"'));
 
         const manifest = await fetch(`${brandedServer.base}/manifest.webmanifest`);
@@ -465,26 +487,33 @@ test('BRAND_* puts your name, tagline and logo in the pages and the installable 
         const app = await manifest.json();
         assert.equal(app.name, 'Acme <Meet> $1');
         assert.equal(app.short_name, 'Acme <Meet> $1');
-        assert.deepEqual(app.icons, [{ src: '/images/brand/icon-512.png', sizes: 'any', purpose: 'any' }]);
+        assert.deepEqual(app.icons, [
+            { src: '/images/brand/favicon.png', sizes: 'any', type: 'image/png', purpose: 'any' },
+        ]);
         assert.equal(app.start_url, '/?room=');
 
-        // An empty tagline is left out; the rest stays MiroTalk LK's.
+        // An empty tagline is left out; the rest stays YFM Webinar's.
         const plain = await (await fetch(`${untagged.base}/`)).text();
         assert.ok(!plain.includes('data-brand="tagline"'));
-        assert.ok(plain.includes('<title data-brand="name">MiroTalk LK</title>'));
-        assert.ok(plain.includes('src="/favicon.svg"'));
+        assert.ok(plain.includes('<title data-brand="name">YFM Webinar</title>'));
+        assert.ok(plain.includes('href="/images/brand/yfm-webinar-icon.png"'));
     } finally {
         await brandedServer.close();
         await untagged.close();
     }
     const upstream = await (await fetch(`${base}/`)).text();
-    assert.ok(upstream.includes('<h1 data-brand="name">MiroTalk <span class="brand-accent">LK</span></h1>'));
+    assert.match(upstream, /data-brand-logo\s+src="\/images\/brand\/yfm-webinar-logo\.png"/);
     assert.ok(upstream.includes('data-i18n="lobby:tagline"'));
-    assert.equal((await (await fetch(`${base}/manifest.webmanifest`)).json()).name, 'MiroTalk LK');
+    assert.equal((await (await fetch(`${base}/manifest.webmanifest`)).json()).name, 'YFM Webinar');
 });
 
-test('BRAND_* on the home page names the site; its texts about MiroTalk LK and the attribution stay', async () => {
-    const branding = { name: 'Acme Meet', tagline: 'Team calls', logo: '/brand/logo.svg' };
+test('BRAND_* on the home page names the site and applies the separate logo and favicon', async () => {
+    const branding = {
+        name: 'Acme Meet',
+        tagline: 'Team calls',
+        logo: '/brand/logo.svg',
+        favicon: '/brand/favicon.png',
+    };
     const landing = { enabled: true, snow: false };
     const homeServer = await startServer({ ...config, landing, branding }, { roomService: fakeRoomService() });
     try {
@@ -492,17 +521,19 @@ test('BRAND_* on the home page names the site; its texts about MiroTalk LK and t
         assert.ok(home.includes('/js/landing.ts'));
         assert.ok(home.includes('<title data-brand="title">Acme Meet - Team calls</title>'));
         assert.ok(home.includes('<meta name="apple-mobile-web-app-title" content="Acme Meet" />'));
-        assert.equal(home.match(/<span data-brand="name">Acme Meet<\/span>/g)?.length, 2);
-        assert.equal(home.match(/<img src="\/brand\/logo\.svg"/g)?.length, 2);
-        assert.ok(home.includes('<link rel="icon" href="/brand/logo.svg" />'));
+        assert.equal(home.match(/<span class="sr-only" data-brand="name">Acme Meet<\/span>/g)?.length, 2);
+        assert.equal(home.match(/data-brand-logo\s+src="\/brand\/logo\.svg"/g)?.length, 2);
+        assert.ok(home.includes('<link rel="icon" href="/brand/favicon.png" />'));
         assert.ok(!/brand-accent|favicon\.svg|landing:title/.test(home));
         // Still valid markup around the names, and LANDING_SNOW still applies.
-        assert.ok(home.includes('<span data-brand="name">Acme Meet</span>\n                </a>'));
+        assert.ok(home.includes('<span class="sr-only" data-brand="name">Acme Meet</span>\n                </a>'));
         assert.ok(home.includes('data-snow="off"'));
         assert.ok(home.includes('data-i18n="[content]landing:description"'));
-        assert.ok(home.includes('Run MiroTalk LK on your own servers'));
+        assert.ok(home.includes('Run YFM Webinar on your own servers'));
         assert.ok(home.includes('href="https://github.com/miroslavpejic85/mirotalk-lk"'));
-        assert.ok(home.includes('(AGPL-3.0)'));
+        const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+        assert.ok(footer.includes('WEBMEDIA</a>. All'));
+        assert.ok(!/Powered by|LiveKit|Source code|AGPL-3\.0|Miroslav Pejic/.test(footer));
     } finally {
         await homeServer.close();
     }

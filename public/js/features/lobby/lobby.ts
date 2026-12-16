@@ -5,7 +5,7 @@ import { auth } from '../auth/index.ts';
 import { e2eeJoinProblem, e2eeKey } from '../e2ee/index.ts';
 import { els, hasHomePage, setPressed, showError } from '../../common/dom.ts';
 import { unlockEffectsAudio } from '../media/index.ts';
-import { bindLanguageSelect, setI18n, t } from '../../common/i18n.ts';
+import { setI18n, t } from '../../common/i18n.ts';
 import { openInvite } from '../invite/index.ts';
 import { initLobbyScreen } from '../media/index.ts';
 import { launchOptions } from './launch.ts';
@@ -255,7 +255,6 @@ export function initLobby(): void {
     els.nameInput.maxLength = NAME_MAX;
     els.roomInput.maxLength = ROOM_NAME_MAX;
     els.passwordInput.maxLength = PASSWORD_MAX;
-    bindLanguageSelect(els.lobbyLanguage);
     if (hasHomePage()) {
         els.lobbyHome.href = '/';
         setI18n(els.lobbyHome, '[title]lobby:home');

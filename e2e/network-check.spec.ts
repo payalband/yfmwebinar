@@ -77,7 +77,7 @@ test('the network check explains when UDP is blocked and media goes over TCP', a
     }
 });
 
-test('an early failure can be copied and clipboard denial gets localized feedback', async ({ browser }) => {
+test('an early failure can be copied and clipboard denial gets English feedback', async ({ browser }) => {
     const page = await openLobby(browser, OPEN_URL, { locale: 'de' });
     await page.evaluate(() => {
         Object.defineProperty(navigator.clipboard, 'writeText', {
@@ -87,25 +87,25 @@ test('an early failure can be copied and clipboard denial gets localized feedbac
     });
     await page.route('**/api/connection-check', (route) => route.abort());
     await page.click('#netcheck-open');
-    const copy = page.getByRole('button', { name: 'Diagnosebericht kopieren' });
+    const copy = page.getByRole('button', { name: 'Copy diagnostic report' });
     const copyFeedback = page.locator('#netcheck-copy-feedback');
     await expect(copy).toBeEnabled();
     await copy.click();
-    await expect(copyFeedback).toHaveText('Der Diagnosebericht konnte nicht kopiert werden.');
+    await expect(copyFeedback).toHaveText("Couldn't copy the diagnostic report.");
     await expect(copy).toBeEnabled();
 
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.evaluate(() => Reflect.deleteProperty(navigator.clipboard, 'writeText'));
     await copy.click();
-    await expect(copyFeedback).toHaveText('Diagnosebericht in die Zwischenablage kopiert.');
+    await expect(copyFeedback).toHaveText('Diagnostic report copied to the clipboard.');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
         [
-            'Verbindungstest',
-            'Meeting-Server: Nicht geprüft',
-            'Audio- und Videoverbindung: Nicht geprüft',
-            'Verbindungsqualität: Nicht geprüft',
-            'Relay-Server (TURN): Nicht geprüft',
-            'Der Test konnte nicht ausgeführt werden.',
+            'Connection test',
+            'Meeting server: Not tested',
+            'Audio and video connection: Not tested',
+            'Connection quality: Not tested',
+            'Relay server (TURN): Not tested',
+            "The test couldn't run.",
         ].join('\n'),
     );
 });

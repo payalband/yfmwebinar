@@ -6,7 +6,7 @@
     visibility: hidden;
 }
 
-/* The dark theme is the default; js/theme-init.js sets data-theme="light" on <html> before the page renders. */
+/* Light is the default; js/theme-init.js applies the saved theme before the page renders. */
 :root {
     --bg: #0f1115;
     --surface: #181b22;
@@ -268,29 +268,6 @@ select:disabled {
 :root[data-theme='light'] .theme-toggle .icon-to-light,
 :root:not([data-theme='light']) .theme-toggle .icon-to-dark {
     display: none;
-}
-
-/* Language selector (lobby and home page headers). */
-.language-picker {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--muted);
-}
-
-.language-picker svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
-}
-
-.language-picker select {
-    width: auto;
-    padding-block: 6px;
-    padding-inline: 10px 30px;
-    border-radius: 8px;
-    font-size: 14px;
-    background-color: transparent;
 }
 
 /* An error message under a form (lobby, home page, dialogs). */

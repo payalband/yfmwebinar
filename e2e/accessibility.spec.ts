@@ -60,18 +60,18 @@ test('side panels take focus when they open and return it to their button when t
     await expect(host.locator('#btn-more')).toBeFocused();
 });
 
-test('the theme follows the system until switched, and the choice is remembered in the lobby and the meeting', async ({
+test('the theme defaults to light and the chosen theme is remembered in the lobby and the meeting', async ({
     browser,
 }) => {
     const page = await openLobby(browser, OPEN_URL, { room: uniqueRoom('a11y-theme'), colorScheme: 'dark' });
     const html = page.locator('html');
-    await expect(html).toHaveAttribute('data-theme', 'dark');
-    await expect(page.locator('#lobby-theme')).toHaveAccessibleName('Switch to light theme');
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('#lobby-theme')).toHaveAccessibleName('Switch to dark theme');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f3f4f7');
 
     await page.emulateMedia({ colorScheme: 'light' });
     await expect(html).toHaveAttribute('data-theme', 'light');
     await expect(page.locator('#lobby-theme')).toHaveAccessibleName('Switch to dark theme');
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f3f4f7');
 
     // A picked theme wins over the system's, and is there again after a reload.
     await page.click('#lobby-theme');

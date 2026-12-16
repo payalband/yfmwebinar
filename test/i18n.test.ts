@@ -137,14 +137,27 @@ test('every literal translation key used by the client modules exists', () => {
 });
 
 test('index.html and the home page have no untranslated text or labels', () => {
-    // Names, plus the copyright notice and license id in the footers. Commands (<pre>) aren't translated.
-    const BRANDS = new Set(['MiroTalk', 'LK', 'MiroTalk LK', 'LiveKit', '· WebRTC', 'Miroslav Pejic ·', '(AGPL-3.0)']);
+    // Names and the copyright notice in the footers. Commands (<pre>) aren't translated.
+    const BRANDS = new Set([
+        'MiroTalk',
+        'LK',
+        'MiroTalk LK',
+        'YFM Webinar',
+        'WEBMEDIA',
+        'LiveKit',
+        '. All rights reserved.',
+    ]);
+    const footers = [html, landing].map((page) => page.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '');
+    for (const footer of footers) {
+        assert.match(footer, /WEBMEDIA/);
+        assert.doesNotMatch(footer, /Powered by|LiveKit|Source code|Miroslav Pejic|AGPL-3\.0/);
+    }
     const markup = `${html}${landing}`
         .replace(/<!--[\s\S]*?-->/g, '')
         .replace(/<(script|style|title|pre)\b[\s\S]*?<\/\1>/g, '');
     const untranslated: string[] = [];
     for (const [, closing, attrs, rawText] of markup.matchAll(/<(\/?)[\w-]+([^>]*)>([^<]+)/g)) {
-        const text = rawText.trim();
+        const text = rawText.trim().replace(/\s+/g, ' ');
         if (!/\p{L}/u.test(text) || BRANDS.has(text)) continue;
         // Text right after an opening tag needs a text key on that element; text after a closing tag has none.
         const spec = attrs.match(/data-i18n="([^"]*)"/)?.[1] || '';

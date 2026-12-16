@@ -46,7 +46,6 @@ import {
 import { HOST_TOPIC, isValidPassword, isValidRoomName, PASSWORD_MAX, PASSWORD_MIN } from '../shared/constants.ts';
 import { isRoomLocked, parseRoomMeta } from '../shared/room-meta.ts';
 import { coverCrop } from '../public/js/features/media/background-store.ts';
-import { isAppleMobile } from '../public/js/features/pwa/platform.ts';
 import { clientT } from './helpers.ts';
 import type { NodeLike, ParticipantLike, TileSlot } from '../public/js/common/utils.ts';
 
@@ -495,16 +494,4 @@ test('an uploaded background is cropped from its center to cover the frame', () 
     assert.deepEqual(coverCrop(1920, 1080, { w: 1280, h: 720 }), { x: 0, y: 0, width: 1920, height: 1080 });
     assert.deepEqual(coverCrop(1000, 1000, { w: 320, h: 180 }), { x: 0, y: 218.75, width: 1000, height: 562.5 });
     assert.deepEqual(coverCrop(400, 100, { w: 200, h: 100 }), { x: 100, y: 0, width: 200, height: 100 });
-});
-
-test('iPhones and iPads (also when iPadOS says it is a Mac) are told how to install the app', () => {
-    const ua = {
-        iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile Safari/604.1',
-        mac: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15',
-        android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36',
-    };
-    assert.ok(isAppleMobile({ userAgent: ua.iphone, maxTouchPoints: 5 }));
-    assert.ok(isAppleMobile({ userAgent: ua.mac, maxTouchPoints: 5 }));
-    assert.ok(!isAppleMobile({ userAgent: ua.mac, maxTouchPoints: 0 }));
-    assert.ok(!isAppleMobile({ userAgent: ua.android, maxTouchPoints: 5 }));
 });

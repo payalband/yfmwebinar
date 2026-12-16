@@ -58,20 +58,21 @@ test('the home page joins a meeting by its name or a pasted invite link, and rej
     await expect(page.locator('#room-input')).toHaveValue(named);
 });
 
-test('the home page follows the language and theme, and the lobby keeps them', async ({ browser }) => {
+test('the home page uses English and a light theme by default, and the lobby keeps the theme choice', async ({
+    browser,
+}) => {
     const page = await openLobby(browser, LANDING_URL, { locale: 'de-DE', colorScheme: 'dark' });
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page.locator('#landing-language')).toHaveValue('de');
-    await expect(page.locator('.landing-hero [data-i18n="landing:hero.start"]')).not.toHaveText('Start a meeting');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('.landing-hero [data-i18n="landing:hero.start"]')).toHaveText('Start a meeting');
 
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.click('#landing-theme');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.click('#landing-theme');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
     await page.click('.landing-hero a[data-landing-start]');
     await expect(page.locator('#lobby')).toBeVisible();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 test('leaving a meeting goes back to the home page, and Back returns to its lobby', async ({ browser }) => {

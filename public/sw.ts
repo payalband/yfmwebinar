@@ -8,7 +8,7 @@
 // with no-cache, so browsers compare it byte for byte on every visit: changing VERSION is what makes them install
 // the new worker, which fetches the offline files again (bypassing the HTTP cache) into a new cache and drops the
 // old one. The app's own modules aren't listed: meetings need the network, so they're never served offline.
-const VERSION = 2;
+const VERSION = 3;
 const CACHE = `mirotalk-lk-offline-v${VERSION}`;
 const OFFLINE_PAGE = '/offline.html';
 const OFFLINE_ASSETS = [
@@ -17,7 +17,7 @@ const OFFLINE_ASSETS = [
     '/css/offline.css',
     '/js/theme-init.ts',
     '/js/offline.ts',
-    '/favicon.svg',
+    '/images/brand/yfm-webinar-icon.png',
     '/locales/en/common.json',
 ];
 const TRANSLATIONS = /^\/locales\/[\w-]+\/common\.json$/;

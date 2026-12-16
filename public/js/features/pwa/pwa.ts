@@ -1,11 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Installable app (PWA): with the web app manifest (manifest.webmanifest), the service worker (sw.js) lets the
-// browser install the app in its own window, with a dock / home screen icon. Browsers allow service workers on
-// HTTPS (and localhost) only; elsewhere the app works as before, just without being installable.
+// The service worker (sw.js) provides offline support. The browser's own controls handle app installation.
 import { fireAndForget } from '../../common/utils.ts';
-import { initInstall } from './install.ts';
 export function initPwa() {
-    initInstall();
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
     const register = () =>
         navigator.serviceWorker

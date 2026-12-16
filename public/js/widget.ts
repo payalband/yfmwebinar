@@ -44,7 +44,7 @@ const DEFAULT_MESSAGES: Messages = {
     connectText: 'Connects in a few seconds',
     onlineText: 'We are online',
     offlineText: 'We are offline',
-    poweredBy: 'Powered by MiroTalk',
+    poweredBy: 'Powered by YFM Webinar',
     audioText: 'Audio call',
     videoText: 'Video call',
     joinText: 'Join',

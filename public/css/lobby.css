@@ -314,41 +314,6 @@
     font-size: 13px;
 }
 
-.install-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    min-width: 0;
-    font-size: 14px;
-    white-space: nowrap;
-    transition:
-        background 0.15s,
-        color 0.15s;
-}
-
-.install-btn:hover {
-    background: var(--surface-2);
-    color: var(--text);
-}
-
-.install-btn svg {
-    flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
-}
-
-/* A long translation is cut short rather than pushing the header off the screen. */
-.install-btn span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
 .join-wait {
     display: flex;
     align-items: center;

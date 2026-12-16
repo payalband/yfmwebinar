@@ -1,5 +1,5 @@
 {
-  "title": "MiroTalk LK - Basit ve güvenli görüntülü toplantılar",
+  "title": "YFM Webinar - Basit ve güvenli görüntülü toplantılar",
   "description": "Tarayıcınızda ücretsiz, açık kaynaklı görüntülü toplantılar, LiveKit altyapısıyla. Kayıt olmadan; uçtan uca şifreleme, kayıt, canlı altyazılar ve daha fazlası.",
   "skip": "İçeriğe geç",
   "nav": {
@@ -82,7 +82,7 @@
   },
   "selfHost": {
     "title": "Kendi sunucunuzda barındırın",
-    "lead": "MiroTalk LK'yi Docker ile kendi sunucularınızda, kendi LiveKit sunucunuzun yanında çalıştırın. Sizin toplantılarınız, sizin verileriniz, sizin markanız.",
+    "lead": "YFM Webinar'yi Docker ile kendi sunucularınızda, kendi LiveKit sunucunuzun yanında çalıştırın. Sizin toplantılarınız, sizin verileriniz, sizin markanız.",
     "docker": "TURN ve isteğe bağlı yatay ölçeklendirme ile Docker kurulumları",
     "auth": "Şifreler veya çoklu oturum açma (OIDC) ile toplantı sahibi girişi",
     "ops": "Webhook'lar, Prometheus metrikleri ve hata izleme",
@@ -94,7 +94,7 @@
     "title": "Sıkça sorulan sorular",
     "free": {
       "q": "Ücretsiz mi?",
-      "a": "Evet. MiroTalk LK, AGPL-3.0 lisansı altında ücretsiz ve açık kaynaklı bir yazılımdır."
+      "a": "Evet. YFM Webinar, AGPL-3.0 lisansı altında ücretsiz ve açık kaynaklı bir yazılımdır."
     },
     "account": {
       "q": "Bir hesaba ihtiyacım var mı?",

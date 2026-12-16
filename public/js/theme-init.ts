@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// A classic (blocking) script in <head>: sets the theme before the page renders, so it never flashes in the
-// other one. Picks the saved choice (see getTheme in storage.ts), else the system setting. js/features/theme/theme.ts does the rest.
+// A classic (blocking) script in <head>: applies the saved theme or light default before the page renders.
 (() => {
     let theme = null;
     try {
@@ -8,8 +7,6 @@
     } catch {
         /* storage unavailable */
     }
-    if (theme !== 'light' && theme !== 'dark') {
-        theme = window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    }
+    if (theme !== 'light' && theme !== 'dark') theme = 'light';
     document.documentElement.dataset.theme = theme;
 })();

@@ -201,7 +201,7 @@ test('validateConfig checks the Open Graph URL and image', () => {
         ...config.openGraph,
         enabled: true,
         url: 'https://meet.example.com',
-        image: '/images/og-image.jpg',
+        image: '/images/brand/yfm-webinar-logo.png',
     };
     assert.deepEqual(validateConfig({ ...config, openGraph }), []);
     assert.deepEqual(
@@ -214,19 +214,42 @@ test('validateConfig checks the Open Graph URL and image', () => {
     assert.deepEqual(validateConfig({ ...config, openGraph: { ...openGraph, enabled: false, url: 'x' } }), []);
 });
 
-test('BRAND_* settings: an empty tagline hides it, the name names the link previews, the logo is a local path', () => {
+test('branding and link preview defaults use YFM Webinar', () => {
     const load = (env: Record<string, string>) => loadConfig(env, { rootDir: config.rootDir, version: 'test' });
-    assert.deepEqual(load({}).branding, { name: '', tagline: null, logo: '' });
+    const defaults = load({});
+    assert.deepEqual(defaults.branding, {
+        name: 'YFM Webinar',
+        tagline: null,
+        logo: '',
+        favicon: '',
+    });
+    assert.equal(defaults.openGraph.title, 'YFM Webinar');
+    assert.equal(defaults.openGraph.siteName, 'YFM Webinar');
+    assert.equal(defaults.openGraph.description, '');
+    assert.equal(defaults.openGraph.image, '/images/brand/yfm-webinar-logo.png');
+    assert.equal(defaults.openGraph.imageAlt, 'YFM Webinar logo');
     assert.equal(load({ BRAND_TAGLINE: '' }).branding.tagline, '');
-    const acme = load({ BRAND_NAME: ' Acme Meet ', BRAND_TAGLINE: 'Team calls', BRAND_LOGO: '/brand/logo.svg' });
-    assert.deepEqual(acme.branding, { name: 'Acme Meet', tagline: 'Team calls', logo: '/brand/logo.svg' });
+    const acme = load({
+        BRAND_NAME: ' Acme Meet ',
+        BRAND_TAGLINE: 'Team calls',
+        BRAND_LOGO: '/brand/logo.svg',
+        BRAND_FAVICON: '/brand/favicon.png',
+    });
+    assert.deepEqual(acme.branding, {
+        name: 'Acme Meet',
+        tagline: 'Team calls',
+        logo: '/brand/logo.svg',
+        favicon: '/brand/favicon.png',
+    });
     assert.equal(acme.openGraph.title, 'Acme Meet');
     assert.equal(load({ BRAND_NAME: 'Acme', OG_SITE_NAME: 'Acme Inc' }).openGraph.siteName, 'Acme Inc');
 
-    const branding = (logo: string) => validateConfig({ ...config, branding: { ...config.branding, logo } });
-    assert.deepEqual(branding('/brand/logo.svg'), []);
-    for (const logo of ['https://cdn.example.com/logo.svg', '//evil.com/logo.svg', 'logo.svg']) {
-        assert.equal(branding(logo).length, 1, logo);
+    const branding = (logo: string, favicon: string) =>
+        validateConfig({ ...config, branding: { ...config.branding, logo, favicon } });
+    assert.deepEqual(branding('/brand/logo.svg', '/brand/favicon.png'), []);
+    for (const value of ['https://cdn.example.com/logo.svg', '//evil.com/logo.svg', 'logo.svg']) {
+        assert.equal(branding(value, '/brand/favicon.png').length, 1, value);
+        assert.equal(branding('/brand/logo.svg', value).length, 1, value);
     }
 });
 

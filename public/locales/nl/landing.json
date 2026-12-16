@@ -1,5 +1,5 @@
 {
-  "title": "MiroTalk LK - Eenvoudige, veilige videovergaderingen",
+  "title": "YFM Webinar - Eenvoudige, veilige videovergaderingen",
   "description": "Gratis open source videovergaderingen in je browser, mogelijk gemaakt door LiveKit. Zonder account, met end-to-end-versleuteling, opnemen, live ondertiteling en meer.",
   "skip": "Naar de inhoud",
   "nav": {
@@ -82,7 +82,7 @@
   },
   "selfHost": {
     "title": "Host het zelf",
-    "lead": "Draai MiroTalk LK op je eigen servers met Docker, naast je eigen LiveKit-server. Jouw vergaderingen, jouw data, jouw merk.",
+    "lead": "Draai YFM Webinar op je eigen servers met Docker, naast je eigen LiveKit-server. Jouw vergaderingen, jouw data, jouw merk.",
     "docker": "Docker-configuraties, met TURN en optionele horizontale schaling",
     "auth": "Inloggen als host met wachtwoord of single sign-on (OIDC)",
     "ops": "Webhooks, Prometheus-metrics en foutmonitoring",
@@ -94,7 +94,7 @@
     "title": "Veelgestelde vragen",
     "free": {
       "q": "Is het gratis?",
-      "a": "Ja. MiroTalk LK is gratis en open source software onder de AGPL-3.0-licentie."
+      "a": "Ja. YFM Webinar is gratis en open source software onder de AGPL-3.0-licentie."
     },
     "account": {
       "q": "Heb ik een account nodig?",

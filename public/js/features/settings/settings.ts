@@ -33,7 +33,7 @@ import {
     videoEffectsSupported,
 } from '../media/index.ts';
 import type { BackgroundImage, CameraTrack } from '../media/index.ts';
-import { bindLanguageSelect, locale, onLanguageChanged, setI18n, t } from '../../common/i18n.ts';
+import { locale, setI18n, t } from '../../common/i18n.ts';
 import type { TranslateOptions } from '../../common/i18n.ts';
 import type { LocalVideoTrack } from '../../infrastructure/livekit/index.ts';
 import {
@@ -428,9 +428,6 @@ function initEffects(): void {
 
 export function initSettings(): void {
     initEffects();
-    bindLanguageSelect(els.settingsLanguage);
-    // The upload limit's size is formatted for the language.
-    onLanguageChanged(renderBackgroundOptions);
     els.speakerRow.hidden = !canSelectSpeaker;
     els.speakerUnsupported.hidden = canSelectSpeaker;
     els.previewSettings.addEventListener('click', openSettingsDialog);

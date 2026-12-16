@@ -101,6 +101,21 @@ html {
     white-space: nowrap;
 }
 
+.landing-logo img[data-brand-logo] {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+}
+
+.landing-nav .landing-logo img[data-brand-logo] {
+    width: 200px;
+}
+
+.landing-footer .landing-logo img[data-brand-logo] {
+    width: 150px;
+}
+
 .landing-nav .landing-logo {
     position: relative;
 }
@@ -626,6 +641,10 @@ html {
 @media (max-width: 560px) {
     .landing-container {
         padding-inline: 16px;
+    }
+
+    .landing-nav .landing-logo img[data-brand-logo] {
+        width: 120px;
     }
 
     .landing-nav-inner {

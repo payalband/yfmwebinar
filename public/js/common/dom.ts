@@ -12,11 +12,8 @@ export function $<T extends HTMLElement = HTMLElement>(id: string): T {
 // is in index.html with that tag), so type checking catches e.g. .value on something that isn't an input.
 export const els = {
     lobby: $('lobby'),
-    lobbyLanguage: $<HTMLSelectElement>('lobby-language'),
     lobbyTheme: $<HTMLButtonElement>('lobby-theme'),
-    lobbyInstall: $<HTMLButtonElement>('lobby-install'),
     lobbyHome: $<HTMLAnchorElement>('lobby-home'),
-    settingsLanguage: $<HTMLSelectElement>('settings-language'),
     lobbyPreview: $('lobby-preview'),
     previewVideo: $<HTMLVideoElement>('preview-video'),
     previewPlaceholder: $('preview-placeholder'),

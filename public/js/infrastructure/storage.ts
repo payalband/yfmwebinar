@@ -91,7 +91,7 @@ export const getSelfViewHidden = (): boolean => read(key('data-saver', 'self-vie
 export const setSelfViewHidden = (hidden: boolean): void =>
     write(key('data-saver', 'self-view'), hidden ? 'hidden' : '');
 
-// 'light' or 'dark' once picked with the theme button; empty follows the system setting.
+// 'light' or 'dark' once picked with the theme button; empty uses the light default.
 // js/theme-init.ts reads the same key before the page renders.
 export function getTheme(): Theme {
     const theme = read(key('theme'));

@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Custom branding (BRAND_*): the app's name, the lobby's tagline and the logo, written into the pages (index.html,
-// landing.html, offline.html) and the web app manifest in place of MiroTalk LK's. Only what names the site changes:
-// the home page's texts about MiroTalk LK and the footer's attribution stay. The settings are checked in
-// config/validate.ts.
+// Branding settings are written into the pages (index.html, landing.html, offline.html) and web app manifest.
+// The settings are checked in config/validate.ts.
 
 import { escapeAttr } from '../util.ts';
 import type { Config } from '../config.ts';
@@ -14,8 +12,7 @@ export type BrandingSettings = Config['branding'];
 export const isBranded = (brand: BrandingSettings | null | undefined): brand is BrandingSettings =>
     Boolean(brand && (brand.name || brand.logo || brand.tagline !== null));
 
-// Every element marked data-brand="<key>" (e.g. the lobby's <h1 data-brand="name">), with its contents, which may
-// hold elements of the same tag one level deep (<span data-brand="name">MiroTalk <span>LK</span></span>).
+// Every element marked data-brand="<key>" (e.g. the lobby's <h1 data-brand="name">), with its contents.
 const marked = (key: string): RegExp =>
     new RegExp(
         `<(\\w+)([^>]*?)\\s+data-brand="${key}"([^>]*)>(?:<\\1\\b[^>]*>[\\s\\S]*?</\\1>|(?!</?\\1\\b)[\\s\\S])*</\\1>`,
@@ -39,7 +36,7 @@ function withName(html: string, brand: BrandingSettings): string {
                 /(<meta name="(?:application-name|apple-mobile-web-app-title)" content=")[^"]*/g,
                 (_m, start: string) => start + name,
             )
-            // The lobby's description names MiroTalk LK; the home page's describes what it does, so it stays.
+            // The lobby's description names the product; the home page's describes what it does, so it stays.
             .replace(
                 /<meta\s+name="description"[^>]*common:description[^>]*>/,
                 () => `<meta name="description" content="${escapeAttr(title)}" />`,
@@ -51,19 +48,29 @@ function withName(html: string, brand: BrandingSettings): string {
 const withTagline = (html: string, tagline: string): string =>
     tagline ? fill(html, 'tagline', tagline) : html.replace(marked('tagline'), '');
 
-function withLogo(html: string, logo: string): string {
-    const src = escapeAttr(logo);
-    return html
-        .replace(/<link rel="icon"[^>]*>/, () => `<link rel="icon" href="${src}" />`)
-        .replace(/(<link rel="apple-touch-icon" href=")[^"]*/, (_m, start: string) => start + src)
-        .replaceAll('src="/favicon.svg"', () => `src="${src}"`);
+function withLogo(html: string, logo: string, favicon: string): string {
+    let page = html;
+    const icon = favicon || logo;
+    if (icon) {
+        const src = escapeAttr(icon);
+        page = page
+            .replace(/<link rel="icon"[^>]*>/, () => `<link rel="icon" href="${src}" />`)
+            .replace(/(<link rel="apple-touch-icon" href=")[^"]*/, (_m, start: string) => start + src)
+            .replace(/(<img\b[^>]*\bdata-brand-icon\b[^>]*\bsrc=")[^"]*/g, (_m, start: string) => start + src)
+            .replaceAll('src="/favicon.svg"', () => `src="${src}"`);
+    }
+    if (logo) {
+        const src = escapeAttr(logo);
+        page = page.replace(/(<img\b[^>]*\bdata-brand-logo\b[^>]*\bsrc=")[^"]*/g, (_m, start: string) => start + src);
+    }
+    return page;
 }
 
 export function brandPage(html: string, brand: BrandingSettings): string {
     let page = html;
     if (brand.name) page = withName(page, brand);
     if (brand.tagline !== null) page = withTagline(page, brand.tagline);
-    if (brand.logo) page = withLogo(page, brand.logo);
+    if (brand.logo || brand.favicon) page = withLogo(page, brand.logo, brand.favicon);
     return page;
 }
 
@@ -73,6 +80,8 @@ export function brandManifest(json: string, brand: BrandingSettings): string {
     // Our own manifest.webmanifest, a JSON object.
     const manifest = JSON.parse(json) as Record<string, unknown>;
     if (brand.name) Object.assign(manifest, { name: brand.name, short_name: brand.name });
-    if (brand.logo) manifest.icons = [{ src: brand.logo, sizes: 'any', purpose: 'any' }];
+    if (brand.logo || brand.favicon) {
+        manifest.icons = [{ src: brand.favicon || brand.logo, sizes: 'any', type: 'image/png', purpose: 'any' }];
+    }
     return JSON.stringify(manifest, null, 2);
 }

@@ -168,21 +168,3 @@
         font-size: 22px;
     }
 }
-
-/* Room for the install button on phones: the language picker's select already says which language it is. */
-@media (max-width: 420px) {
-    .language-picker svg {
-        display: none;
-    }
-}
-
-/* Room for the language picker on the smallest phones: the install button keeps its icon, and its title names it. */
-@media (max-width: 380px) {
-    .install-btn {
-        padding: 8px;
-    }
-
-    .install-btn span {
-        display: none;
-    }
-}

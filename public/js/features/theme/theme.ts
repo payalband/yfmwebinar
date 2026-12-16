@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Dark / light theme: the theme buttons (lobby footer, meeting header) switch it and remember the choice; until
-// then it follows the system setting. The colours are in css/base.css; js/theme-init.ts applies it on load.
+// Dark / light theme: the theme buttons (lobby footer, meeting header) switch it and remember the choice.
+// The colours are in css/base.css; js/theme-init.ts applies the saved theme or light default on load.
 import { els } from '../../common/dom.ts';
 import { setI18n } from '../../common/i18n.ts';
 import * as storage from '../../infrastructure/storage.ts';
 import { createEmitter } from '../../common/utils.ts';
 
-const systemLight = window.matchMedia?.('(prefers-color-scheme: light)');
 const themeChanged = createEmitter('theme');
 
-export const currentTheme = () => storage.getTheme() || (systemLight?.matches ? 'light' : 'dark');
+export const currentTheme = () => storage.getTheme() || 'light';
 
 // For other documents that follow the theme, e.g. the picture-in-picture window.
 export const onThemeChanged = themeChanged.on;
@@ -41,6 +40,5 @@ function toggleTheme() {
 export function initTheme() {
     els.lobbyTheme.addEventListener('click', toggleTheme);
     els.roomTheme.addEventListener('click', toggleTheme);
-    systemLight?.addEventListener('change', () => !storage.getTheme() && update());
     update();
 }

@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// The home page (landing.html, on when LANDING_ENABLED is): translations, the language and theme switches, its
+// The home page (landing.html, on when LANDING_ENABLED is): translations, its theme switch,
 // buttons, which open the lobby (index.html) for a new meeting or the one typed in, and snow and a hat on the logo in winter.
-import { bindLanguageSelect, initI18n, setI18n } from './common/i18n.ts';
+import { initI18n, setI18n } from './common/i18n.ts';
 import { startSnow } from './common/ui/snow.ts';
 import { isSnowSeason, lobbyUrlFor, randomRoom } from './common/utils.ts';
 import * as storage from './infrastructure/storage.ts';
 
-const systemLight = window.matchMedia?.('(prefers-color-scheme: light)');
-const currentTheme = () => storage.getTheme() || (systemLight?.matches ? 'light' : 'dark');
+const currentTheme = () => storage.getTheme() || 'light';
 
 // Like the app's theme (js/features/theme/theme.ts), which works on the lobby's and meeting's buttons.
 function applyTheme(button: HTMLButtonElement) {
@@ -25,7 +24,6 @@ function initThemeButton(button: HTMLButtonElement) {
         storage.setTheme(currentTheme() === 'light' ? 'dark' : 'light');
         applyTheme(button);
     });
-    systemLight?.addEventListener('change', () => !storage.getTheme() && applyTheme(button));
     applyTheme(button);
 }
 
@@ -70,14 +68,12 @@ function initJoinForm(form: HTMLFormElement, input: HTMLInputElement, error: HTM
 
 await initI18n(['common', 'landing']);
 
-const language = document.querySelector<HTMLSelectElement>('#landing-language');
 const theme = document.querySelector<HTMLButtonElement>('#landing-theme');
 const form = document.querySelector<HTMLFormElement>('#landing-join');
 const code = document.querySelector<HTMLInputElement>('#landing-code');
 const codeError = document.querySelector<HTMLElement>('#landing-code-error');
 const years = document.querySelector<HTMLElement>('#landing-years');
 
-if (language) bindLanguageSelect(language);
 if (theme) initThemeButton(theme);
 if (form && code && codeError) initJoinForm(form, code, codeError);
 initStartLinks();

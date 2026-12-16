@@ -1,5 +1,5 @@
 {
-  "title": "MiroTalk LK - Họp video đơn giản, an toàn",
+  "title": "YFM Webinar - Họp video đơn giản, an toàn",
   "description": "Họp video miễn phí, mã nguồn mở ngay trong trình duyệt, chạy trên LiveKit. Không cần đăng ký, có mã hóa đầu cuối, ghi hình, phụ đề trực tiếp và nhiều hơn nữa.",
   "skip": "Chuyển đến nội dung",
   "nav": {
@@ -82,7 +82,7 @@
   },
   "selfHost": {
     "title": "Tự triển khai",
-    "lead": "Chạy MiroTalk LK trên máy chủ của riêng bạn bằng Docker, cùng với máy chủ LiveKit của bạn. Cuộc họp của bạn, dữ liệu của bạn, thương hiệu của bạn.",
+    "lead": "Chạy YFM Webinar trên máy chủ của riêng bạn bằng Docker, cùng với máy chủ LiveKit của bạn. Cuộc họp của bạn, dữ liệu của bạn, thương hiệu của bạn.",
     "docker": "Cấu hình Docker, có TURN và tùy chọn mở rộng theo chiều ngang",
     "auth": "Người chủ trì đăng nhập bằng mật khẩu hoặc đăng nhập một lần (OIDC)",
     "ops": "Webhook, số liệu Prometheus và theo dõi lỗi",
@@ -94,7 +94,7 @@
     "title": "Câu hỏi thường gặp",
     "free": {
       "q": "Có miễn phí không?",
-      "a": "Có. MiroTalk LK là phần mềm miễn phí, mã nguồn mở theo giấy phép AGPL-3.0."
+      "a": "Có. YFM Webinar là phần mềm miễn phí, mã nguồn mở theo giấy phép AGPL-3.0."
     },
     "account": {
       "q": "Tôi có cần tài khoản không?",
