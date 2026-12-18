@@ -44,6 +44,7 @@
     "screenHostsOnly": "只有主持人可以共享屏幕",
     "shareFile": "共享视频文件",
     "shareFileUnplayable": "此浏览器无法播放该视频文件",
+    "shareFileNoAudio": "无法共享视频声音 — 仅共享画面。",
     "reactions": "表情回应",
     "reactionsTooltip": "发送表情回应",
     "raiseHand": "举手",

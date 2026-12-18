@@ -45,6 +45,7 @@
     "screenHostsOnly": "Alleen hosts kunnen hun scherm delen",
     "shareFile": "Videobestand delen",
     "shareFileUnplayable": "deze browser kan dat videobestand niet afspelen",
+    "shareFileNoAudio": "Het geluid van de video kon niet worden gedeeld — alleen het beeld wordt gedeeld.",
     "reactions": "Reacties",
     "reactionsTooltip": "Reactie sturen",
     "raiseHand": "Hand opsteken",

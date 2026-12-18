@@ -49,6 +49,7 @@
     "screenHostsOnly": "يمكن للمضيفين فقط مشاركة شاشاتهم",
     "shareFile": "مشاركة ملف فيديو",
     "shareFileUnplayable": "لا يستطيع هذا المتصفح تشغيل ملف الفيديو هذا",
+    "shareFileNoAudio": "تعذّر مشاركة صوت الفيديو — تتم مشاركة الصورة فقط.",
     "reactions": "التفاعلات",
     "reactionsTooltip": "إرسال تفاعل",
     "raiseHand": "رفع اليد",

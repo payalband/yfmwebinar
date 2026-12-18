@@ -44,6 +44,7 @@
     "screenHostsOnly": "Hanya host yang dapat berbagi layar",
     "shareFile": "Bagikan file video",
     "shareFileUnplayable": "browser ini tidak dapat memutar file video tersebut",
+    "shareFileNoAudio": "Suara video tidak dapat dibagikan — hanya gambar yang dibagikan.",
     "reactions": "Reaksi",
     "reactionsTooltip": "Kirim reaksi",
     "raiseHand": "Angkat tangan",

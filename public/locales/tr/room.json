@@ -45,6 +45,7 @@
     "screenHostsOnly": "Yalnızca toplantı sahipleri ekran paylaşabilir",
     "shareFile": "Video dosyası paylaş",
     "shareFileUnplayable": "bu tarayıcı o video dosyasını oynatamıyor",
+    "shareFileNoAudio": "Video sesi paylaşılamadı — yalnızca görüntü paylaşılıyor.",
     "reactions": "Tepkiler",
     "reactionsTooltip": "Tepki gönder",
     "raiseHand": "El kaldır",

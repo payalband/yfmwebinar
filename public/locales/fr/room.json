@@ -46,6 +46,7 @@
     "screenHostsOnly": "Seuls les hôtes peuvent partager leur écran",
     "shareFile": "Partager un fichier vidéo",
     "shareFileUnplayable": "ce navigateur ne peut pas lire ce fichier vidéo",
+    "shareFileNoAudio": "Le son de la vidéo n’a pas pu être partagé — seule l’image est partagée.",
     "reactions": "Réactions",
     "reactionsTooltip": "Envoyer une réaction",
     "raiseHand": "Lever la main",

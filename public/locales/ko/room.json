@@ -44,6 +44,7 @@
     "screenHostsOnly": "호스트만 화면을 공유할 수 있습니다",
     "shareFile": "동영상 파일 공유",
     "shareFileUnplayable": "이 브라우저에서는 해당 동영상 파일을 재생할 수 없습니다",
+    "shareFileNoAudio": "동영상 소리를 공유할 수 없습니다 — 화면만 공유합니다.",
     "reactions": "반응",
     "reactionsTooltip": "반응 보내기",
     "raiseHand": "손 들기",

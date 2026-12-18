@@ -46,6 +46,7 @@
     "screenHostsOnly": "Solo gli organizzatori possono condividere lo schermo",
     "shareFile": "Condividi un file video",
     "shareFileUnplayable": "questo browser non riesce a riprodurre quel file video",
+    "shareFileNoAudio": "Non è stato possibile condividere l’audio del video — viene condivisa solo l’immagine.",
     "reactions": "Reazioni",
     "reactionsTooltip": "Invia una reazione",
     "raiseHand": "Alza la mano",

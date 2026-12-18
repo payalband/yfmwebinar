@@ -31,6 +31,7 @@ import {
     screenShareFailed,
     shareVideoFile,
     switchCamera,
+    unlockFileShareAudio,
     watchCameras,
 } from '../media/index.ts';
 
@@ -206,6 +207,7 @@ function toggleScreen() {
 
 function pickVideoFile() {
     if (!state.room || screenShareBlocked()) return;
+    unlockFileShareAudio();
     els.shareFileInput.value = '';
     els.shareFileInput.click();
 }

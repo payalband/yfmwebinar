@@ -44,6 +44,7 @@
     "screenHostsOnly": "Chỉ người chủ trì mới có thể chia sẻ màn hình",
     "shareFile": "Chia sẻ tệp video",
     "shareFileUnplayable": "trình duyệt này không phát được tệp video đó",
+    "shareFileNoAudio": "Không thể chia sẻ âm thanh video — chỉ chia sẻ hình ảnh.",
     "reactions": "Biểu cảm",
     "reactionsTooltip": "Gửi biểu cảm",
     "raiseHand": "Giơ tay",

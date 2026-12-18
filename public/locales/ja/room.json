@@ -44,6 +44,7 @@
     "screenHostsOnly": "画面を共有できるのはホストのみです",
     "shareFile": "動画ファイルを共有",
     "shareFileUnplayable": "このブラウザではその動画ファイルを再生できません",
+    "shareFileNoAudio": "動画の音声を共有できませんでした — 映像のみ共有しています。",
     "reactions": "リアクション",
     "reactionsTooltip": "リアクションを送信",
     "raiseHand": "手を挙げる",

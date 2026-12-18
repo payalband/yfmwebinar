@@ -46,6 +46,7 @@
     "screenHostsOnly": "Apenas anfitriões podem compartilhar a tela",
     "shareFile": "Compartilhar um arquivo de vídeo",
     "shareFileUnplayable": "este navegador não consegue reproduzir esse arquivo de vídeo",
+    "shareFileNoAudio": "Não foi possível compartilhar o som do vídeo — compartilhando apenas a imagem.",
     "reactions": "Reações",
     "reactionsTooltip": "Enviar uma reação",
     "raiseHand": "Levantar a mão",

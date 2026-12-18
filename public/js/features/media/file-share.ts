@@ -3,6 +3,8 @@
 // shared screen (tiles, spotlight, drawing, recordings), the host's screen sharing rules apply, and the screen share
 // button stops it. It stops by itself when the video ends.
 import { t } from '../../common/i18n.ts';
+import { toast } from '../../common/ui/toast.ts';
+import { fieldOf } from '../../common/utils.ts';
 import {
     localScreenShareTrack,
     onRoomMediaChanged,
@@ -21,21 +23,79 @@ export const fileShareSupported = (): boolean =>
     typeof AudioContext === 'function' &&
     ('captureStream' in HTMLMediaElement.prototype || 'requestVideoFrameCallback' in HTMLVideoElement.prototype);
 
+const AUDIO_RESUME_TIMEOUT_MS = 500;
+
 // Stops the file being shared: set while one is.
 let stopCurrent: (() => void) | null = null;
+// Created and resumed inside the button tap, before the OS file picker opens, so mobile browsers keep it running.
+let pendingAudio: AudioContext | null = null;
+
+export function unlockFileShareAudio(): void {
+    if (typeof AudioContext !== 'function') return;
+    if (!pendingAudio || pendingAudio.state === 'closed') pendingAudio = new AudioContext();
+    if (pendingAudio.state !== 'running') void pendingAudio.resume().catch(() => {});
+}
+
+function takePendingAudio(): AudioContext {
+    const audio = pendingAudio;
+    pendingAudio = null;
+    return audio && audio.state !== 'closed' ? audio : new AudioContext();
+}
+
+function discardPendingAudio(): void {
+    const audio = pendingAudio;
+    pendingAudio = null;
+    if (audio && audio.state !== 'closed') void audio.close();
+}
+
+const isAudioRunning = (audio: AudioContext): boolean => audio.state === 'running';
+
+async function ensureAudioRunning(audio: AudioContext): Promise<boolean> {
+    if (isAudioRunning(audio)) return true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+        await Promise.race([
+            audio.resume(),
+            new Promise<void>((resolve) => {
+                timer = setTimeout(resolve, AUDIO_RESUME_TIMEOUT_MS);
+            }),
+        ]);
+    } catch {
+        return false;
+    } finally {
+        clearTimeout(timer);
+    }
+    return isAudioRunning(audio);
+}
 
 export function stopFileShare(): void {
     stopCurrent?.();
 }
 
-// The picture of the playing video. Elsewhere (Safari, Firefox) it's drawn on a canvas at each new frame, which
-// the browser may slow down while the tab is in the background.
-function capturePicture(video: HTMLVideoElement): { track: MediaStreamTrack; stop: () => void } {
+// The picture (and optionally the sound) of the playing video. Elsewhere (Safari, Firefox) the picture is drawn on a
+// canvas at each new frame, which the browser may slow down while the tab is in the background.
+function captureMedia(
+    video: HTMLVideoElement,
+    includeAudio: boolean,
+): { track: MediaStreamTrack; audioTrack?: MediaStreamTrack; stop: () => void } {
     if (canCapture(video)) {
         const stream = video.captureStream();
-        // Its sound goes out through Web Audio instead (see shareVideoFile).
-        stream.getAudioTracks().forEach((track) => track.stop());
+        const audioTracks = stream.getAudioTracks();
         const [track] = stream.getVideoTracks();
+        if (includeAudio) {
+            const [audioTrack, ...extraAudio] = audioTracks;
+            extraAudio.forEach((mediaTrack) => mediaTrack.stop());
+            return {
+                track,
+                audioTrack,
+                stop: () => {
+                    track.stop();
+                    audioTrack?.stop();
+                },
+            };
+        }
+        // Its sound goes out through Web Audio instead (see shareVideoFile).
+        audioTracks.forEach((mediaTrack) => mediaTrack.stop());
         return { track, stop: () => track.stop() };
     }
     const canvas = document.createElement('canvas');
@@ -134,6 +194,7 @@ async function shareImageFile(room: Room, file: File): Promise<void> {
 // Plays `file` (video or image/screenshot) and publishes it as your screen share (stop any other screen share first).
 export async function shareVideoFile(room: Room, file: File): Promise<void> {
     if (file.type.startsWith('image/')) {
+        discardPendingAudio();
         await shareImageFile(room, file);
         return;
     }
@@ -141,6 +202,7 @@ export async function shareVideoFile(room: Room, file: File): Promise<void> {
     const url = URL.createObjectURL(file);
     const video = document.createElement('video');
     video.playsInline = true;
+    video.muted = false;
     let stopped = false;
     const cleanups: (() => void)[] = [];
     // Runs `fn` when the share stops, or now if it already has (e.g. you left while it was starting).
@@ -157,26 +219,48 @@ export async function shareVideoFile(room: Room, file: File): Promise<void> {
         video.load();
         URL.revokeObjectURL(url);
     });
+    // Consume and wake the AudioContext synchronously inside the picker's change event.
+    const audio = takePendingAudio();
+    onStop(() => {
+        if (audio.state !== 'closed') void audio.close();
+    });
+    if (audio.state !== 'running') void audio.resume().catch(() => {});
     let shared: MediaStreamTrack | undefined;
     const ours = () => Boolean(shared) && localScreenShareTrack(room) === shared;
     try {
         await loadVideo(video, url);
         // Audio files have no picture to share.
         if (!video.videoWidth) throw new Error(t('room:controls.shareFileUnplayable'));
-        // The sound goes both to the meeting and to your speakers, so you hear what you share.
-        const audio = new AudioContext();
-        onStop(() => void audio.close());
-        const source = audio.createMediaElementSource(video);
-        const out = audio.createMediaStreamDestination();
-        source.connect(out);
-        source.connect(audio.destination);
-        await audio.resume();
-        await video.play();
+        const audioReady = await ensureAudioRunning(audio);
         if (stopped) return;
-        const picture = capturePicture(video);
-        onStop(picture.stop);
-        shared = picture.track;
-        await publishAsScreenShare(room, picture.track, out.stream.getAudioTracks()[0]);
+        let webAudioTrack: MediaStreamTrack | undefined;
+        if (audioReady) {
+            // The sound goes both to the meeting and to your speakers, so you hear what you share.
+            const source = audio.createMediaElementSource(video);
+            const out = audio.createMediaStreamDestination();
+            source.connect(out);
+            source.connect(audio.destination);
+            [webAudioTrack] = out.stream.getAudioTracks();
+        } else if (audio.state !== 'closed') {
+            // Close the suspended context before playing so it doesn't hijack the element's audio output.
+            void audio.close();
+        }
+        let playMuted = false;
+        try {
+            await video.play();
+        } catch (err) {
+            if (fieldOf(err, 'name') !== 'NotAllowedError') throw err;
+            video.muted = true;
+            playMuted = true;
+            await video.play();
+        }
+        if (stopped) return;
+        const media = captureMedia(video, !audioReady && !playMuted);
+        onStop(media.stop);
+        const audioTrack = playMuted ? undefined : audioReady ? webAudioTrack : media.audioTrack;
+        if (!audioTrack) toast(t('room:controls.shareFileNoAudio'), 'info', 5000);
+        shared = media.track;
+        await publishAsScreenShare(room, media.track, audioTrack);
         if (stopped) {
             if (ours()) await setScreenShare(room, false).catch(() => {});
             return;

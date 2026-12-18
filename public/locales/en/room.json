@@ -45,6 +45,7 @@
     "screenHostsOnly": "Only hosts can share their screen",
     "shareFile": "Share a video file",
     "shareFileUnplayable": "this browser can't play that video file",
+    "shareFileNoAudio": "Video sound could not be shared — sharing picture only.",
     "reactions": "Reactions",
     "reactionsTooltip": "Send a reaction",
     "raiseHand": "Raise hand",

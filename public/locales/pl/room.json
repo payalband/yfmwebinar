@@ -47,6 +47,7 @@
     "screenHostsOnly": "Tylko gospodarze mogą udostępniać ekran",
     "shareFile": "Udostępnij plik wideo",
     "shareFileUnplayable": "ta przeglądarka nie może odtworzyć tego pliku wideo",
+    "shareFileNoAudio": "Nie udało się udostępnić dźwięku wideo — udostępniany jest tylko obraz.",
     "reactions": "Reakcje",
     "reactionsTooltip": "Wyślij reakcję",
     "raiseHand": "Podnieś rękę",
