@@ -215,7 +215,31 @@
     "whiteboardOn": "화이트보드에 다시 그릴 수 있습니다",
     "joinedMuted": "호스트 설정에 따라 마이크가 꺼진 상태로 참가합니다",
     "joinedCameraOff": "호스트 설정에 따라 카메라가 꺼진 상태로 참가합니다",
-    "joinedMutedCameraOff": "호스트 설정에 따라 마이크와 카메라가 꺼진 상태로 참가합니다"
+    "joinedMutedCameraOff": "호스트 설정에 따라 마이크와 카메라가 꺼진 상태로 참가합니다",
+    "micHostsOnly": "Only hosts and co-hosts can turn on their microphone",
+    "cameraHostsOnly": "Only hosts and co-hosts can turn on their camera",
+    "micOff": "The host turned off microphones for participants",
+    "micOn": "The host lets participants turn on their microphone again",
+    "cameraOff": "The host turned off cameras for participants",
+    "cameraOn": "The host lets participants turn on their camera again",
+    "mediaHostsOnly": "Microphone and camera require host permission",
+    "micGranted": "You now have permission to turn on your microphone",
+    "micRevoked": "Your microphone permission was removed",
+    "cameraGranted": "You now have permission to turn on your camera",
+    "cameraRevoked": "Your camera permission was removed",
+    "screenGranted": "You now have permission to share your screen",
+    "screenRevoked": "Your screen share permission was removed",
+    "screenShareUnsupported": "Screen sharing is not supported in this browser",
+    "requestSent": {
+      "mic": "Request sent to host and co-hosts to turn on your microphone",
+      "camera": "Request sent to host and co-hosts to turn on your camera",
+      "screen": "Only hosts and co-hosts can share their screen. Request sent to host and co-hosts."
+    },
+    "requestDenied": {
+      "mic": "Your microphone request was declined",
+      "camera": "Your camera request was declined",
+      "screen": "Your screen share request was declined"
+    }
   },
   "recording": {
     "record": "녹화",

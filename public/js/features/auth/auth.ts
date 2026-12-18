@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import { isValidRoomName } from '../../../../shared/constants.ts';
 import { getAuthStatus, signIn, signOut, ssoSignInUrl } from '../../infrastructure/api.ts';
 import { els, showError } from '../../common/dom.ts';
 import { setI18n, t } from '../../common/i18n.ts';
@@ -11,8 +12,25 @@ import type { AuthStatus } from '../../../../shared/api.ts';
 // `password` says whether HOST_USERS sign-in is available, `sso` is the single sign-on provider's name (or null).
 export const auth: AuthStatus = { enabled: false, user: null, password: false, sso: null };
 
+export interface AuthGateHooks {
+    onAllowed?: () => void;
+    onBlocked?: () => void;
+}
+
+interface LoginFields {
+    username: HTMLInputElement;
+    password: HTMLInputElement;
+    error: HTMLElement;
+    submit: HTMLButtonElement;
+}
+
 // Why single sign-on sent the host back without signing them in (see withSsoError in src/services/oidc.ts).
 const SSO_ERRORS: Record<string, string> = { failed: 'lobby:auth.ssoFailed', notAllowed: 'lobby:auth.ssoNotAllowed' };
+
+// Invite links (?room=<validRoom>) go straight to the lobby so guests can join running meetings without signing in.
+const isRoomInvite = (): boolean => isValidRoomName(new URLSearchParams(location.search).get('room'));
+
+const needsAuthGate = (): boolean => auth.enabled && !auth.user && !isRoomInvite();
 
 function render() {
     els.hostAuth.hidden = !auth.enabled;
@@ -25,10 +43,26 @@ function render() {
 const leavingForSso = createEmitter('sso');
 export const onLeavingForSso = leavingForSso.on;
 
+const authChanged = createEmitter('auth');
+export const onAuthChanged = authChanged.on;
+
 // Leaves for the provider's sign-in page; the server brings the host back to this page (room included).
 function startSso() {
     leavingForSso.emit();
     location.assign(ssoSignInUrl(`${location.pathname}${location.search}`));
+}
+
+function showAuthGate(onBlocked?: () => void) {
+    onBlocked?.();
+    showError(els.authGateError, '');
+    els.authGatePassword.value = '';
+    els.authGateFields.hidden = !auth.password;
+    els.authGateSso.hidden = !auth.sso;
+    els.authGateOr.hidden = !auth.sso || !auth.password;
+    if (auth.sso) setI18n(els.authGateSso, 'lobby:login.sso', { provider: auth.sso });
+    els.authGate.hidden = false;
+    if (auth.password) (els.authGateUsername.value ? els.authGatePassword : els.authGateUsername).focus();
+    else els.authGateSso.focus();
 }
 
 function openLogin() {
@@ -44,36 +78,39 @@ function openLogin() {
     openModal(els.loginDialog, { focus: els.loginUsername.value ? els.loginPassword : els.loginUsername });
 }
 
-async function onLogin(e: SubmitEvent) {
-    e.preventDefault();
-    const username = els.loginUsername.value.trim();
-    const password = els.loginPassword.value;
+async function submitLogin(fields: LoginFields, onSuccess: () => void) {
+    const username = fields.username.value.trim();
+    const password = fields.password.value;
     if (!username || !password) {
-        showError(els.loginError, t('lobby:login.missing'));
+        showError(fields.error, t('lobby:login.missing'));
+        (username ? fields.password : fields.username).focus();
         return;
     }
-    showError(els.loginError, '');
-    els.loginSubmit.disabled = true;
+    showError(fields.error, '');
+    fields.submit.disabled = true;
     try {
         ({ user: auth.user } = await signIn(username, password));
-        els.loginPassword.value = '';
-        els.loginDialog.close();
+        fields.password.value = '';
         render();
+        authChanged.emit();
+        onSuccess();
         toast(t('lobby:auth.signedIn', { user: auth.user }));
     } catch (err) {
-        showError(els.loginError, errorMessage(err));
-        els.loginPassword.select();
+        showError(fields.error, errorMessage(err));
+        fields.password.select();
     } finally {
-        els.loginSubmit.disabled = false;
+        fields.submit.disabled = false;
     }
 }
 
-async function onSignOut() {
+async function onSignOut(hooks: AuthGateHooks) {
     try {
         await signOut();
         auth.user = null;
         render();
+        authChanged.emit();
         toast(t('lobby:auth.signedOut'));
+        if (needsAuthGate()) showAuthGate(hooks.onBlocked);
     } catch (err) {
         toast(errorMessage(err), 'error');
     }
@@ -89,11 +126,45 @@ function showSsoError() {
     toast(t(SSO_ERRORS[code] || 'lobby:auth.ssoFailed'), 'error', 6000);
 }
 
-export async function initAuth(): Promise<void> {
-    els.hostAuthBtn.addEventListener('click', () => void (auth.user ? onSignOut() : openLogin()));
+export async function initAuth(hooks: AuthGateHooks = {}): Promise<void> {
+    const firstYear = Number(els.authGateYears.textContent);
+    const thisYear = new Date().getFullYear();
+    if (thisYear > firstYear) els.authGateYears.textContent = `${firstYear}–${thisYear}`;
+
+    const gateFields: LoginFields = {
+        username: els.authGateUsername,
+        password: els.authGatePassword,
+        error: els.authGateError,
+        submit: els.authGateSubmit,
+    };
+    const dialogFields: LoginFields = {
+        username: els.loginUsername,
+        password: els.loginPassword,
+        error: els.loginError,
+        submit: els.loginSubmit,
+    };
+
+    els.hostAuthBtn.addEventListener('click', () => void (auth.user ? onSignOut(hooks) : openLogin()));
     els.loginClose.addEventListener('click', () => els.loginDialog.close());
-    els.loginForm.addEventListener('submit', fireAndForget(onLogin));
+    els.loginForm.addEventListener(
+        'submit',
+        fireAndForget(async (e: SubmitEvent) => {
+            e.preventDefault();
+            await submitLogin(dialogFields, () => els.loginDialog.close());
+        }),
+    );
+    els.authGateForm.addEventListener(
+        'submit',
+        fireAndForget(async (e: SubmitEvent) => {
+            e.preventDefault();
+            await submitLogin(gateFields, () => {
+                els.authGate.hidden = true;
+                hooks.onAllowed?.();
+            });
+        }),
+    );
     els.loginSso.addEventListener('click', startSso);
+    els.authGateSso.addEventListener('click', startSso);
     showSsoError();
     try {
         Object.assign(auth, await getAuthStatus());
@@ -101,4 +172,11 @@ export async function initAuth(): Promise<void> {
         console.warn('Unable to load sign-in status', err);
     }
     render();
+    authChanged.emit();
+    if (needsAuthGate()) {
+        showAuthGate(hooks.onBlocked);
+    } else {
+        els.authGate.hidden = true;
+        hooks.onAllowed?.();
+    }
 }

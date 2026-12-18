@@ -20,6 +20,7 @@ import { onHostMessage } from '../../core/messages.ts';
 import { closePeopleMoreMenu, initHostControls } from './controls.ts';
 import { closeLockDialog, initLock, setLocked } from './lock.ts';
 import { cameraOffAll, muteAll } from './participant-actions.ts';
+import { clearPermissionRequests, initPermissionRequests, syncPermissionRequests } from './requests.ts';
 
 export { setLocked };
 
@@ -50,7 +51,10 @@ export function setRole(role: string): void {
     if (!moderator) {
         closePeopleMoreMenu();
         clearWaitingList();
+        clearPermissionRequests();
         closeLockDialog();
+    } else {
+        syncPermissionRequests();
     }
 }
 
@@ -91,6 +95,7 @@ export function resetHost(): void {
     setRole('');
     setLocked(false);
     resetWaitingRoom();
+    clearPermissionRequests();
     closeLockDialog();
 }
 
@@ -107,6 +112,7 @@ export function initHostUi(): void {
         if (key) onHostMessage(type, () => toast(t(key), 'info', 5000));
     }
     initHostControls();
+    initPermissionRequests();
     initLock();
     els.btnMuteAll.addEventListener('click', fireAndForget(muteAll));
     els.btnCameraOffAll.addEventListener('click', fireAndForget(cameraOffAll));

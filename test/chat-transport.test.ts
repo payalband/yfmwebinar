@@ -9,7 +9,14 @@ import type { ChatSession, ReceivedFile, ReceivedMessage } from '../public/js/fe
 import type { ParticipantLike } from '../public/js/common/utils.ts';
 import type { Moderation } from '../shared/room-meta.ts';
 import type { ConversationState, LastItem } from '../public/js/features/chat/model.ts';
-import { chatFileOptions, chatTextOptions, decodeReaction, encodeReaction } from '../shared/protocol.ts';
+import {
+    chatFileOptions,
+    chatTextOptions,
+    decodeMediaRequest,
+    decodeReaction,
+    encodeMediaRequest,
+    encodeReaction,
+} from '../shared/protocol.ts';
 import {
     GROUP_WINDOW_MS,
     PUBLIC,
@@ -176,6 +183,10 @@ test('what goes over LiveKit keeps its wire format: chat stream options and reac
     assert.equal(decodeReaction(encodeReaction('👍')), '👍');
     assert.equal(decodeReaction(new TextEncoder().encode('{"emoji":"💣"}')), null);
     assert.equal(decodeReaction(new TextEncoder().encode('not json')), null);
+    assert.deepEqual(decodeMediaRequest(encodeMediaRequest('request', 'mic')), { action: 'request', kind: 'mic' });
+    assert.deepEqual(decodeMediaRequest(encodeMediaRequest('deny', 'camera')), { action: 'deny', kind: 'camera' });
+    assert.equal(decodeMediaRequest(new TextEncoder().encode('{"action":"allow","kind":"mic"}')), null);
+    assert.equal(decodeMediaRequest(new TextEncoder().encode('{"action":"request","kind":"bogus"}')), null);
 });
 
 test('chat rules: grouping, unread counts and what the message box allows', () => {

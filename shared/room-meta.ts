@@ -26,6 +26,8 @@ import { isModerator, isOneOf } from './constants.ts';
 export const MODERATION_KEYS = Object.freeze([
     'joinMuted',
     'joinCameraOff',
+    'micHostsOnly',
+    'cameraHostsOnly',
     'screenShareHostsOnly',
     'chatOff',
     'privateChatOff',
@@ -173,8 +175,53 @@ export const isMeetingOver = (meta: RoomMeta | null | undefined, now = Date.now(
     return endsAt > 0 && now >= endsAt;
 };
 
-export const canShareScreen = (settings: Moderation, role: RoleLike): boolean =>
-    isModerator(role) || !settings.screenShareHostsOnly;
+export interface MediaPerms {
+    mic: boolean;
+    camera: boolean;
+    screen: boolean;
+}
+
+export const NO_MEDIA_PERMS: MediaPerms = Object.freeze({ mic: false, camera: false, screen: false });
+
+export function parseMediaPerms(value: string | null | undefined): MediaPerms {
+    const s = String(value || '');
+    return { mic: s.includes('m'), camera: s.includes('c'), screen: s.includes('s') };
+}
+
+export const formatMediaPerms = ({ mic, camera, screen }: MediaPerms): string =>
+    `${mic ? 'm' : ''}${camera ? 'c' : ''}${screen ? 's' : ''}`;
+
+export const canUseMic = (
+    settings: Moderation,
+    role: RoleLike,
+    perms: MediaPerms = NO_MEDIA_PERMS,
+    attendee = false,
+): boolean => !attendee && (isModerator(role) || !settings.micHostsOnly || perms.mic);
+
+export const canUseCamera = (
+    settings: Moderation,
+    role: RoleLike,
+    perms: MediaPerms = NO_MEDIA_PERMS,
+    attendee = false,
+): boolean => !attendee && (isModerator(role) || !settings.cameraHostsOnly || perms.camera);
+
+export const canShareScreen = (
+    settings: Moderation,
+    role: RoleLike,
+    perms: MediaPerms = NO_MEDIA_PERMS,
+    attendee = false,
+): boolean => !attendee && (isModerator(role) || !settings.screenShareHostsOnly || perms.screen);
+
+export const effectiveMedia = (
+    settings: Moderation,
+    role: RoleLike,
+    perms: MediaPerms = NO_MEDIA_PERMS,
+    attendee = false,
+): MediaPerms => ({
+    mic: canUseMic(settings, role, perms, attendee),
+    camera: canUseCamera(settings, role, perms, attendee),
+    screen: canShareScreen(settings, role, perms, attendee),
+});
 
 // Webinar attendees (`attendee`) only watch: they never draw on shared screens or the whiteboard.
 export const canAnnotate = (settings: Moderation, role: RoleLike, attendee = false): boolean =>

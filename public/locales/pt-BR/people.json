@@ -21,7 +21,13 @@
     "makeCohost": "Tornar coanfitrião",
     "removeCohost": "Remover coanfitrião",
     "makeHost": "Tornar anfitrião",
-    "remove": "Remover da reunião"
+    "remove": "Remover da reunião",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "Mão levantada",
@@ -121,7 +127,11 @@
     "annotate": "Desenhar em telas compartilhadas",
     "annotateText": "Ponteiro e desenho livre, somem após alguns segundos",
     "whiteboard": "Desenhar no quadro branco",
-    "whiteboardText": "Quando desativado, só podem vê-lo"
+    "whiteboardText": "Quando desativado, só podem vê-lo",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "Aguardando para entrar",
@@ -155,5 +165,16 @@
     "deny": "Recusar",
     "admit": "Admitir",
     "admitAll": "Admitir todos"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

@@ -21,7 +21,13 @@
     "makeCohost": "Зробити співорганізатором",
     "removeCohost": "Прибрати співорганізатора",
     "makeHost": "Зробити організатором",
-    "remove": "Видалити із зустрічі"
+    "remove": "Видалити із зустрічі",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "Руку піднято",
@@ -125,7 +131,11 @@
     "annotate": "Малювати на спільних екранах",
     "annotateText": "Указка й малювання від руки, зникають за кілька секунд",
     "whiteboard": "Малювати на дошці",
-    "whiteboardText": "Якщо вимкнено, вони можуть лише дивитися на неї"
+    "whiteboardText": "Якщо вимкнено, вони можуть лише дивитися на неї",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "Очікують входу",
@@ -162,5 +172,16 @@
     "deny": "Відхилити",
     "admit": "Впустити",
     "admitAll": "Впустити всіх"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

@@ -119,5 +119,17 @@
       "latency": "التأخير حتى الخادم مرتفع، لذا قد تبدو المحادثات بطيئة. يساعد الاتصال السلكي أو شبكة Wi-Fi أقوى.",
       "loss": "تُفقد بعض البيانات في الطريق، لذا قد يتقطّع الصوت والفيديو. يساعد الاتصال السلكي أو شبكة Wi-Fi أقوى."
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }

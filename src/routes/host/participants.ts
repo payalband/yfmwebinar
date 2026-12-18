@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Router } from 'express';
-import { parseTargetIdentity } from '../../validation.ts';
+import { parseMediaPermissions, parseTargetIdentity } from '../../validation.ts';
 import type { RequestHandler } from 'express';
+import type { HostActions } from '../../../shared/api.ts';
 import type { ParticipantControls } from '../../services/host/participants.ts';
 
 // Microphones, cameras, hands and removing people (services/host/participants.ts), for hosts and co-hosts.
@@ -52,6 +53,17 @@ export function createParticipantsRouter({
     router.post('/kick-all', ...moderatorOnly, async (req, res) => {
         const { room, identity, role } = res.locals.host;
         res.json({ ok: true, removed: await participants.removeEveryone(room, { self: identity, byRole: role }) });
+    });
+
+    router.post('/permissions', ...moderatorOnly, async (req, res) => {
+        const identity = parseTargetIdentity(req.body, res.locals.host.identity);
+        const perms = await participants.setPermissions(
+            res.locals.host.room,
+            identity,
+            parseMediaPermissions(req.body),
+        );
+        const response: HostActions['permissions']['response'] = { ok: true, ...perms };
+        res.json(response);
     });
 
     router.post('/lower-hand', ...moderatorOnly, async (req, res) => {

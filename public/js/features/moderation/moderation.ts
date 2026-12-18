@@ -1,9 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Moderation settings (see MODERATION_KEYS): the host's dialog (People panel ⋯ → Moderation) and what they
 // allow everyone else to do. Hosts and co-hosts are never restricted.
-import { MODERATION_KEYS, moderationOf, storedModeration } from '../../../../shared/room-meta.ts';
-import type { Moderation, ModerationKey } from '../../../../shared/room-meta.ts';
-import { isOneOf } from '../../../../shared/constants.ts';
+import {
+    MODERATION_KEYS,
+    NO_MEDIA_PERMS,
+    effectiveMedia,
+    moderationOf,
+    parseMediaPerms,
+    storedModeration,
+} from '../../../../shared/room-meta.ts';
+import type { MediaPerms, Moderation, ModerationKey } from '../../../../shared/room-meta.ts';
+import { PERMS_ATTRIBUTE, isOneOf } from '../../../../shared/constants.ts';
 import { hostAction } from '../../infrastructure/api.ts';
 import { child, els } from '../../common/dom.ts';
 import { t } from '../../common/i18n.ts';
@@ -12,9 +19,12 @@ import * as storage from '../../infrastructure/storage.ts';
 import { openModal } from '../../common/ui/focus.ts';
 import { toast } from '../../common/ui/toast.ts';
 import { createEmitter, errorMessage, guarded } from '../../common/utils.ts';
+import { initMediaRequests, resetMediaRequests } from './requests.ts';
 
 // Settings that change what participants can do right now -> message keys (room:moderation.*) for [on, off].
 const ANNOUNCED: Partial<Record<ModerationKey, [string, string]>> = {
+    micHostsOnly: ['micOff', 'micOn'],
+    cameraHostsOnly: ['cameraOff', 'cameraOn'],
     screenShareHostsOnly: ['screenShareOff', 'screenShareOn'],
     chatOff: ['chatOff', 'chatOn'],
     privateChatOff: ['privateChatOff', 'privateChatOn'],
@@ -103,12 +113,42 @@ export function openModerationDialog(): void {
     openModal(els.moderationDialog);
 }
 
+export const localMediaPerms = (): MediaPerms =>
+    parseMediaPerms(state.room?.localParticipant?.attributes?.[PERMS_ATTRIBUTE]);
+
+export const localEffectiveMedia = (): MediaPerms =>
+    effectiveMedia(state.moderation, state.role, localMediaPerms(), state.attendee);
+
+let lastPerms: MediaPerms = NO_MEDIA_PERMS;
+
+// Called when our `perms` attribute changes: announces per-participant grants/revocations and re-evaluates UI.
+export function notifyPermsChanged(raw: string | undefined): void {
+    const next = parseMediaPerms(raw);
+    if (!state.isModerator && !state.attendee) {
+        const s = state.moderation;
+        const changes: [boolean, boolean, boolean, string, string][] = [
+            [lastPerms.mic, next.mic, s.micHostsOnly, 'micGranted', 'micRevoked'],
+            [lastPerms.camera, next.camera, s.cameraHostsOnly, 'cameraGranted', 'cameraRevoked'],
+            [lastPerms.screen, next.screen, s.screenShareHostsOnly, 'screenGranted', 'screenRevoked'],
+        ];
+        for (const [was, isNow, restricted, grantedKey, revokedKey] of changes) {
+            if (!restricted || was === isNow) continue;
+            toast(t(`room:moderation.${isNow ? grantedKey : revokedKey}`), 'info', 5000);
+        }
+    }
+    lastPerms = next;
+    moderationChanged.emit();
+}
+
 export function resetModeration(): void {
     if (els.moderationDialog.open) els.moderationDialog.close();
+    lastPerms = NO_MEDIA_PERMS;
+    resetMediaRequests();
     setModeration(moderationOf(null));
 }
 
 export function initModeration(): void {
+    initMediaRequests();
     els.moderationClose.addEventListener('click', () => els.moderationDialog.close());
     els.moderationForm.addEventListener('submit', (e) => e.preventDefault());
     for (const input of switches()) input.addEventListener('change', () => void save(input));

@@ -305,6 +305,11 @@
     height: 20px;
 }
 
+#room-input[readonly] {
+    opacity: 0.8;
+    cursor: default;
+}
+
 .lobby-footer {
     display: flex;
     flex-wrap: wrap;
@@ -567,8 +572,9 @@
         grid-template-columns: 1.4fr 1fr;
         grid-template-areas:
             'brand brand'
-            'preview form';
-        grid-template-rows: auto auto;
+            'preview form'
+            'scheduled scheduled';
+        grid-template-rows: auto auto auto;
         align-items: center;
         column-gap: 28px;
         padding: 28px;
@@ -589,4 +595,147 @@
         grid-area: form;
         justify-content: center;
     }
+
+    .lobby-card.auth-gate-card {
+        max-width: 440px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 28px;
+    }
+}
+
+/* First-page login card stays a compact single column at all screen widths. */
+.auth-gate-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.auth-gate-brand h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.auth-gate-brand p {
+    margin: 2px 0 0;
+    font-size: 14px;
+}
+
+.auth-gate-head h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.auth-gate-head p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.auth-gate-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Admin scheduled meetings panel inside the lobby card. */
+.scheduled-meetings {
+    grid-area: scheduled;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.scheduled-meetings h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.scheduled-empty {
+    margin: 0;
+    font-size: 13px;
+}
+
+.scheduled-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.scheduled-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+}
+
+.scheduled-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1 1 240px;
+}
+
+.scheduled-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scheduled-meta {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.scheduled-link {
+    font-size: 12px;
+    color: var(--link);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.scheduled-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.scheduled-actions .primary-btn,
+.scheduled-actions .ghost-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.scheduled-btn-delete {
+    color: var(--danger);
+}
+
+.scheduled-btn-delete:hover:not(:disabled) {
+    background: rgba(242, 92, 92, 0.12);
+}
+
+.invite-save-btn {
+    width: 100%;
+    margin-bottom: 10px;
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { DataPacket_Kind, TrackSource } from 'livekit-server-sdk';
 import { ATTENDEE_ATTRIBUTE, HAND_ATTRIBUTE } from '../../../shared/constants.ts';
+import type { MediaPerms } from '../../../shared/room-meta.ts';
 import { isNotFound, livekitError } from '../../errors.ts';
 import { createLogger } from '../../logger.ts';
 import type { Logger } from '../../logger.ts';
@@ -37,20 +38,31 @@ export type RoomTimeouts = Pick<CreateOptions, 'emptyTimeout' | 'departureTimeou
 const MEETING_NOT_FOUND = 'meetingNotFound';
 const PARTICIPANT_NOT_FOUND = 'participantNotFound';
 
+export const ALL_MEDIA_PERMS: MediaPerms = Object.freeze({ mic: true, camera: true, screen: true });
+
 // What a participant may publish: an empty list allows every source, the same as a token without
 // canPublishSources.
-export const publishSources = (shareScreen: boolean): TrackSource[] =>
-    shareScreen ? [] : [TrackSource.CAMERA, TrackSource.MICROPHONE];
+export const publishSources = ({ mic, camera, screen }: MediaPerms): TrackSource[] => {
+    if (mic && camera && screen) return [];
+    const sources: TrackSource[] = [];
+    if (camera) sources.push(TrackSource.CAMERA);
+    if (mic) sources.push(TrackSource.MICROPHONE);
+    if (screen) sources.push(TrackSource.SCREEN_SHARE, TrackSource.SCREEN_SHARE_AUDIO);
+    return sources;
+};
 
 // A participant's permission. LiveKit replaces the old one as a whole, so it repeats the token's grant
 // (see tokens.ts).
-const permissionFor = ({ publish, shareScreen }: { publish: boolean; shareScreen: boolean }) => ({
-    canSubscribe: true,
-    canPublish: publish,
-    canPublishData: true,
-    canUpdateMetadata: false,
-    canPublishSources: publishSources(shareScreen),
-});
+const permissionFor = ({ publish, media }: { publish: boolean; media: MediaPerms }) => {
+    const canPublish = publish && (media.mic || media.camera || media.screen);
+    return {
+        canSubscribe: true,
+        canPublish,
+        canPublishData: true,
+        canUpdateMetadata: false,
+        canPublishSources: canPublish ? publishSources(media) : [],
+    };
+};
 
 type ParticipantKind = ParticipantInfo['kind'];
 
@@ -162,17 +174,25 @@ export function createRoomGateway(
             return muteAllTracks(room, exceptIdentity, TrackSource.CAMERA);
         },
 
-        // Grants or revokes screen sharing. LiveKit stops a screen share that is no longer allowed.
-        setScreenShareAllowed(room: string, identity: string, allowed: boolean) {
-            const permission = permissionFor({ publish: true, shareScreen: allowed });
-            return call(() => roomService.updateParticipant(room, identity, { permission }), PARTICIPANT_NOT_FOUND);
+        // Grants or revokes which media sources a participant may publish (and optionally updates attributes at the
+        // same time). LiveKit stops any disallowed tracks.
+        setMediaPermissions(room: string, identity: string, media: MediaPerms, attributes?: Record<string, string>) {
+            const permission = permissionFor({ publish: true, media });
+            return call(
+                () =>
+                    roomService.updateParticipant(room, identity, {
+                        permission,
+                        ...(attributes ? { attributes } : {}),
+                    }),
+                PARTICIPANT_NOT_FOUND,
+            );
         },
 
-        // Webinar mode: brings an attendee on stage (they may publish, sharing their screen if `shareScreen`) or
+        // Webinar mode: brings an attendee on stage (they may publish what `media` allows) or
         // moves someone to the audience (view-only; LiveKit unpublishes their tracks). Either way their hand goes
         // down.
-        setOnStage(room: string, identity: string, onStage: boolean, { shareScreen = true } = {}) {
-            const permission = permissionFor({ publish: onStage, shareScreen });
+        setOnStage(room: string, identity: string, onStage: boolean, { media = ALL_MEDIA_PERMS } = {}) {
+            const permission = permissionFor({ publish: onStage, media });
             const attributes = { [ATTENDEE_ATTRIBUTE]: onStage ? '' : '1', [HAND_ATTRIBUTE]: '' };
             return call(
                 () => roomService.updateParticipant(room, identity, { permission, attributes }),

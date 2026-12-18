@@ -119,5 +119,17 @@
       "latency": "Độ trễ tới máy chủ cao nên cuộc trò chuyện có thể bị chậm. Kết nối có dây hoặc Wi-Fi mạnh hơn sẽ giúp ích.",
       "loss": "Một số dữ liệu bị mất trên đường truyền nên âm thanh và video có thể bị ngắt quãng. Kết nối có dây hoặc Wi-Fi mạnh hơn sẽ giúp ích."
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }

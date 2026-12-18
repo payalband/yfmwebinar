@@ -119,5 +119,17 @@
       "latency": "서버까지의 지연 시간이 길어 대화가 느리게 느껴질 수 있습니다. 유선 연결이나 더 강한 Wi-Fi를 사용하면 도움이 됩니다.",
       "loss": "전송 중 일부 데이터가 손실되어 오디오와 비디오가 끊길 수 있습니다. 유선 연결이나 더 강한 Wi-Fi를 사용하면 도움이 됩니다."
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }

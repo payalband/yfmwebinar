@@ -109,4 +109,35 @@ test('the host limits screen sharing and chat to hosts', async ({ browser }) => 
     await expect(guest.locator('#btn-screen')).not.toHaveAttribute('aria-disabled');
     await guest.click('#btn-screen');
     await expect(guest.locator('#btn-screen')).toHaveAttribute('aria-pressed', 'true');
+
+    // Host locks mic and camera room-wide; guest still has co-host bypass, Other needs permission.
+    await openModeration(host);
+    await toggle(host, 'micHostsOnly');
+    await toggle(host, 'cameraHostsOnly');
+    await expect(other.locator('#btn-mic')).toHaveAttribute('aria-disabled', 'true');
+    await expect(other.locator('#btn-mic')).toHaveAttribute('aria-pressed', 'false');
+    await expect(other.locator('#btn-cam')).toHaveAttribute('aria-disabled', 'true');
+    await expect(other.locator('#btn-cam')).toHaveAttribute('aria-pressed', 'false');
+    await host.keyboard.press('Escape');
+
+    // Co-host can grant mic individually from People -> More options.
+    await guest.click('#btn-people');
+    await guest
+        .locator('#people-list .person', { has: guest.locator('.person-label', { hasText: /^Other$/ }) })
+        .locator('.person-more')
+        .click();
+    await guest.click('#person-menu [data-action="allow-mic"]');
+    await expect(other.locator('#btn-mic')).not.toHaveAttribute('aria-disabled');
+    await other.click('#btn-mic');
+    await expect(other.locator('#btn-mic')).toHaveAttribute('aria-pressed', 'true');
+
+    // Participant requests camera permission, and host/co-host allows it from the request card.
+    await other.click('#btn-cam', { force: true });
+    await expect(host.locator('#perm-request-card')).toContainText('Other requests permission');
+    await expect(guest.locator('#perm-request-card')).toContainText('Other requests permission');
+    await host.click('#perm-request-allow');
+    await expect(host.locator('#perm-request-card')).toBeHidden();
+    await expect(other.locator('#btn-cam')).not.toHaveAttribute('aria-disabled');
+    await other.click('#btn-cam');
+    await expect(other.locator('#btn-cam')).toHaveAttribute('aria-pressed', 'true');
 });

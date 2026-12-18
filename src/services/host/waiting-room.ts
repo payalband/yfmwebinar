@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { canShareScreen } from '../../../shared/room-meta.ts';
+import { effectiveMedia } from '../../../shared/room-meta.ts';
 import type { IssueJoin } from '../livekit/tokens.ts';
 import type { RoomAccess } from '../room-access.ts';
 import type { RoomSettings } from '../room-settings.ts';
@@ -23,7 +23,7 @@ export function createWaitingRoomControls({
         (room: string): IssueGuestJoin =>
         async (request) => {
             const identity = await roomAccess.letIn(room, request.name);
-            const shareScreen = canShareScreen(await roomSettings.getModeration(room), '');
+            const media = effectiveMedia(await roomSettings.getModeration(room), '');
             const attendee = await roomSettings.getWebinar(room);
             return issueJoin({
                 name: request.name,
@@ -31,7 +31,7 @@ export function createWaitingRoomControls({
                 isHost: false,
                 identity,
                 locked: request.locked,
-                shareScreen,
+                media,
                 attendee,
                 e2ee: await roomSettings.isE2ee(room),
             });

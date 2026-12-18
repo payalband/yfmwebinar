@@ -11,3 +11,4 @@ export {
     setLocked,
     setRole,
 } from './host.ts';
+export { syncPermissionRequests } from './requests.ts';

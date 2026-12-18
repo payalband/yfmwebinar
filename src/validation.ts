@@ -93,6 +93,17 @@ export function parseModerationChanges(input: unknown = {}): Partial<Record<Mode
     return changes;
 }
 
+// Individual participant media permissions: { mic?, camera?, screen? }, at least one boolean.
+export function parseMediaPermissions(input: unknown = {}): { mic?: boolean; camera?: boolean; screen?: boolean } {
+    const body = fieldsOf(input);
+    const changes: { mic?: boolean; camera?: boolean; screen?: boolean } = {};
+    for (const key of ['mic', 'camera', 'screen'] as const) {
+        if (key in body) changes[key] = parseBoolean(body, key);
+    }
+    if (!Object.keys(changes).length) throw new HttpError(400, 'invalidRequest');
+    return changes;
+}
+
 // `allowEmpty` permits "" (used to remove a room password).
 export function assertPassword(password: unknown, { allowEmpty = false } = {}): asserts password is string {
     if (typeof password === 'string' && ((allowEmpty && password === '') || isValidPassword(password))) return;
@@ -174,4 +185,44 @@ export function parseClientRecordingStart(input: unknown = {}, { uploads = false
     const mimeType = optionalString(body.mimeType).slice(0, 100);
     if (!recordingExtension(mimeType)) throw new HttpError(400, 'recordingFormatUnsupported');
     return { mode, mimeType };
+}
+
+const SCHEDULE_TITLE_MAX = 200;
+const SCHEDULE_TZ_MAX = 100;
+const SCHEDULE_DURATION_MIN = 5;
+const SCHEDULE_DURATION_MAX = 24 * 60;
+const DEFAULT_SCHEDULE_TZ = 'Asia/Kolkata';
+
+export function parseScheduledMeeting(input: unknown = {}) {
+    const body = fieldsOf(input);
+    const room = optionalString(body.room).trim();
+    const title = optionalString(body.title)
+        .replace(/[\u0000-\u001f\u007f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, SCHEDULE_TITLE_MAX);
+    const startAt = typeof body.startAt === 'number' ? body.startAt : Number.NaN;
+    // 0 means unlimited duration.
+    const durationMinutes = body.durationMinutes === undefined ? 0 : body.durationMinutes;
+    const timeZone = (optionalString(body.timeZone).trim() || DEFAULT_SCHEDULE_TZ).slice(0, SCHEDULE_TZ_MAX);
+    const locked = body.locked === true;
+
+    const validDuration =
+        typeof durationMinutes === 'number' &&
+        Number.isInteger(durationMinutes) &&
+        (durationMinutes === 0 ||
+            (durationMinutes >= SCHEDULE_DURATION_MIN && durationMinutes <= SCHEDULE_DURATION_MAX));
+
+    if (!isValidRoom(room)) throw new HttpError(400, 'roomNameInvalid', { values: { max: ROOM_NAME_MAX } });
+    if (!title || !Number.isFinite(startAt) || startAt <= 0 || !validDuration || !timeZone) {
+        throw new HttpError(400, 'invalidRequest');
+    }
+    return { room, title, startAt, durationMinutes, timeZone, locked };
+}
+
+export function parseScheduledMeetingId(value: unknown): string {
+    if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(value)) {
+        throw new HttpError(400, 'invalidRequest');
+    }
+    return value;
 }

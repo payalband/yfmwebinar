@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { ERROR_CODES, ROLE_ATTRIBUTE, ROLES, isModerator } from '../../shared/constants.ts';
-import { isE2eeOn, isMeetingOver, isRoomLocked, parseRoomMeta } from '../../shared/room-meta.ts';
+import { isE2eeOn, isMeetingOver, isRoomLocked, parseRoomMeta, storedModeration } from '../../shared/room-meta.ts';
 import { HttpError, isNotFound } from '../errors.ts';
 import { assertPassword } from '../validation.ts';
 import { hashHostKey, hashPassword, isHostKey, isRoomActive, nameKey, newHostKey, verifyPassword } from './rooms.ts';
@@ -19,7 +19,8 @@ import {
 } from './admission.ts';
 import type { ParticipantLike } from './admission.ts';
 import { fieldOf } from '../util.ts';
-import type { RoomMeta } from '../../shared/room-meta.ts';
+import type { MediaPerms, RoomMeta } from '../../shared/room-meta.ts';
+import { ALL_MEDIA_PERMS } from './livekit/gateway.ts';
 import type { RoomGateway } from './livekit/gateway.ts';
 import type { Room } from './livekit/sdk.ts';
 import type { RoomMetaStore } from './room-meta-store.ts';
@@ -45,7 +46,7 @@ export interface Admission {
     locked: boolean;
     // The meeting is end-to-end encrypted.
     e2ee: boolean;
-    shareScreen?: boolean;
+    media?: MediaPerms;
     // The identity to join with: the resumed session's, or a new one (none while waiting).
     identity?: string;
     // A new meeting's host key.
@@ -239,7 +240,7 @@ export function createRoomAccess({
                 isHost: true,
                 locked,
                 e2ee: encrypted,
-                shareScreen: true,
+                media: ALL_MEDIA_PERMS,
                 ...(resumed ? { identity: resumed } : {}),
             };
         }
@@ -276,13 +277,23 @@ export function createRoomAccess({
         else await assertRoomHasSpace(existing);
         const key = newHostKey();
         const at = now();
+        // When host sign-in is required, new meetings start with guest media locked until host/co-host grants access.
+        const initialModeration =
+            hostRequired && !active
+                ? storedModeration({
+                      micHostsOnly: true,
+                      cameraHostsOnly: true,
+                      screenShareHostsOnly: true,
+                      ...moderation,
+                  })
+                : moderation;
         const started = startedMeetingMeta(meta, {
             active,
             hostKey: key,
             pwHash: password ? await hashPassword(password) : undefined,
             waitingRoom,
             webinar,
-            moderation,
+            moderation: initialModeration,
             e2ee,
             now: at,
             endsAt: meetingLimit?.endsAtFor(at),
@@ -295,7 +306,7 @@ export function createRoomAccess({
             hostKey: key,
             locked: Boolean(started.pw),
             e2ee: isE2eeOn(started),
-            shareScreen: true,
+            media: ALL_MEDIA_PERMS,
         };
     }
 

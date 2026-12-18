@@ -2,8 +2,9 @@
 import { randomBytes } from 'node:crypto';
 import { AccessToken } from 'livekit-server-sdk';
 import { ATTENDEE_ATTRIBUTE, AVATAR_ATTRIBUTE, ROLE_ATTRIBUTE, ROLES } from '../../../shared/constants.ts';
-import { publishSources } from './gateway.ts';
+import { ALL_MEDIA_PERMS, publishSources } from './gateway.ts';
 import type { FeedbackSettings, JoinInfo } from '../../../shared/api.ts';
+import type { MediaPerms } from '../../../shared/room-meta.ts';
 
 export interface TokenRequest {
     name: string;
@@ -11,8 +12,8 @@ export interface TokenRequest {
     isHost: boolean;
     // Reuses an existing participant's identity, which makes LiveKit replace that session.
     identity?: string;
-    // Without it, LiveKit refuses screen shares from this participant.
-    shareScreen?: boolean;
+    // Which media tracks this participant may publish initially.
+    media?: MediaPerms;
     // A webinar attendee: may only watch and send data until a host brings them on stage.
     attendee?: boolean;
     // A signed-in host's picture (an https:// link from single sign-on), shown instead of their initials.
@@ -21,12 +22,11 @@ export interface TokenRequest {
 
 export type IssueToken = (request: TokenRequest) => Promise<{ identity: string; token: string }>;
 
-export interface JoinRequest extends Omit<TokenRequest, 'shareScreen'> {
+export interface JoinRequest extends TokenRequest {
     locked: boolean;
     // The meeting is end-to-end encrypted: the server can't record, stream or caption it.
     e2ee?: boolean;
     hostKey?: string;
-    shareScreen?: boolean;
 }
 
 export type IssueJoin = (request: JoinRequest) => Promise<JoinInfo>;
@@ -50,14 +50,14 @@ export function createTokenIssuer({
     ttl: string;
 }): IssueToken {
     // `identity` reuses an existing participant's identity, which makes LiveKit replace that session.
-    // Without `shareScreen`, LiveKit refuses screen shares from this participant.
+    // Without `media` permissions, LiveKit refuses those tracks from this participant.
     // An `attendee` (webinar mode) may only watch and send data (chat, reactions) until a host brings them on stage.
     return async function issueToken({
         name,
         room,
         isHost,
         identity = makeIdentity(name),
-        shareScreen = true,
+        media = ALL_MEDIA_PERMS,
         attendee = false,
         picture = '',
     }) {
@@ -72,14 +72,16 @@ export function createTokenIssuer({
             ttl,
             ...(Object.keys(attributes).length ? { attributes } : {}),
         });
+        const allAllowed = media.mic && media.camera && media.screen;
+        const canPublish = !attendee && (media.mic || media.camera || media.screen);
         at.addGrant({
             room,
             roomJoin: true,
-            canPublish: !attendee,
+            canPublish,
             canSubscribe: true,
             canPublishData: true,
             canUpdateOwnMetadata: false,
-            ...(shareScreen || attendee ? {} : { canPublishSources: publishSources(false) }),
+            ...(canPublish && !allAllowed ? { canPublishSources: publishSources(media) } : {}),
         });
         return { identity, token: await at.toJwt() };
     };
@@ -126,12 +128,12 @@ export function createJoinIssuer({
         identity,
         locked,
         hostKey,
-        shareScreen,
+        media,
         attendee = false,
         e2ee = false,
         picture,
     }) {
-        const issued = await issueToken({ name, room, isHost, identity, shareScreen, attendee, picture });
+        const issued = await issueToken({ name, room, isHost, identity, media, attendee, picture });
         return {
             token: issued.token,
             url: livekitUrl,

@@ -23,7 +23,7 @@ import { initHand } from './features/hand/index.ts';
 import { initHostUi } from './features/host/index.ts';
 import { initInvite, initShareCard } from './features/invite/index.ts';
 import { initLive } from './features/live/index.ts';
-import { initLobby } from './features/lobby/index.ts';
+import { enterLobby, initLobby, leaveLobby } from './features/lobby/index.ts';
 import { preloadEffects } from './features/media/index.ts';
 import { initRoom } from './features/meeting/index.ts';
 import { initModeration } from './features/moderation/index.ts';
@@ -80,4 +80,4 @@ initNetworkCheck();
 initPwa();
 // Once everything listens: it tells a site embedding the app that it may send commands.
 initEmbed();
-void initAuth();
+await initAuth({ onAllowed: enterLobby, onBlocked: leaveLobby });

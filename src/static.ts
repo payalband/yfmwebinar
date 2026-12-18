@@ -151,6 +151,7 @@ function mountVendor(
     app.get('/vendor/emoji-mart/data.json', (req, res) =>
         sendAsset(res, path.join(emojiMartData, 'sets/15/native.json'), maxAge('7d')),
     );
+
     app.use(
         '/vendor/emoji-mart/i18n',
         express.static(path.join(emojiMartData, 'i18n'), { maxAge: maxAge('7d'), index: false }),

@@ -4,45 +4,45 @@
 // through the server). Opened from the room's Invite button, the "Your meeting's ready" card and, before
 // joining, the lobby's "Schedule for later".
 import { meetingTimesOf, parseRoomMeta } from '../../../../shared/room-meta.ts';
-import { auth } from '../auth/index.ts';
+import { auth, onAuthChanged } from '../auth/index.ts';
 import {
     buildIcs,
-    EMAILS_MAX,
-    formatMeetingTime,
-    formatMinutes,
+    formatStartTime,
     formatTimeZone,
     googleCalendarUrl,
     icsFileName,
     icsTime,
     invitationText,
-    localTimeZone,
-    mailtoUrl,
     outlookCalendarUrl,
-    parseEmails,
     roundUpTo,
-    timeZones,
     utcToZonedParts,
     zonedTimeToUtc,
 } from './calendar.ts';
 import type { CalendarMeeting } from './calendar.ts';
 import { copyInvite, inviteUrl } from './link.ts';
+import { createScheduledMeeting } from '../../infrastructure/api.ts';
 import { els } from '../../common/dom.ts';
 import { locale, onLanguageChanged, t } from '../../common/i18n.ts';
-import { state } from '../../core/state.ts';
+import { onStateChange, state } from '../../core/state.ts';
 import { openModal } from '../../common/ui/focus.ts';
 import { toast } from '../../common/ui/toast.ts';
-import { fireAndForget } from '../../common/utils.ts';
+import { createEmitter, errorMessage, fireAndForget } from '../../common/utils.ts';
+import type { ScheduledMeeting } from '../../../../shared/api.ts';
 
-const DURATIONS = [15, 30, 45, 60, 90, 120, 180, 240];
-const DEFAULT_DURATION = 60;
+const DEFAULT_TIME_ZONE = 'Asia/Kolkata';
+// Calendar apps (.ics, Google, Outlook) require an end time; scheduled meetings themselves have unlimited duration (0).
+const CALENDAR_SLOT_MINUTES = 60;
 // Without host sign-in whoever joins an empty room first becomes its host: worth saying for later meetings.
 const HOST_NOTE_AFTER_MS = 15 * 60_000;
 
 // What the dialog invites to: the room's name and whether it's locked (it can change while the dialog is open).
-let context = { room: '', locked: () => false };
+let context = { room: '', locked: () => false, canSave: false };
 // The fields keep what you entered while you invite to the same room; another room starts from the defaults.
 let filledFor: string | null = null;
 let titleEdited = false;
+
+const meetingScheduled = createEmitter<[ScheduledMeeting]>('scheduled');
+export const onMeetingScheduled = meetingScheduled.on;
 
 // Dark modules on white whatever the theme: inverted codes don't scan with every phone camera.
 export async function renderQr(img: HTMLImageElement, url: string): Promise<void> {
@@ -86,53 +86,25 @@ function meetingLimitMinutes() {
     return startedAt && endsAt > startedAt ? Math.round((endsAt - startedAt) / 60_000) : 0;
 }
 
-function renderDurations(selected: number) {
-    const limit = meetingLimitMinutes();
-    const options = limit ? [...new Set([...DURATIONS.filter((m) => m < limit), limit])] : DURATIONS;
-    const value = options.includes(selected)
-        ? selected
-        : Math.min(DEFAULT_DURATION, options.at(-1) ?? DEFAULT_DURATION);
-    els.inviteCalDuration.replaceChildren(
-        ...options.map((minutes) => new Option(formatMinutes(minutes, locale()), String(minutes))),
-    );
-    els.inviteCalDuration.value = String(value);
-}
-
-function renderTimeZones(selected: string) {
-    if (!els.inviteCalTz.options.length) {
-        const now = Date.now();
-        els.inviteCalTz.replaceChildren(
-            ...timeZones([selected]).map((zone) => new Option(formatTimeZone(zone, now), zone)),
-        );
-    }
-    els.inviteCalTz.value = selected;
-}
-
 function fillDefaults() {
-    const timeZone = localTimeZone();
-    renderTimeZones(timeZone);
-    renderDurations(DEFAULT_DURATION);
-    const { date, time } = utcToZonedParts(roundUpTo(Date.now(), 15), timeZone);
+    const { date, time } = utcToZonedParts(roundUpTo(Date.now(), 15), DEFAULT_TIME_ZONE);
     els.inviteCalDate.value = date;
     els.inviteCalTime.value = time;
     els.inviteCalTitle.value = defaultTitle();
     titleEdited = false;
-    els.inviteEmail.value = '';
-    setEmailError('');
     filledFor = context.room;
 }
 
 // The meeting described by the fields, or null while the date or time is incomplete.
 function readMeeting(): CalendarMeeting | null {
-    const timeZone = els.inviteCalTz.value || localTimeZone();
-    const start = zonedTimeToUtc(els.inviteCalDate.value, els.inviteCalTime.value, timeZone);
+    const start = zonedTimeToUtc(els.inviteCalDate.value, els.inviteCalTime.value, DEFAULT_TIME_ZONE);
     if (!Number.isFinite(start)) return null;
-    const minutes = Number(els.inviteCalDuration.value) || DEFAULT_DURATION;
+    const minutes = meetingLimitMinutes() || CALENDAR_SLOT_MINUTES;
     return {
         title: els.inviteCalTitle.value.trim() || defaultTitle(),
         start,
         end: start + minutes * 60_000,
-        timeZone,
+        timeZone: DEFAULT_TIME_ZONE,
         url: inviteUrl(context.room),
         locked: context.locked(),
         // The same meeting gets the same id, so importing the file again updates the event instead of adding one.
@@ -140,9 +112,9 @@ function readMeeting(): CalendarMeeting | null {
     };
 }
 
-// The time zone is isolated so right-to-left languages don't reorder "Europe/Rome (GMT+01:00)".
+// The time zone is isolated so right-to-left languages don't reorder "Asia/Kolkata (GMT+05:30)".
 const meetingSummary = (meeting: CalendarMeeting): string =>
-    `${formatMeetingTime(meeting, locale())} · \u2068${formatTimeZone(meeting.timeZone, meeting.start)}\u2069`;
+    `${formatStartTime(meeting.start, meeting.timeZone, locale())} · ${t('lobby:scheduled.unlimited')} · \u2068${formatTimeZone(meeting.timeZone, meeting.start)}\u2069`;
 
 // The summary line, the notes and the Google / Outlook links follow the fields.
 function update(): CalendarMeeting | null {
@@ -202,50 +174,55 @@ async function copyInvitation() {
     }
 }
 
-function setEmailError(message: string) {
-    els.inviteEmailError.textContent = message;
-    els.inviteEmailError.hidden = !message;
-    els.inviteEmail.setAttribute('aria-invalid', String(Boolean(message)));
+const canInvite = (): boolean => !auth.enabled || Boolean(auth.user) || state.isModerator;
+
+function syncInviteAccess(): void {
+    els.btnInvite.hidden = auth.enabled && !state.isModerator;
+    els.inviteSave.hidden = !context.canSave || !auth.enabled || !auth.user;
 }
 
-function sendEmail(e: SubmitEvent) {
-    e.preventDefault();
-    const { valid, invalid } = parseEmails(els.inviteEmail.value);
-    let error = '';
-    if (invalid.length) error = t('room:calendar.invalidEmails', { emails: invalid.join(', ') });
-    else if (!valid.length) error = t('room:calendar.noEmails');
-    else if (valid.length > EMAILS_MAX) error = t('room:calendar.tooManyEmails', { max: EMAILS_MAX });
-    setEmailError(error);
-    if (error) {
-        els.inviteEmail.focus();
-        els.inviteEmailError.scrollIntoView({ block: 'nearest' });
-        return;
-    }
+async function saveScheduled(): Promise<void> {
+    if (!auth.enabled || !auth.user) return;
     const meeting = validMeeting();
     if (!meeting) return;
-    const subject = t('room:calendar.invitation.subject', {
-        title: meeting.title,
-        when: formatMeetingTime(meeting, locale()),
-    });
-    // A new tab: an email app registered in the browser (e.g. Gmail) must not replace the meeting.
-    const a = document.createElement('a');
-    a.href = mailtoUrl({ to: valid, subject, body: invitationText(meeting, t, locale()) });
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.click();
-    els.inviteEmail.value = valid.join(', ');
-    toast(t('room:calendar.emailOpening'));
+    els.inviteSave.disabled = true;
+    try {
+        const created = await createScheduledMeeting({
+            room: context.room,
+            title: meeting.title,
+            startAt: meeting.start,
+            durationMinutes: 0,
+            timeZone: meeting.timeZone,
+            locked: meeting.locked,
+        });
+        meetingScheduled.emit(created);
+        closeInvite();
+        toast(t('lobby:scheduled.saved'));
+    } catch (err) {
+        toast(errorMessage(err), 'error');
+    } finally {
+        els.inviteSave.disabled = false;
+    }
 }
 
 // Opens the dialog for `room`; `locked()` tells whether people need a password to get in.
-export function openInvite({ room, locked = () => false }: { room: string; locked?: () => boolean }): void {
-    context = { room, locked };
+export function openInvite({
+    room,
+    locked = () => false,
+    canSave = false,
+}: {
+    room: string;
+    locked?: () => boolean;
+    canSave?: boolean;
+}): void {
+    if (!canInvite()) return;
+    context = { room, locked, canSave };
+    syncInviteAccess();
     const url = inviteUrl(room);
     els.inviteUrl.textContent = url.replace(/^https?:\/\//, '');
     els.inviteUrl.title = url;
     setQrOpen(false);
     if (filledFor !== room) fillDefaults();
-    else renderDurations(Number(els.inviteCalDuration.value));
     update();
     openModal(els.inviteDialog, { focus: els.inviteCopy });
 }
@@ -259,15 +236,19 @@ export function closeInvite(): void {
 }
 
 export function initInvite(): void {
+    syncInviteAccess();
+    onAuthChanged(syncInviteAccess);
+    onStateChange(['role'], syncInviteAccess);
     els.btnInvite.addEventListener('click', openRoomInvite);
     els.inviteClose.addEventListener('click', closeInvite);
+    els.inviteSave.addEventListener('click', fireAndForget(saveScheduled));
     els.inviteCopy.addEventListener('click', fireAndForget(copyLink));
     els.inviteQrToggle.addEventListener('click', fireAndForget(toggleQr));
     els.inviteCalTitle.addEventListener('input', () => {
         titleEdited = Boolean(els.inviteCalTitle.value.trim());
         update();
     });
-    for (const field of [els.inviteCalDate, els.inviteCalTime, els.inviteCalDuration, els.inviteCalTz]) {
+    for (const field of [els.inviteCalDate, els.inviteCalTime]) {
         field.addEventListener('input', update);
         field.addEventListener('change', update);
     }
@@ -275,13 +256,8 @@ export function initInvite(): void {
     els.inviteCalGoogle.addEventListener('click', openCalendarLink);
     els.inviteCalOutlook.addEventListener('click', openCalendarLink);
     els.inviteCalCopy.addEventListener('click', fireAndForget(copyInvitation));
-    els.inviteEmailForm.addEventListener('submit', sendEmail);
-    els.inviteEmail.addEventListener('input', () => {
-        if (!els.inviteEmailError.hidden) setEmailError('');
-    });
     onLanguageChanged(() => {
         if (filledFor === null) return;
-        renderDurations(Number(els.inviteCalDuration.value));
         if (!titleEdited) els.inviteCalTitle.value = defaultTitle();
         if (els.inviteDialog.open) update();
     });

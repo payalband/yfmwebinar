@@ -5,6 +5,7 @@ import type {
     AuthStatus,
     AuthUser,
     ConnectionCheckInfo,
+    CreateScheduledMeetingRequest,
     FeedbackRequest,
     HandResult,
     HostActionBody,
@@ -12,6 +13,8 @@ import type {
     HostActionResult,
     KnockStatus,
     RoomStatus,
+    ScheduledMeeting,
+    ScheduledMeetingList,
     TokenRequest,
     TokenResponse,
     WaitingList,
@@ -67,6 +70,16 @@ export const signIn = (username: string, password: string) =>
 export const signOut = () => postJson<AuthUser>('/api/auth/logout', {});
 // Single sign-on is a page navigation (to the provider and back), not a fetch; `returnTo` is where it ends.
 export const ssoSignInUrl = (returnTo: string) => `/api/auth/oidc/login?returnTo=${encodeURIComponent(returnTo)}`;
+export const getScheduledMeetings = () => getJson<ScheduledMeetingList>('/api/scheduled-meetings');
+export const createScheduledMeeting = (meeting: CreateScheduledMeetingRequest) =>
+    postJson<ScheduledMeeting>('/api/scheduled-meetings', meeting);
+export async function deleteScheduledMeeting(id: string): Promise<{ ok: true }> {
+    const res = await fetch(`/api/scheduled-meetings/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: languageHeader(),
+    });
+    return parseResponse<{ ok: true }>(res);
+}
 export const getRoomStatus = (room: string) => getJson<RoomStatus>(`/api/rooms/${encodeURIComponent(room)}`);
 // `{ url, token }` for the lobby's network check, in a throwaway room of its own.
 export const getConnectionCheckToken = () => postJson<ConnectionCheckInfo>('/api/connection-check', {});

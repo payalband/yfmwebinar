@@ -2,7 +2,7 @@
 // What each feature does as the meeting goes on (the hooks are listed in core/meeting-hooks.ts), in the order it
 // runs: the order matters, e.g. the role is known before the controls that depend on it render, so a feature can
 // have several entries to take its place in each phase. Loaded once by main.ts.
-import { ROLE_ATTRIBUTE, ROLES } from '../../../shared/constants.ts';
+import { PERMS_ATTRIBUTE, ROLE_ATTRIBUTE, ROLES } from '../../../shared/constants.ts';
 import {
     addPresenceEvent,
     registerChat,
@@ -35,10 +35,11 @@ import {
     roomWaitingRoom,
     setLocked,
     setRole,
+    syncPermissionRequests,
 } from '../features/host/index.ts';
 import { closeInvite } from '../features/invite/index.ts';
 import { startMeetingTimer, stopMeetingTimer, syncMeetingTimer } from '../features/meeting-timer/index.ts';
-import { resetModeration, setModeration } from '../features/moderation/index.ts';
+import { notifyPermsChanged, resetModeration, setModeration } from '../features/moderation/index.ts';
 import { resetMutedHint, syncMutedHint } from '../features/controls/index.ts';
 import { resetStats, setStatsReconnecting } from '../features/stats/index.ts';
 import { resetNotes } from '../features/notes/index.ts';
@@ -170,7 +171,10 @@ register('tiles', {
 });
 register('whiteboard', { onParticipantLeft: (p) => onWhiteboardParticipantLeft(p.identity) });
 register('people', {
-    onParticipantLeft: () => refreshPeople(),
+    onParticipantLeft: () => {
+        refreshPeople();
+        syncPermissionRequests();
+    },
     onSpeakersChanged: (speakers) => setPeopleSpeaking(speakers),
 });
 register('participant count', { onParticipantJoined: () => updateCount(), onParticipantLeft: () => updateCount() });
@@ -195,6 +199,8 @@ register('attendee', {
 });
 register('role views', {
     onParticipantAttributesChanged: (changed, p, room) => {
+        if (PERMS_ATTRIBUTE in changed && p.isLocal) notifyPermsChanged(changed[PERMS_ATTRIBUTE]);
+        if (PERMS_ATTRIBUTE in changed || ROLE_ATTRIBUTE in changed) syncPermissionRequests();
         if (!(ROLE_ATTRIBUTE in changed)) return;
         // Your role decides which host controls the other tiles show.
         if (p.isLocal) remotePeople(room).forEach(syncParticipant);

@@ -28,7 +28,9 @@ function update() {
     applyTheme();
     // The button is named after the theme it switches to.
     const key = currentTheme() === 'light' ? 'common:theme.toDark' : 'common:theme.toLight';
-    for (const btn of [els.lobbyTheme, els.roomTheme]) setI18n(btn, `[title]${key};[aria-label]${key}`);
+    for (const btn of [els.authGateTheme, els.lobbyTheme, els.roomTheme]) {
+        setI18n(btn, `[title]${key};[aria-label]${key}`);
+    }
     themeChanged.emit();
 }
 
@@ -38,6 +40,7 @@ function toggleTheme() {
 }
 
 export function initTheme() {
+    els.authGateTheme.addEventListener('click', toggleTheme);
     els.lobbyTheme.addEventListener('click', toggleTheme);
     els.roomTheme.addEventListener('click', toggleTheme);
     update();

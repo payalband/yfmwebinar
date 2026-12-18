@@ -202,6 +202,15 @@ export function outlookCalendarUrl(meeting: CalendarMeeting, { description = '' 
     return `https://outlook.live.com/calendar/0/deeplink/compose?${params}`;
 }
 
+// "Monday, November 23, 2026 at 6:45 PM" in the meeting's time zone.
+export function formatStartTime(start: number, timeZone: string, locale = 'en'): string {
+    return new Intl.DateTimeFormat(locale, {
+        dateStyle: 'full',
+        timeStyle: 'short',
+        timeZone,
+    }).format(start);
+}
+
 // "Monday, November 23, 2026, 6:45 – 7:45 PM" in the meeting's time zone.
 export function formatMeetingTime(meeting: CalendarMeeting, locale = 'en'): string {
     const format = new Intl.DateTimeFormat(locale, {

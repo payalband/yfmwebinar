@@ -5,6 +5,7 @@ node_modules/
 .DS_Store
 coverage/
 recordings/
+data/
 playwright-report/
 test-results/
 agent/.venv/

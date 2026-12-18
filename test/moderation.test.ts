@@ -2,8 +2,9 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TrackSource } from 'livekit-server-sdk';
+import { PERMS_ATTRIBUTE } from '../shared/constants.ts';
 import { canChat, moderationOf } from '../shared/room-meta.ts';
-import { config, fakeRoomService, roomMeta, startServer } from './helpers.ts';
+import { authConfig, config, fakeRoomService, participantOf, roomMeta, startServer } from './helpers.ts';
 import type { FakeRoomService, TestServer } from './helpers.ts';
 
 let svc: FakeRoomService;
@@ -41,6 +42,8 @@ test('moderation settings are stored in the room and only moderators change them
     assert.deepEqual((await res.json()).moderation, {
         joinMuted: true,
         joinCameraOff: false,
+        micHostsOnly: false,
+        cameraHostsOnly: false,
         screenShareHostsOnly: false,
         chatOff: false,
         privateChatOff: false,
@@ -118,4 +121,84 @@ test('chat rules: hosts and co-hosts always write, others as the settings allow'
     assert.ok(!canChat(noChat, '', 'host'));
     assert.ok(canChat(noChat, 'cohost', everyone));
     assert.ok(canChat(noChat, 'host', ''));
+});
+
+test('hosts and co-hosts grant and revoke mic, camera, and screen permissions individually and room-wide', async () => {
+    const room = 'perms-room';
+    const host = await (
+        await postToken({
+            name: 'Host',
+            room,
+            moderation: { micHostsOnly: true, cameraHostsOnly: true, screenShareHostsOnly: true },
+        })
+    ).json();
+    const guest = await (await postToken({ name: 'Guest', room })).json();
+    const cohost = await (await postToken({ name: 'Co', room })).json();
+    svc.connect(host);
+    svc.connect(guest);
+    svc.connect(cohost);
+    await hostPost('cohost', host.token, { identity: cohost.identity, enabled: true });
+
+    // Guest joins with canPublish: false when all three are hosts-only; host & co-host keep publishing.
+    const guestClaims = JSON.parse(Buffer.from(guest.token.split('.')[1], 'base64url').toString());
+    assert.equal(guestClaims.video.canPublish, false);
+    assert.equal((await hostPost('permissions', guest.token, { identity: cohost.identity, mic: true })).status, 403);
+    assert.equal((await hostPost('permissions', host.token, { identity: guest.identity })).status, 400);
+
+    // Co-host grants mic only, then host adds camera, then co-host grants screen, then revokes mic.
+    let res = await hostPost('permissions', cohost.token, { identity: guest.identity, mic: true });
+    assert.deepEqual(await res.json(), { ok: true, mic: true, camera: false, screen: false });
+    assert.equal(participantOf(svc, room, guest.identity).attributes[PERMS_ATTRIBUTE], 'm');
+    assert.equal(participantOf(svc, room, guest.identity).permission?.canPublish, true);
+    assert.deepEqual(participantOf(svc, room, guest.identity).permission?.canPublishSources, [TrackSource.MICROPHONE]);
+
+    res = await hostPost('permissions', host.token, { identity: guest.identity, camera: true });
+    assert.deepEqual(await res.json(), { ok: true, mic: true, camera: true, screen: false });
+    assert.equal(participantOf(svc, room, guest.identity).attributes[PERMS_ATTRIBUTE], 'mc');
+    assert.deepEqual(participantOf(svc, room, guest.identity).permission?.canPublishSources, [
+        TrackSource.CAMERA,
+        TrackSource.MICROPHONE,
+    ]);
+
+    res = await hostPost('permissions', cohost.token, { identity: guest.identity, screen: true, mic: false });
+    assert.deepEqual(await res.json(), { ok: true, mic: false, camera: true, screen: true });
+    assert.equal(participantOf(svc, room, guest.identity).attributes[PERMS_ATTRIBUTE], 'cs');
+    assert.deepEqual(participantOf(svc, room, guest.identity).permission?.canPublishSources, [
+        TrackSource.CAMERA,
+        TrackSource.SCREEN_SHARE,
+        TrackSource.SCREEN_SHARE_AUDIO,
+    ]);
+
+    // Revoking camera and screen brings canPublish back to false.
+    await hostPost('permissions', host.token, { identity: guest.identity, camera: false, screen: false });
+    assert.equal(participantOf(svc, room, guest.identity).permission?.canPublish, false);
+    assert.equal(participantOf(svc, room, guest.identity).attributes[PERMS_ATTRIBUTE], undefined);
+});
+
+test('with host sign-in enabled, new meetings restrict guest mic, camera, and screen by default', async () => {
+    const authSvc = fakeRoomService();
+    const authServer = await startServer(authConfig(), { roomService: authSvc });
+    try {
+        const login = await authServer.request('POST', '/api/auth/login', {
+            username: 'alice',
+            password: 'wonderland',
+        });
+        const cookie = login.headers.get('set-cookie')?.split(';')[0];
+        const room = 'auth-locked-media';
+        const host = await (await authServer.request('POST', '/api/token', { name: 'Admin', room }, { cookie })).json();
+        authSvc.connect(host);
+        const guest = await (await authServer.request('POST', '/api/token', { name: 'Guest', room })).json();
+
+        assert.deepEqual(roomMeta(authSvc, room).mod, {
+            micHostsOnly: true,
+            cameraHostsOnly: true,
+            screenShareHostsOnly: true,
+        });
+        const hostClaims = JSON.parse(Buffer.from(host.token.split('.')[1], 'base64url').toString());
+        const guestClaims = JSON.parse(Buffer.from(guest.token.split('.')[1], 'base64url').toString());
+        assert.equal(hostClaims.video.canPublish, true);
+        assert.equal(guestClaims.video.canPublish, false);
+    } finally {
+        await authServer.close();
+    }
 });

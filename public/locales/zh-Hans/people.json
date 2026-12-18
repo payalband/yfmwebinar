@@ -21,7 +21,13 @@
     "makeCohost": "设为联席主持人",
     "removeCohost": "取消联席主持人",
     "makeHost": "设为主持人",
-    "remove": "移出会议"
+    "remove": "移出会议",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "已举手",
@@ -113,7 +119,11 @@
     "annotate": "在共享屏幕上绘制",
     "annotateText": "指针和手绘，几秒后消失",
     "whiteboard": "在白板上绘制",
-    "whiteboardText": "关闭后只能查看"
+    "whiteboardText": "关闭后只能查看",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "等待入会",
@@ -141,5 +151,16 @@
     "deny": "拒绝",
     "admit": "准许",
     "admitAll": "全部准许"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

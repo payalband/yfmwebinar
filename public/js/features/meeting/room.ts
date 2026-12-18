@@ -2,7 +2,7 @@
 // The connection to the meeting: joining, publishing your camera and microphone, leaving and cleaning up. LiveKit's
 // events become the meeting's hooks (infrastructure/livekit/room-events.ts); app/meeting-features.ts says which feature does what
 // with them, and in which order.
-import { canShareScreen } from '../../../../shared/room-meta.ts';
+import { localEffectiveMedia } from '../moderation/index.ts';
 import {
     CAMERA_RESOLUTION,
     DisconnectReason,
@@ -145,13 +145,18 @@ async function publishInitialMedia(room: Room): Promise<void> {
         toast(t('room:webinar.joinedAsAttendee'), 'info', 8000);
         return;
     }
+    const perms = localEffectiveMedia();
     const { joinMuted, joinCameraOff } = state.isModerator ? {} : state.moderation;
-    const camOn = state.camOn && !joinCameraOff;
-    const micOn = state.micOn && !joinMuted;
-    const turnedOff = [state.micOn && !micOn && 'Muted', state.camOn && !camOn && 'CameraOff'].filter(
-        (part): part is string => Boolean(part),
-    );
+    const camOn = state.camOn && !joinCameraOff && perms.camera;
+    const micOn = state.micOn && !joinMuted && perms.mic;
+    const turnedOff = [
+        state.micOn && !micOn && perms.mic && 'Muted',
+        state.camOn && !camOn && perms.camera && 'CameraOff',
+    ].filter((part): part is string => Boolean(part));
     if (turnedOff.length) toast(t(`room:moderation.joined${turnedOff.join('')}`), 'info', 6000);
+    else if ((state.micOn && !perms.mic) || (state.camOn && !perms.camera)) {
+        toast(t('room:moderation.mediaHostsOnly'), 'info', 6000);
+    }
     if (camOn) {
         try {
             // Reuse the lobby preview track so the camera doesn't restart.
@@ -178,7 +183,7 @@ async function publishInitialMedia(room: Room): Promise<void> {
 async function publishLobbyScreen(room: Room): Promise<void> {
     const tracks = takeLobbyScreen();
     if (!tracks.length) return;
-    if (!canShareScreen(state.moderation, state.role)) {
+    if (!localEffectiveMedia().screen) {
         tracks.forEach((track: LocalTrack) => track.stop());
         toast(t('room:moderation.screenShareHostsOnly'), 'info', 6000);
         return;

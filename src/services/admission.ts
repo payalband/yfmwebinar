@@ -3,8 +3,8 @@
 // participants in it. room-access.ts does the I/O (LiveKit, the room's metadata store) around them.
 import { ROLE_ATTRIBUTE, ROLES } from '../../shared/constants.ts';
 import {
-    canShareScreen,
     clientRecordingOf,
+    effectiveMedia,
     isE2eeOn,
     isWaitingRoomOn,
     isWebinarOn,
@@ -15,7 +15,7 @@ import {
 } from '../../shared/room-meta.ts';
 import { hashHostKey, nameKey } from './rooms.ts';
 import { isServiceParticipant } from './livekit/gateway.ts';
-import type { RoomMeta } from '../../shared/room-meta.ts';
+import type { MediaPerms, RoomMeta } from '../../shared/room-meta.ts';
 import type { ParticipantInfo, Room } from './livekit/sdk.ts';
 
 // A participant as LiveKit lists it, as far as the rules are concerned.
@@ -23,7 +23,7 @@ export type ParticipantLike = Pick<ParticipantInfo, 'identity' | 'name' | 'attri
 
 // How someone may join a running meeting as a guest (see guestEntry).
 export interface GuestEntry {
-    shareScreen: boolean;
+    media: MediaPerms;
     waiting?: true;
     attendee?: true;
 }
@@ -79,7 +79,7 @@ export function guestEntry(meta: RoomMeta, { trusted }: { trusted: boolean }): G
     const waiting = isWaitingRoomOn(meta) && !trusted;
     const attendee = isWebinarOn(meta) && !trusted;
     return {
-        shareScreen: canShareScreen(moderationOf(meta), ''),
+        media: effectiveMedia(moderationOf(meta), ''),
         ...(waiting ? { waiting: true as const } : {}),
         ...(attendee ? { attendee: true as const } : {}),
     };

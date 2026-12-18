@@ -8,6 +8,7 @@ import { parseHostUsers } from '../src/config.ts';
 import { hashHostKey } from '../src/services/rooms.ts';
 import { HASHED_PASSWORD_RE } from '../src/services/host-auth.ts';
 import { createAllowlist, pictureFromClaims, safeReturnTo, userFromClaims } from '../src/services/oidc.ts';
+import { loadConfig } from '../src/config/load.ts';
 import { authConfig, config, fakeRoomService, roomMeta, roomOf, startServer } from './helpers.ts';
 import type { Config } from '../src/config/load.ts';
 import type { FakeRoomService, TestServer } from './helpers.ts';
@@ -49,6 +50,38 @@ test('host sign-in is disabled unless HOST_USERS is set', async () => {
         body: JSON.stringify({ username: 'alice', password: 'wonderland' }),
     });
     assert.equal(login.status, 404);
+});
+
+test('default host sign-in allows only admin with YFM@2026 and rejects other users', async () => {
+    const defaultAuthConfig = loadConfig(
+        {
+            LIVEKIT_URL: config.livekit.url,
+            LIVEKIT_API_KEY: config.livekit.apiKey,
+            LIVEKIT_API_SECRET: config.livekit.apiSecret,
+        },
+        { rootDir: config.rootDir, version: 'test' },
+    );
+    const defaultServer = await startServer(defaultAuthConfig, { roomService: svc });
+    try {
+        for (const creds of [
+            { username: 'other', password: 'YFM@2026' },
+            { username: 'admin', password: 'wrong' },
+            { username: 'alice', password: 'wonderland' },
+        ]) {
+            const bad = await defaultServer.request('POST', '/api/auth/login', creds);
+            assert.equal(bad.status, 401);
+            assert.equal(bad.headers.get('set-cookie'), null);
+        }
+        const ok = await defaultServer.request('POST', '/api/auth/login', {
+            username: 'admin',
+            password: 'YFM@2026',
+        });
+        assert.equal(ok.status, 200);
+        assert.deepEqual(await ok.json(), { user: 'admin' });
+        assert.ok(sessionFrom(ok));
+    } finally {
+        await defaultServer.close();
+    }
 });
 
 test('host sign-in issues a signed session cookie', async () => {

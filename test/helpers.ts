@@ -120,6 +120,8 @@ export const config: Config = {
             WHITEBOARD_ENABLED: 'false',
             FEEDBACK_ENABLED: 'false',
             OG_ENABLED: 'false',
+            HOST_USERS: '',
+            SCHEDULED_MEETINGS_FILE: '',
         },
         { rootDir, version: 'test' },
     ),

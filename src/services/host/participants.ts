@@ -1,19 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { HAND_ATTRIBUTE, HOST_MESSAGES, ROLES, isModerator } from '../../../shared/constants.ts';
+import { HAND_ATTRIBUTE, HOST_MESSAGES, PERMS_ATTRIBUTE, ROLES, isModerator } from '../../../shared/constants.ts';
+import { effectiveMedia, formatMediaPerms, parseMediaPerms } from '../../../shared/room-meta.ts';
+import type { MediaPerms } from '../../../shared/room-meta.ts';
 import { HttpError } from '../../errors.ts';
 import { isServiceParticipant } from '../livekit/gateway.ts';
-import { forEachPresent, notifier, roleOf } from './helpers.ts';
+import { forEachPresent, isAttendee, notifier, roleOf } from './helpers.ts';
 import type { PlainHostMessageType } from './helpers.ts';
 import type { RoomGateway } from '../livekit/gateway.ts';
 import type { RoomAccess } from '../room-access.ts';
+import type { RoomSettings } from '../room-settings.ts';
 
 // Microphones, cameras and hands of the people in a meeting, and removing them from it.
 export function createParticipantControls({
     gateway,
     roomAccess,
+    roomSettings,
 }: {
     gateway: RoomGateway;
     roomAccess: Pick<RoomAccess, 'currentRole'>;
+    roomSettings: Pick<RoomSettings, 'getModeration'>;
 }) {
     const notify = notifier(gateway);
     const notifyAll = (room: string, identities: string[], type: PlainHostMessageType) =>
@@ -74,7 +79,28 @@ export function createParticipantControls({
         return forEachPresent(targets, (identity) => gateway.removeParticipant(room, identity));
     }
 
-    return { mute, turnOffCamera, muteAll, turnOffAllCameras, lowerHand, remove, removeEveryone };
+    // Updates individual participant media permissions (`perms` attribute) and syncs LiveKit publish grants.
+    async function setPermissions(room: string, identity: string, changes: Partial<MediaPerms>): Promise<MediaPerms> {
+        const participant = await gateway.getParticipant(room, identity);
+        if (isModerator(roleOf(participant))) return { mic: true, camera: true, screen: true };
+        const current = parseMediaPerms(participant.attributes?.[PERMS_ATTRIBUTE]);
+        const next: MediaPerms = {
+            mic: changes.mic ?? current.mic,
+            camera: changes.camera ?? current.camera,
+            screen: changes.screen ?? current.screen,
+        };
+        const attrs = { [PERMS_ATTRIBUTE]: formatMediaPerms(next) };
+        if (isAttendee(participant)) {
+            await gateway.setParticipantAttributes(room, identity, attrs);
+            return next;
+        }
+        const settings = await roomSettings.getModeration(room);
+        const media = effectiveMedia(settings, roleOf(participant), next);
+        await gateway.setMediaPermissions(room, identity, media, attrs);
+        return next;
+    }
+
+    return { mute, turnOffCamera, muteAll, turnOffAllCameras, lowerHand, setPermissions, remove, removeEveryone };
 }
 
 export type ParticipantControls = ReturnType<typeof createParticipantControls>;

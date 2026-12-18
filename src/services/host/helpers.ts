@@ -2,7 +2,7 @@
 // What the host services (this folder) share. Each service covers one area of what hosts and co-hosts do in a
 // meeting; routes/host/ checks who may.
 import { ATTENDEE_ATTRIBUTE, HOST_TOPIC, ROLE_ATTRIBUTE } from '../../../shared/constants.ts';
-import { canShareScreen } from '../../../shared/room-meta.ts';
+import { effectiveMedia, parseMediaPerms } from '../../../shared/room-meta.ts';
 import { isNotFound } from '../../errors.ts';
 import type { HostMessageType } from '../../../shared/constants.ts';
 import type { HostMessage } from '../../../shared/protocol.ts';
@@ -57,16 +57,17 @@ export const notifier =
     };
 
 // While only hosts and co-hosts may share their screen, someone whose role changed gets (or loses) the right.
-export const screenShareSync =
+// Syncs a participant's LiveKit media publish permissions to the room's moderation settings, role, and individual grants.
+export const mediaSync =
     ({
         gateway,
         roomSettings,
     }: {
-        gateway: Pick<RoomGateway, 'setScreenShareAllowed'>;
+        gateway: Pick<RoomGateway, 'setMediaPermissions'>;
         roomSettings: Pick<RoomSettings, 'getModeration'>;
     }) =>
-    async (room: string, identity: string, role: string): Promise<void> => {
+    async (room: string, identity: string, role: string, permsRaw?: string): Promise<void> => {
         const settings = await roomSettings.getModeration(room);
-        if (!settings.screenShareHostsOnly) return;
-        await gateway.setScreenShareAllowed(room, identity, canShareScreen(settings, role)).catch(ignoreNotFound);
+        const media = effectiveMedia(settings, role, parseMediaPerms(permsRaw));
+        await gateway.setMediaPermissions(room, identity, media).catch(ignoreNotFound);
     };

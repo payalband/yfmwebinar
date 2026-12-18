@@ -21,7 +21,13 @@
     "makeCohost": "Make co-host",
     "removeCohost": "Remove co-host",
     "makeHost": "Make host",
-    "remove": "Remove from meeting"
+    "remove": "Remove from meeting",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "Hand raised",
@@ -117,7 +123,11 @@
     "annotate": "Draw on shared screens",
     "annotateText": "Pointer and freehand, gone after a few seconds",
     "whiteboard": "Draw on the whiteboard",
-    "whiteboardText": "When off, they can only look at it"
+    "whiteboardText": "When off, they can only look at it",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "Waiting to join",
@@ -148,5 +158,16 @@
     "deny": "Deny",
     "admit": "Admit",
     "admitAll": "Admit all"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

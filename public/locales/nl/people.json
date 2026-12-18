@@ -21,7 +21,13 @@
     "makeCohost": "Co-host maken",
     "removeCohost": "Co-host intrekken",
     "makeHost": "Host maken",
-    "remove": "Uit vergadering verwijderen"
+    "remove": "Uit vergadering verwijderen",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "Hand opgestoken",
@@ -117,7 +123,11 @@
     "annotate": "Tekenen op gedeelde schermen",
     "annotateText": "Aanwijzer en vrij tekenen, verdwijnt na een paar seconden",
     "whiteboard": "Tekenen op het whiteboard",
-    "whiteboardText": "Als dit uit staat, kunnen ze alleen kijken"
+    "whiteboardText": "Als dit uit staat, kunnen ze alleen kijken",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "Wachten op toegang",
@@ -148,5 +158,16 @@
     "deny": "Weigeren",
     "admit": "Toelaten",
     "admitAll": "Iedereen toelaten"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

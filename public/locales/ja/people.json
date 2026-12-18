@@ -21,7 +21,13 @@
     "makeCohost": "共同ホストにする",
     "removeCohost": "共同ホストを解除",
     "makeHost": "ホストにする",
-    "remove": "会議から削除"
+    "remove": "会議から削除",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "挙手中",
@@ -113,7 +119,11 @@
     "annotate": "共有画面に描画",
     "annotateText": "ポインターと手書き。数秒後に消えます",
     "whiteboard": "ホワイトボードに描画",
-    "whiteboardText": "オフの場合は閲覧のみ"
+    "whiteboardText": "オフの場合は閲覧のみ",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "参加待ち",
@@ -141,5 +151,16 @@
     "deny": "拒否",
     "admit": "許可",
     "admitAll": "全員を許可"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

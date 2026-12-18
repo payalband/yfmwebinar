@@ -1,7 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import fs from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { AUTH_URL, OPEN_URL, boxOf, closeContexts, isPlaying, joinRoom, openLobby, uniqueRoom } from './helpers.ts';
+import {
+    AUTH_URL,
+    HOST_USER,
+    OPEN_URL,
+    boxOf,
+    closeContexts,
+    isPlaying,
+    joinRoom,
+    openLobby,
+    uniqueRoom,
+} from './helpers.ts';
 
 test.afterEach(closeContexts);
 
@@ -388,6 +398,10 @@ test('the lobby schedules a meeting for later without joining it', async ({ brow
 
 test('with host sign-in, scheduling for later needs no "first to join is host" reminder', async ({ browser }) => {
     const page = await openLobby(browser, AUTH_URL);
+    await page.fill('#auth-gate-username', HOST_USER.username);
+    await page.fill('#auth-gate-password', HOST_USER.password);
+    await page.click('#auth-gate-submit');
+    await expect(page.locator('#lobby')).toBeVisible();
     await page.fill('#room-input', uniqueRoom('auth'));
     await page.click('#schedule-open');
     await page.fill('#invite-cal-date', '2030-06-14');
@@ -405,8 +419,8 @@ test('Invite people fits on a phone', async ({ browser }) => {
     expect(box.x + box.width).toBeLessThanOrEqual(375);
     expect(box.y + box.height).toBeLessThanOrEqual(667);
     expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-    await host.locator('#invite-email-send').scrollIntoViewIfNeeded();
-    await expect(host.locator('#invite-email-send')).toBeInViewport();
+    await host.locator('#invite-cal-copy').scrollIntoViewIfNeeded();
+    await expect(host.locator('#invite-cal-copy')).toBeInViewport();
 });
 
 test('the host joining again from another tab under the same name is refused', async ({ browser }) => {

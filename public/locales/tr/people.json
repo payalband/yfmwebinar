@@ -21,7 +21,13 @@
     "makeCohost": "Ortak sahip yap",
     "removeCohost": "Ortak sahipliği kaldır",
     "makeHost": "Toplantı sahibi yap",
-    "remove": "Toplantıdan çıkar"
+    "remove": "Toplantıdan çıkar",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "El kaldırıldı",
@@ -117,7 +123,11 @@
     "annotate": "Paylaşılan ekranlara çizim yapmak",
     "annotateText": "İşaretçi ve serbest çizim, birkaç saniye sonra kaybolur",
     "whiteboard": "Beyaz tahtaya çizim yapmak",
-    "whiteboardText": "Kapatıldığında yalnızca bakabilirler"
+    "whiteboardText": "Kapatıldığında yalnızca bakabilirler",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "Katılmayı bekleyenler",
@@ -148,5 +158,16 @@
     "deny": "Reddet",
     "admit": "Kabul et",
     "admitAll": "Herkesi kabul et"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

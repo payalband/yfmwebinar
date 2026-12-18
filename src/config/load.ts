@@ -103,10 +103,13 @@ function oidcConfig(env: Env) {
     };
 }
 
+// Default host login when HOST_USERS is unset: only `admin` can sign in on the first page.
+const DEFAULT_HOST_USERS = 'admin:YFM@2026';
+
 // When HOST_USERS or OIDC_* is set, only signed-in hosts can start meetings; guests can still join running ones.
 function hostAuthConfig(env: Env) {
     return {
-        users: parseHostUsers(env.HOST_USERS),
+        users: parseHostUsers(env.HOST_USERS ?? DEFAULT_HOST_USERS),
         sessionHours: toInt(env.HOST_SESSION_HOURS, 12),
         // Signs host sessions and single sign-on state; LIVEKIT_API_SECRET when unset.
         sessionSecret: env.SESSION_SECRET || '',
@@ -230,6 +233,13 @@ export function loadConfig(env: Env, { rootDir, version }: { rootDir: string; ve
             maxMinutes: env.MAX_MEETING_MINUTES ? Number(env.MAX_MEETING_MINUTES) : 0,
         },
         hostAuth: hostAuthConfig(env),
+        // Scheduled meetings saved by the signed-in admin (data/scheduled-meetings.json by default; "" for memory-only).
+        scheduledMeetings: {
+            file:
+                env.SCHEDULED_MEETINGS_FILE === ''
+                    ? ''
+                    : path.resolve(rootDir, env.SCHEDULED_MEETINGS_FILE || 'data/scheduled-meetings.json'),
+        },
     };
 }
 

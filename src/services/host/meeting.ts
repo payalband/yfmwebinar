@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { isModerator } from '../../../shared/constants.ts';
+import { PERMS_ATTRIBUTE, isModerator } from '../../../shared/constants.ts';
+import { effectiveMedia, moderationOf, parseMediaPerms, storedModeration } from '../../../shared/room-meta.ts';
 import { HttpError } from '../../errors.ts';
 import { isServiceParticipant } from '../livekit/gateway.ts';
 import { ignoreNotFound, isAttendee, roleOf } from './helpers.ts';
@@ -33,16 +34,20 @@ export function createMeetingControls({
     // (except webinar attendees', who can't publish anything until they're brought on stage).
     async function moderate(room: string, changes: Partial<Record<ModerationKey, boolean>>) {
         const { previous, settings } = await roomSettings.setModeration(room, changes);
-        if (previous.screenShareHostsOnly !== settings.screenShareHostsOnly) {
+        const mediaChanged =
+            previous.micHostsOnly !== settings.micHostsOnly ||
+            previous.cameraHostsOnly !== settings.cameraHostsOnly ||
+            previous.screenShareHostsOnly !== settings.screenShareHostsOnly;
+        if (mediaChanged) {
             const people = (await gateway.listParticipants(room)).filter(
                 (p) => !isServiceParticipant(p) && !isModerator(roleOf(p)) && !isAttendee(p),
             );
+            const mod = moderationOf({ mod: storedModeration(settings) });
             await Promise.all(
-                people.map((p) =>
-                    gateway
-                        .setScreenShareAllowed(room, p.identity, !settings.screenShareHostsOnly)
-                        .catch(ignoreNotFound),
-                ),
+                people.map((p) => {
+                    const media = effectiveMedia(mod, '', parseMediaPerms(p.attributes?.[PERMS_ATTRIBUTE]));
+                    return gateway.setMediaPermissions(room, p.identity, media).catch(ignoreNotFound);
+                }),
             );
         }
         return settings;

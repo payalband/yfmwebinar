@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { ROLE_ATTRIBUTE, ROLES } from '../../../shared/constants.ts';
+import { PERMS_ATTRIBUTE, ROLE_ATTRIBUTE, ROLES } from '../../../shared/constants.ts';
 import { HttpError } from '../../errors.ts';
-import { ignoreNotFound, isAttendee, roleOf, screenShareSync } from './helpers.ts';
+import { ignoreNotFound, isAttendee, mediaSync, roleOf } from './helpers.ts';
 import type { RoomGateway } from '../livekit/gateway.ts';
 import type { RoomAccess } from '../room-access.ts';
 import type { RoomSettings } from '../room-settings.ts';
@@ -17,7 +17,7 @@ export function createRoleControls({
     roomAccess: Pick<RoomAccess, 'currentRole' | 'handOver' | 'rotateHostKey'>;
     roomSettings: Pick<RoomSettings, 'getModeration'>;
 }) {
-    const syncScreenShare = screenShareSync({ gateway, roomSettings });
+    const syncMedia = mediaSync({ gateway, roomSettings });
 
     async function setCohost(room: string, identity: string, enabled: boolean): Promise<void> {
         const participant = await gateway.getParticipant(room, identity);
@@ -25,7 +25,7 @@ export function createRoleControls({
         const role = enabled ? ROLES.COHOST : '';
         await gateway.setParticipantAttributes(room, identity, { [ROLE_ATTRIBUTE]: role });
         if (enabled && isAttendee(participant)) await gateway.setOnStage(room, identity, true);
-        else await syncScreenShare(room, identity, role);
+        else await syncMedia(room, identity, role, participant.attributes?.[PERMS_ATTRIBUTE]);
     }
 
     // Hands the host role over; the old host stays in the meeting as a regular participant, as does anyone
@@ -37,7 +37,7 @@ export function createRoleControls({
         await roomAccess.handOver(room, identity);
         await gateway.setParticipantAttributes(room, identity, { [ROLE_ATTRIBUTE]: ROLES.HOST });
         if (isAttendee(participant)) await gateway.setOnStage(room, identity, true);
-        else await syncScreenShare(room, identity, ROLES.HOST);
+        else await syncMedia(room, identity, ROLES.HOST, participant.attributes?.[PERMS_ATTRIBUTE]);
         const formerHosts = (await gateway.listParticipants(room)).filter(
             (p) => p.identity !== identity && roleOf(p) === ROLES.HOST,
         );
@@ -45,7 +45,7 @@ export function createRoleControls({
             formerHosts.map(async (p) => {
                 try {
                     await gateway.setParticipantAttributes(room, p.identity, { [ROLE_ATTRIBUTE]: '' });
-                    await syncScreenShare(room, p.identity, '');
+                    await syncMedia(room, p.identity, '', p.attributes?.[PERMS_ATTRIBUTE]);
                 } catch (err) {
                     ignoreNotFound(err);
                 }

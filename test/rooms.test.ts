@@ -50,11 +50,13 @@ test('admission rules: stale hosts, names, seats, guests and token age', () => {
     assert.equal(isRoomFull({ maxParticipants: 1 }, people), true);
 
     assert.deepEqual(guestEntry({ wr: true, web: true }, { trusted: false }), {
-        shareScreen: true,
+        media: { mic: true, camera: true, screen: true },
         waiting: true,
         attendee: true,
     });
-    assert.deepEqual(guestEntry({ wr: true, web: true }, { trusted: true }), { shareScreen: true });
+    assert.deepEqual(guestEntry({ wr: true, web: true }, { trusted: true }), {
+        media: { mic: true, camera: true, screen: true },
+    });
 
     assert.equal(isTokenForThisMeeting({ claimedAt: 10_000 }, 9), true);
     assert.equal(isTokenForThisMeeting({ claimedAt: 10_000 }, 8), false);

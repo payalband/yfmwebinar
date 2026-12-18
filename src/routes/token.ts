@@ -68,7 +68,7 @@ export function createTokenRouter({
             identity: access.identity,
             locked: access.locked,
             hostKey: access.hostKey,
-            shareScreen: access.shareScreen,
+            media: access.media,
             attendee: Boolean(access.attendee),
             e2ee: access.e2ee,
             picture: host?.picture,

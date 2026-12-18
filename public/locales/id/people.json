@@ -21,7 +21,13 @@
     "makeCohost": "Jadikan co-host",
     "removeCohost": "Hapus co-host",
     "makeHost": "Jadikan host",
-    "remove": "Keluarkan dari rapat"
+    "remove": "Keluarkan dari rapat",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "Tangan terangkat",
@@ -113,7 +119,11 @@
     "annotate": "Menggambar di layar yang dibagikan",
     "annotateText": "Penunjuk dan gambar bebas, hilang setelah beberapa detik",
     "whiteboard": "Menggambar di papan tulis",
-    "whiteboardText": "Jika nonaktif, mereka hanya dapat melihatnya"
+    "whiteboardText": "Jika nonaktif, mereka hanya dapat melihatnya",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "Menunggu untuk bergabung",
@@ -141,5 +151,16 @@
     "deny": "Tolak",
     "admit": "Izinkan",
     "admitAll": "Izinkan semua"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

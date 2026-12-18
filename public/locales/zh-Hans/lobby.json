@@ -119,5 +119,17 @@
       "latency": "到服务器的延迟较高，对话可能会有迟滞感。使用有线连接或更强的 Wi-Fi 会有帮助。",
       "loss": "部分数据在传输中丢失，音视频可能会断断续续。使用有线连接或更强的 Wi-Fi 会有帮助。"
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }

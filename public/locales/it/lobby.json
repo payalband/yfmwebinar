@@ -119,5 +119,17 @@
       "latency": "Il ritardo verso il server è alto, quindi le conversazioni potrebbero sembrare lente. Una connessione via cavo o un Wi-Fi più forte aiutano.",
       "loss": "Alcuni dati si perdono lungo il percorso, quindi audio e video potrebbero interrompersi. Una connessione via cavo o un Wi-Fi più forte aiutano."
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }

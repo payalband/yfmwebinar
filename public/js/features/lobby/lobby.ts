@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { ERROR_CODES, NAME_MAX, PASSWORD_MAX, ROOM_NAME_MAX, isValidRoomName } from '../../../../shared/constants.ts';
 import { cancelKnock, cancelKnockOnUnload, getRoomStatus, pollKnock, requestToken } from '../../infrastructure/api.ts';
-import { auth } from '../auth/index.ts';
+import { auth, onAuthChanged } from '../auth/index.ts';
 import { e2eeJoinProblem, e2eeKey } from '../e2ee/index.ts';
 import { els, hasHomePage, setPressed, showError } from '../../common/dom.ts';
 import { unlockEffectsAudio } from '../media/index.ts';
 import { setI18n, t } from '../../common/i18n.ts';
 import { openInvite } from '../invite/index.ts';
-import { initLobbyScreen } from '../media/index.ts';
+import { initLobbyScreen, stopPreview, stopPreviewMic } from '../media/index.ts';
 import { launchOptions } from './launch.ts';
+import { initScheduledMeetings, refreshScheduledMeetings } from './scheduled.ts';
 import { startPreview, startPreviewMic, switchPreviewCamera } from '../media/index.ts';
 import { cleanupRoom, connect } from '../meeting/index.ts';
 import { setState, state } from '../../core/state.ts';
@@ -135,9 +136,28 @@ function tokenRequest(name: string, room: string, password: string, e2ee: boolea
     };
 }
 
+const isGuestOnly = (): boolean => auth.enabled && !auth.user;
+
+// Only signed-in hosts/admins may create or schedule meetings; guests on an invite link can only join that room.
+function syncLobbyAccess(): void {
+    const guestOnly = isGuestOnly();
+    els.scheduleOpen.hidden = guestOnly;
+    els.randomRoom.hidden = guestOnly;
+    els.roomInput.readOnly = guestOnly;
+    els.lobbyE2eeRow.hidden = guestOnly;
+    if (guestOnly) {
+        const urlRoom = new URLSearchParams(location.search).get('room');
+        if (isValidRoomName(urlRoom)) els.roomInput.value = urlRoom;
+        if (!els.lobbySecurity.open) els.lobbySecurity.hidden = true;
+    } else {
+        els.lobbySecurity.hidden = false;
+    }
+}
+
 // Password and end-to-end encryption are folded away until you open them, or they matter: a link with an encryption
 // key, or a join they stopped.
 function showSecurityOptions() {
+    els.lobbySecurity.hidden = false;
     els.lobbySecurity.open = true;
 }
 
@@ -167,6 +187,8 @@ async function onJoin(e: SubmitEvent) {
     // Must run synchronously in the click, before any await.
     unlockEffectsAudio();
     storage.setName(name);
+    // Ignore anything autofilled while the optional security section is closed so rooms don't silently lock.
+    if (!els.lobbySecurity.open) els.passwordInput.value = '';
     const password = els.passwordInput.value;
     const key = e2eeKey();
 
@@ -210,6 +232,7 @@ async function onJoin(e: SubmitEvent) {
 
 // "Schedule for later": invite people to the room in the form without joining it now.
 function scheduleForLater() {
+    if (isGuestOnly()) return;
     showError(els.joinError, '');
     const room = els.roomInput.value.trim();
     if (!isValidRoomName(room)) {
@@ -218,7 +241,8 @@ function scheduleForLater() {
         return;
     }
     // A password typed here locks the room when its host starts it.
-    openInvite({ room, locked: () => Boolean(els.passwordInput.value) });
+    if (!els.lobbySecurity.open) els.passwordInput.value = '';
+    openInvite({ room, locked: () => Boolean(els.passwordInput.value), canSave: true });
 }
 
 // A site embedding the app may load it in an iframe it keeps hidden (e.g. a tab not opened yet): wait until the
@@ -235,20 +259,43 @@ function onScreen(): Promise<void> {
 }
 
 // Settles once the lobby's camera and microphone previews have started (or couldn't), with the page on screen.
-let previewsStarted: Promise<unknown> = Promise.resolve();
+let previewsStarted: Promise<unknown> | null = null;
+let pendingAutoJoin = false;
 
-// Joins as the Join button would, for a link's join=1 and the Embed API, unless already joining, waiting to be let in
-// or in the meeting. It waits for the previews, so the browser asks for the camera and microphone first and the
-// meeting takes over the camera already running.
+// Joins as the Join button would, for a link's join=1 and the Embed API, unless the lobby isn't open, already
+// joining, waiting to be let in or in the meeting. It waits for the previews, so the browser asks for the camera and
+// microphone first and the meeting takes over the camera already running.
 export async function requestJoin(): Promise<void> {
-    await previewsStarted;
-    if (state.room || waiting || els.joinBtn.disabled) return;
+    await (previewsStarted ?? Promise.resolve());
+    if (els.lobby.hidden || state.room || waiting || els.joinBtn.disabled) return;
     els.joinForm.requestSubmit();
 }
 
 function toggleMediaPref(pref: 'micOn' | 'camOn') {
     setState({ [pref]: !state[pref] });
     storage.setMediaPrefs(state);
+}
+
+// Reveals the lobby and starts camera/mic previews only once the user is allowed past any first-page login gate.
+export function enterLobby(): void {
+    syncLobbyAccess();
+    if (!els.lobbySecurity.open) els.passwordInput.value = '';
+    void refreshScheduledMeetings();
+    els.lobby.hidden = false;
+    (els.nameInput.value ? els.joinBtn : els.nameInput).focus();
+    previewsStarted = previewsStarted
+        ? Promise.allSettled([startPreview(), startPreviewMic()])
+        : onScreen().then(() => Promise.allSettled([startPreview(), startPreviewMic()]));
+    if (pendingAutoJoin) {
+        pendingAutoJoin = false;
+        void requestJoin();
+    }
+}
+
+export function leaveLobby(): void {
+    els.lobby.hidden = true;
+    stopPreview();
+    stopPreviewMic();
 }
 
 export function initLobby(): void {
@@ -271,6 +318,7 @@ export function initLobby(): void {
     els.nameInput.value = launch.name ?? storage.getName();
     if (launch.micOn !== undefined) setState({ micOn: launch.micOn });
     if (launch.camOn !== undefined) setState({ camOn: launch.camOn });
+    pendingAutoJoin = launch.join;
 
     els.randomRoom.addEventListener('click', () => {
         els.roomInput.value = randomRoom();
@@ -288,12 +336,25 @@ export function initLobby(): void {
     initLobbyScreen();
     els.joinForm.addEventListener('submit', fireAndForget(onJoin));
     els.scheduleOpen.addEventListener('click', scheduleForLater);
-    if (e2eeKey()) showSecurityOptions();
-    window.addEventListener('hashchange', () => {
-        if (e2eeKey()) showSecurityOptions();
+    initScheduledMeetings({
+        onStart: (room) => {
+            if (isGuestOnly()) return;
+            if (!els.lobbySecurity.open) els.passwordInput.value = '';
+            els.roomInput.value = room;
+            if (!els.nameInput.value.trim()) els.nameInput.value = auth.user || 'Admin';
+            showError(els.joinError, '');
+            els.joinForm.requestSubmit();
+        },
     });
-
-    (els.nameInput.value ? els.joinBtn : els.nameInput).focus();
-    previewsStarted = onScreen().then(() => Promise.allSettled([startPreview(), startPreviewMic()]));
-    if (launch.join) void requestJoin();
+    onAuthChanged(() => {
+        if (isGuestOnly()) {
+            els.lobbySecurity.open = false;
+            els.passwordInput.value = '';
+        }
+        syncLobbyAccess();
+    });
+    if (e2eeKey() && !isGuestOnly()) showSecurityOptions();
+    window.addEventListener('hashchange', () => {
+        if (e2eeKey() && !isGuestOnly()) showSecurityOptions();
+    });
 }

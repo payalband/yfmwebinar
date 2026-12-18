@@ -1,6 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { canShareScreen } from '../../../../shared/room-meta.ts';
-import { canSwitchCamera, pauseCameraEffect, resumeCameraEffect, switchCamera, watchCameras } from '../media/index.ts';
 import { els, setPressed, targetElement } from '../../common/dom.ts';
 import { isHandRaised, setHandRaised, toggleHand } from '../hand/index.ts';
 import { locale, onLanguageChanged, setI18n, t } from '../../common/i18n.ts';
@@ -14,7 +12,7 @@ import {
     setScreenShare,
 } from '../../infrastructure/livekit/index.ts';
 import type { Room } from '../../infrastructure/livekit/index.ts';
-import { onModerationChanged } from '../moderation/index.ts';
+import { localEffectiveMedia, onModerationChanged, requestMediaPermission } from '../moderation/index.ts';
 import { initMutedHint, syncMutedHint } from './muted-hint.ts';
 import { initPushToTalk } from './push-to-talk.ts';
 import { setState, state } from '../../core/state.ts';
@@ -23,21 +21,35 @@ import { syncParticipant } from '../tiles/index.ts';
 import { toast } from '../../common/ui/toast.ts';
 import { fireAndForget, formatTime, guarded, mediaErrorMessage } from '../../common/utils.ts';
 import { closeOnClickOutside, closeOnEscape } from '../../common/ui/menu.ts';
-import { SCREEN_SHARE_OPTIONS, fileShareSupported, screenShareFailed, shareVideoFile } from '../media/index.ts';
+import {
+    SCREEN_SHARE_OPTIONS,
+    canSwitchCamera,
+    fileShareSupported,
+    pauseCameraEffect,
+    resumeCameraEffect,
+    screenShareFailed,
+    shareVideoFile,
+    switchCamera,
+    watchCameras,
+} from '../media/index.ts';
 
-// While the host lets only hosts share their screen, the button stays focusable and says why it doesn't work.
-export function updateScreenButton() {
-    const allowed = canShareScreen(state.moderation, state.role);
-    for (const btn of [els.btnScreen, els.btnShareFile]) {
-        if (allowed) btn.removeAttribute('aria-disabled');
-        else btn.setAttribute('aria-disabled', 'true');
-    }
-    setI18n(els.btnScreen, `[data-tooltip]room:controls.${allowed ? 'screen' : 'screenHostsOnly'}`);
-    setI18n(els.btnShareFile, `[data-tooltip]room:controls.${allowed ? 'shareFile' : 'screenHostsOnly'}`);
+// While the host restricts mic, camera, or screen share, the buttons stay focusable and explain why.
+function setControlEnabled(btn: HTMLElement, allowed: boolean, enabledTooltip: string, disabledTooltip: string) {
+    if (allowed) btn.removeAttribute('aria-disabled');
+    else btn.setAttribute('aria-disabled', 'true');
+    setI18n(btn, `[data-tooltip]room:${allowed ? enabledTooltip : disabledTooltip}`);
+}
+
+export function updateMediaButtons() {
+    const perms = localEffectiveMedia();
+    setControlEnabled(els.btnMic, perms.mic, 'controls.micTooltip', 'moderation.micHostsOnly');
+    setControlEnabled(els.btnCam, perms.camera, 'controls.cameraTooltip', 'moderation.cameraHostsOnly');
+    setControlEnabled(els.btnScreen, perms.screen, 'controls.screen', 'controls.screenHostsOnly');
+    setControlEnabled(els.btnShareFile, perms.screen, 'controls.shareFile', 'controls.screenHostsOnly');
 }
 
 export function updateControls() {
-    updateScreenButton();
+    updateMediaButtons();
     const room = state.room;
     if (!room) return;
     setPressed(els.btnMic, isMicrophoneOn(room));
@@ -47,6 +59,21 @@ export function updateControls() {
     else els.btnSwitchCam.setAttribute('aria-disabled', 'true');
     setPressed(els.btnScreen, isScreenSharing(room), 'active');
     syncMutedHint();
+}
+
+async function enforceMediaPermissions() {
+    const room = state.room;
+    if (room && !state.attendee) {
+        const perms = localEffectiveMedia();
+        if (!perms.mic && isMicrophoneOn(room)) await setMicrophone(room, false).catch(() => {});
+        if (!perms.camera && isCameraOn(room)) {
+            await pauseCameraEffect(localCameraTrack(room)).catch(() => {});
+            await setCamera(room, false).catch(() => {});
+        }
+        if (!perms.screen && isScreenSharing(room)) await setScreenShare(room, false).catch(() => {});
+        syncParticipant(room.localParticipant);
+    }
+    updateControls();
 }
 
 function savePrefs(room: Room) {
@@ -73,8 +100,12 @@ function toggleLocalMedia(key: string, toggle: (room: Room) => Promise<unknown>,
     });
 }
 
-const toggleMic = () =>
-    toggleLocalMedia(
+const toggleMic = () => {
+    if (state.room && !state.attendee && !isMicrophoneOn(state.room) && !localEffectiveMedia().mic) {
+        void requestMediaPermission('mic');
+        return undefined;
+    }
+    return toggleLocalMedia(
         'mic',
         async (room) => {
             await setMicrophone(room, !isMicrophoneOn(room));
@@ -84,9 +115,14 @@ const toggleMic = () =>
         },
         (err) => toast(mediaErrorMessage(err, 'microphone', t), 'error'),
     );
+};
 
-const toggleCam = () =>
-    toggleLocalMedia(
+const toggleCam = () => {
+    if (state.room && !state.attendee && !isCameraOn(state.room) && !localEffectiveMedia().camera) {
+        void requestMediaPermission('camera');
+        return undefined;
+    }
+    return toggleLocalMedia(
         'cam',
         async (room) => {
             const on = !isCameraOn(room);
@@ -99,6 +135,7 @@ const toggleCam = () =>
         },
         (err) => toast(mediaErrorMessage(err, 'camera', t), 'error'),
     );
+};
 
 // In the meeting, turn yours on or off as the buttons would (for the Embed API), if it isn't already.
 export function setMicrophoneOn(on: boolean) {
@@ -127,13 +164,17 @@ const switchCam = () =>
 
 // Whether the host lets only hosts share (and says so). Attendees are told why by toggleLocalMedia.
 function screenShareBlocked(): boolean {
-    if (state.attendee || canShareScreen(state.moderation, state.role)) return false;
-    toast(t('room:moderation.screenShareHostsOnly'));
+    if (state.attendee || localEffectiveMedia().screen) return false;
+    void requestMediaPermission('screen');
     return true;
 }
 
 function toggleScreen() {
     if (!isScreenSharing(state.room) && screenShareBlocked()) return undefined;
+    if (!isScreenSharing(state.room) && !navigator.mediaDevices?.getDisplayMedia) {
+        toast(t('room:moderation.screenShareUnsupported'));
+        return undefined;
+    }
     return toggleLocalMedia(
         'screen',
         (room) => setScreenShare(room, !isScreenSharing(room), SCREEN_SHARE_OPTIONS),
@@ -185,8 +226,8 @@ function initMoreMenu() {
 const COMPACT_QUERY = '(max-width: 720px)';
 
 // On compact screens these leave the bar for the top of the More menu, in this order.
+// Screen share stays directly in the mobile control bar so users can find it without opening More.
 const OVERFLOW = () => [
-    els.btnScreen,
     els.btnReactions,
     els.btnHand,
     els.btnCaptions,
@@ -224,8 +265,7 @@ function initClock() {
 }
 
 export function initControls() {
-    if (!navigator.mediaDevices?.getDisplayMedia) els.btnScreen.hidden = true;
-    onModerationChanged(updateScreenButton);
+    onModerationChanged(() => void enforceMediaPermissions());
     els.btnMic.addEventListener('click', fireAndForget(toggleMic));
     els.btnCam.addEventListener('click', fireAndForget(toggleCam));
     els.btnSwitchCam.addEventListener('click', fireAndForget(switchCam));

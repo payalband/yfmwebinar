@@ -3,8 +3,12 @@
 // from here, never from its other files.
 export {
     initModeration,
+    localEffectiveMedia,
+    localMediaPerms,
+    notifyPermsChanged,
     onModerationChanged,
     openModerationDialog,
     resetModeration,
     setModeration,
 } from './moderation.ts';
+export { requestMediaPermission } from './requests.ts';

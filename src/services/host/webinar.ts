@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { isModerator } from '../../../shared/constants.ts';
-import { canShareScreen } from '../../../shared/room-meta.ts';
+import { PERMS_ATTRIBUTE, isModerator } from '../../../shared/constants.ts';
+import { effectiveMedia, parseMediaPerms } from '../../../shared/room-meta.ts';
 import { HttpError } from '../../errors.ts';
 import { isServiceParticipant } from '../livekit/gateway.ts';
-import { forEachPresent, isAttendee } from './helpers.ts';
+import { forEachPresent, isAttendee, roleOf } from './helpers.ts';
 import type { RoomGateway } from '../livekit/gateway.ts';
 import type { RoomAccess } from '../room-access.ts';
 import type { RoomSettings } from '../room-settings.ts';
@@ -21,8 +21,12 @@ export function createWebinarControls({
     // Brings attendees on stage, with screen sharing as the moderation settings allow participants. Returns how
     // many were brought on stage.
     async function bringOnStage(room: string, identities: string[]): Promise<number> {
-        const shareScreen = canShareScreen(await roomSettings.getModeration(room), '');
-        return forEachPresent(identities, (identity) => gateway.setOnStage(room, identity, true, { shareScreen }));
+        const settings = await roomSettings.getModeration(room);
+        return forEachPresent(identities, async (identity) => {
+            const p = await gateway.getParticipant(room, identity);
+            const media = effectiveMedia(settings, roleOf(p), parseMediaPerms(p.attributes?.[PERMS_ATTRIBUTE]));
+            await gateway.setOnStage(room, identity, true, { media });
+        });
     }
 
     // Turning it off brings every attendee on stage, like turning the waiting room off lets everyone in. Returns

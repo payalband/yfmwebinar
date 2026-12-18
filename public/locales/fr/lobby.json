@@ -119,5 +119,17 @@
       "latency": "Le délai jusqu'au serveur est élevé, les conversations peuvent donc sembler lentes. Une connexion filaire ou un Wi-Fi plus puissant aide.",
       "loss": "Une partie des données se perd en chemin, l'audio et la vidéo peuvent donc être hachés. Une connexion filaire ou un Wi-Fi plus puissant aide."
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }

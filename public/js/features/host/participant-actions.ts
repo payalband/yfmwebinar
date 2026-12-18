@@ -2,7 +2,7 @@
 // What hosts and co-hosts do to the people in the meeting: one person (mute, camera off, lower hand, spotlight,
 // remove, co-host, stage, make host) or everyone (mute all, stop all video, remove all). Each runs from a button,
 // disabled while it does.
-import type { SpotlightType } from '../../../../shared/room-meta.ts';
+import type { MediaPerms, SpotlightType } from '../../../../shared/room-meta.ts';
 import type { HostActionBody, HostActionName, HostActionResult } from '../../../../shared/api.ts';
 import { hostAction } from '../../infrastructure/api.ts';
 import type { RemoteParticipant } from '../../infrastructure/livekit/index.ts';
@@ -47,6 +47,14 @@ export function stopParticipantVideo(identity: string, btn: HTMLButtonElement): 
 
 export function lowerParticipantHand(identity: string, btn: HTMLButtonElement): Promise<void> {
     return runHostAction(btn, 'lower-hand', { identity }, () => {});
+}
+
+export function setParticipantPermissions(
+    identity: string,
+    perms: Partial<MediaPerms>,
+    btn: HTMLButtonElement,
+): Promise<void> {
+    return runHostAction(btn, 'permissions', { identity, ...perms }, () => {});
 }
 
 // Puts `identity`'s camera or screen share (`type`) in everyone's spotlight, or clears it (`identity` null).

@@ -21,7 +21,13 @@
     "makeCohost": "কো-হোস্ট করুন",
     "removeCohost": "কো-হোস্ট সরান",
     "makeHost": "হোস্ট করুন",
-    "remove": "মিটিং থেকে সরান"
+    "remove": "মিটিং থেকে সরান",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "হাত তোলা",
@@ -117,7 +123,11 @@
     "annotate": "শেয়ার করা স্ক্রিনে আঁকতে",
     "annotateText": "পয়েন্টার ও ফ্রিহ্যান্ড, কয়েক সেকেন্ড পরে মুছে যায়",
     "whiteboard": "হোয়াইটবোর্ডে আঁকতে",
-    "whiteboardText": "বন্ধ করলে তাঁরা শুধু দেখতে পারবেন"
+    "whiteboardText": "বন্ধ করলে তাঁরা শুধু দেখতে পারবেন",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "যোগ দেওয়ার অপেক্ষায়",
@@ -148,5 +158,16 @@
     "deny": "প্রত্যাখ্যান করুন",
     "admit": "ঢুকতে দিন",
     "admitAll": "সবাইকে ঢুকতে দিন"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

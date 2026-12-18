@@ -21,7 +21,13 @@
     "makeCohost": "공동 호스트로 지정",
     "removeCohost": "공동 호스트 해제",
     "makeHost": "호스트로 지정",
-    "remove": "회의에서 내보내기"
+    "remove": "회의에서 내보내기",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "손 듦",
@@ -113,7 +119,11 @@
     "annotate": "공유 화면에 그리기",
     "annotateText": "포인터와 자유 그리기, 몇 초 후 사라짐",
     "whiteboard": "화이트보드에 그리기",
-    "whiteboardText": "끄면 보기만 할 수 있습니다"
+    "whiteboardText": "끄면 보기만 할 수 있습니다",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "참가 대기 중",
@@ -141,5 +151,16 @@
     "deny": "거부",
     "admit": "수락",
     "admitAll": "모두 수락"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

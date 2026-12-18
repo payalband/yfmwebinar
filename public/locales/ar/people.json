@@ -21,7 +21,13 @@
     "makeCohost": "تعيين كمضيف مشارك",
     "removeCohost": "إلغاء صلاحية المضيف المشارك",
     "makeHost": "تعيين كمضيف",
-    "remove": "إزالة من الاجتماع"
+    "remove": "إزالة من الاجتماع",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "اليد مرفوعة",
@@ -133,7 +139,11 @@
     "annotate": "الرسم على الشاشات المشتركة",
     "annotateText": "مؤشر ورسم حر، يختفي بعد بضع ثوانٍ",
     "whiteboard": "الرسم على السبورة",
-    "whiteboardText": "عند الإيقاف، يمكنهم المشاهدة فقط"
+    "whiteboardText": "عند الإيقاف، يمكنهم المشاهدة فقط",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "في انتظار الانضمام",
@@ -176,5 +186,16 @@
     "deny": "رفض",
     "admit": "قبول",
     "admitAll": "قبول الجميع"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

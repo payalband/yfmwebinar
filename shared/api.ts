@@ -219,6 +219,10 @@ export interface HostActions {
     'camera-off': { body: Target; response: Ok<{ stopped: number }> };
     'mute-all': { body: object; response: Ok<{ muted: number }> };
     'camera-off-all': { body: object; response: Ok<{ stopped: number }> };
+    permissions: {
+        body: Target & { mic?: boolean; camera?: boolean; screen?: boolean };
+        response: Ok<{ mic: boolean; camera: boolean; screen: boolean }>;
+    };
     kick: { body: Target; response: Ok };
     'kick-all': { body: object; response: Ok<{ removed: number }> };
     'lower-hand': { body: Target; response: Ok<{ lowered: boolean }> };
@@ -246,3 +250,28 @@ export interface HostActions {
 export type HostActionName = keyof HostActions;
 export type HostActionBody<A extends HostActionName> = HostActions[A]['body'];
 export type HostActionResult<A extends HostActionName> = HostActions[A]['response'];
+
+// Scheduled meetings created by the signed-in admin (GET / POST / DELETE /api/scheduled-meetings).
+export interface ScheduledMeeting {
+    id: string;
+    room: string;
+    title: string;
+    startAt: number;
+    durationMinutes: number;
+    timeZone: string;
+    locked: boolean;
+    createdAt: number;
+}
+
+export interface ScheduledMeetingList {
+    meetings: ScheduledMeeting[];
+}
+
+export interface CreateScheduledMeetingRequest {
+    room: string;
+    title: string;
+    startAt: number;
+    durationMinutes: number;
+    timeZone: string;
+    locked?: boolean;
+}

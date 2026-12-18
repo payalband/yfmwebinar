@@ -21,6 +21,10 @@ export const ANNOTATION_TOPIC = 'mirotalk-lk.annotation';
 // messages on WHITEBOARD_TOPIC; whole scenes, large updates and images are text streams on WHITEBOARD_STREAM_TOPIC.
 export const WHITEBOARD_TOPIC = 'mirotalk-lk.whiteboard';
 export const WHITEBOARD_STREAM_TOPIC = 'mirotalk-lk.whiteboard.stream';
+export const PERMISSION_REQUEST_TOPIC = 'mirotalk-lk.perm-request';
+
+export const MEDIA_REQUEST_KINDS = Object.freeze(['mic', 'camera', 'screen'] as const);
+export type MediaRequestKind = (typeof MEDIA_REQUEST_KINDS)[number];
 
 // The only emoji reactions clients send or display.
 export const REACTIONS = Object.freeze(['👍', '❤️', '😂', '😮', '😢', '👏', '🎉', '🤔'] as const);
@@ -41,6 +45,10 @@ export type Role = (typeof ROLES)[keyof typeof ROLES];
 // Participant attribute set (by the server only) on webinar attendees: they watch, chat and raise their hand, but
 // can't publish and have no tile. Bringing them on stage removes it; moving someone to the audience sets it again.
 export const ATTENDEE_ATTRIBUTE = 'attendee';
+
+// Participant attribute set (by the server only) when a host or co-host grants mic/camera/screen permission
+// ('m' | 'c' | 's') while room-wide moderation restricts participants.
+export const PERMS_ATTRIBUTE = 'perms';
 
 // Participant attribute set (by the server only) to a signed-in host's picture: an https:// link from their single
 // sign-on provider (or their email's Gravatar). Guests type any name, so they never get one: a face is never faked.

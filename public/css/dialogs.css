@@ -827,45 +827,6 @@
     cursor: not-allowed;
 }
 
-.invite-email {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 0;
-}
-
-.invite-email-row {
-    display: flex;
-    gap: 8px;
-}
-
-.invite-email-row input {
-    flex: 1;
-}
-
-.invite-email-row .primary-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    font-size: 14px;
-}
-
-.invite-email-row .primary-btn svg {
-    width: 18px;
-    height: 18px;
-}
-
-.invite-dialog .error {
-    padding: 8px 10px;
-    font-size: 13px;
-}
-
-/* Mirror the send arrow in right-to-left languages. */
-[dir='rtl'] #invite-email-send svg {
-    transform: scaleX(-1);
-}
-
 @media (max-width: 360px) {
     .invite-cal-fields,
     .invite-cal-actions {

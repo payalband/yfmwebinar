@@ -119,5 +119,17 @@
       "latency": "सर्वर तक देरी ज़्यादा है, इसलिए बातचीत धीमी लग सकती है। वायर्ड कनेक्शन या बेहतर Wi-Fi से मदद मिलती है।",
       "loss": "कुछ डेटा रास्ते में खो जाता है, इसलिए ऑडियो और वीडियो टूट सकते हैं। वायर्ड कनेक्शन या बेहतर Wi-Fi से मदद मिलती है।"
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }

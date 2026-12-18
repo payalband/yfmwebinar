@@ -28,8 +28,100 @@
         <script src="/js/theme-init.ts"></script>
     </head>
     <body>
+        <!-- First-page login (shown at / when host sign-in is enabled; invite links ?room=... go straight to the lobby) -->
+        <main id="auth-gate" class="lobby" hidden>
+            <header class="lobby-header">
+                <button
+                    id="auth-gate-theme"
+                    class="theme-toggle"
+                    type="button"
+                    title="Switch to light theme"
+                    aria-label="Switch to light theme"
+                    data-i18n="[title]common:theme.toLight;[aria-label]common:theme.toLight"
+                >
+                    <svg viewBox="0 0 24 24" class="icon-to-light" aria-hidden="true">
+                        <path
+                            d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2Zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2ZM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0Zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0ZM5.99 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58Zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06Zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06ZM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06Z"
+                        />
+                    </svg>
+                    <svg viewBox="0 0 24 24" class="icon-to-dark" aria-hidden="true">
+                        <path
+                            d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z"
+                        />
+                    </svg>
+                </button>
+            </header>
+            <section class="lobby-card auth-gate-card">
+                <header class="auth-gate-brand">
+                    <div class="brand-home">
+                        <div>
+                            <h1>
+                                <img
+                                    data-brand-logo
+                                    src="/images/brand/yfm-webinar-logo.png"
+                                    alt=""
+                                    width="250"
+                                    height="50"
+                                />
+                                <span class="sr-only" data-brand="name">YFM Webinar</span>
+                            </h1>
+                            <p class="muted" data-brand="tagline" data-i18n="lobby:tagline">
+                                Simple, secure video meetings
+                            </p>
+                        </div>
+                    </div>
+                </header>
+                <form id="auth-gate-form" class="join-form" autocomplete="on" novalidate>
+                    <div class="auth-gate-head">
+                        <h2 data-i18n="lobby:login.title">Host sign in</h2>
+                        <p class="muted" data-i18n="lobby:login.hint">
+                            Sign in to start new meetings. Guests don't need an account.
+                        </p>
+                    </div>
+                    <button id="auth-gate-sso" class="ghost-btn sso-btn" type="button" hidden></button>
+                    <p id="auth-gate-or" class="login-or muted" data-i18n="lobby:login.or" hidden>or</p>
+                    <div id="auth-gate-fields" class="auth-gate-fields">
+                        <label>
+                            <span data-i18n="lobby:login.username">Username</span>
+                            <input
+                                id="auth-gate-username"
+                                name="username"
+                                type="text"
+                                autocomplete="username"
+                                maxlength="64"
+                                spellcheck="false"
+                                required
+                            />
+                        </label>
+                        <label>
+                            <span data-i18n="lobby:login.password">Password</span>
+                            <input
+                                id="auth-gate-password"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                maxlength="256"
+                                required
+                            />
+                        </label>
+                        <p id="auth-gate-error" class="error" role="alert" hidden></p>
+                        <button id="auth-gate-submit" class="primary-btn" type="submit" data-i18n="lobby:login.submit">
+                            Sign in
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <footer class="lobby-footer muted">
+                <span>
+                    © <span id="auth-gate-years">2026</span>
+                    <a href="https://webmediaindia.com/home.html" target="_blank" rel="noopener">WEBMEDIA</a>. All
+                    rights reserved.
+                </span>
+            </footer>
+        </main>
+
         <!-- Lobby -->
-        <main id="lobby" class="lobby">
+        <main id="lobby" class="lobby" hidden>
             <header class="lobby-header">
                 <button
                     id="lobby-theme"
@@ -168,7 +260,7 @@
                     </div>
                 </div>
 
-                <form id="join-form" class="join-form" autocomplete="on" novalidate>
+                <form id="join-form" class="join-form" autocomplete="off" novalidate>
                     <label>
                         <span data-i18n="lobby:name">Your name</span>
                         <input
@@ -185,7 +277,17 @@
                     <label>
                         <span data-i18n="lobby:room">Room</span>
                         <div class="input-row">
-                            <input id="room-input" name="room" type="text" required spellcheck="false" />
+                            <input
+                                id="room-input"
+                                name="room"
+                                type="text"
+                                required
+                                spellcheck="false"
+                                autocomplete="off"
+                                data-lpignore="true"
+                                data-1p-ignore
+                                data-bwignore="true"
+                            />
                             <button
                                 id="random-room"
                                 class="ghost-btn"
@@ -237,10 +339,13 @@
                                     type="password"
                                     placeholder="Lock a new room or join a locked one"
                                     data-i18n="[placeholder]lobby:passwordPlaceholder"
-                                    autocomplete="off"
+                                    autocomplete="new-password"
+                                    data-lpignore="true"
+                                    data-1p-ignore
+                                    data-bwignore="true"
                                 />
                             </label>
-                            <label class="switch-row">
+                            <label id="lobby-e2ee-row" class="switch-row">
                                 <span class="switch-text">
                                     <strong data-i18n="lobby:e2ee.label">End-to-end encryption</strong>
                                     <small id="e2ee-hint" class="muted" data-i18n="lobby:e2ee.text"
@@ -285,6 +390,13 @@
                         </button>
                     </div>
                 </form>
+                <section id="scheduled-meetings" class="scheduled-meetings" aria-labelledby="scheduled-title" hidden>
+                    <h2 id="scheduled-title" data-i18n="lobby:scheduled.heading">Scheduled meetings</h2>
+                    <p id="scheduled-empty" class="muted scheduled-empty" data-i18n="lobby:scheduled.empty">
+                        No scheduled meetings yet. Use "Schedule for later" to create a meeting link.
+                    </p>
+                    <ul id="scheduled-list" class="scheduled-list"></ul>
+                </section>
             </section>
             <footer class="lobby-footer muted">
                 <span>
@@ -746,6 +858,30 @@
                                 />
                             </svg>
                             <span data-i18n="people:menu.inviteToStage">Invite to stage</span>
+                        </button>
+                        <button type="button" role="menuitem" data-action="allow-mic">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:menu.allowMic">Allow microphone</span>
+                        </button>
+                        <button type="button" role="menuitem" data-action="allow-camera">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:menu.allowCamera">Allow camera</span>
+                        </button>
+                        <button type="button" role="menuitem" data-action="allow-screen">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M20 3H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6v2H8v2h8v-2h-2v-2h6a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 13H4V5h16v11Zm-8-9-4 4h3v3h2v-3h3l-4-4Z"
+                                />
+                            </svg>
+                            <span data-i18n="people:menu.allowScreen">Allow screen share</span>
                         </button>
                         <button type="button" role="menuitem" data-action="cohost">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1604,22 +1740,69 @@
                     </svg>
                 </button>
             </section>
-            <!-- Shown to the host while people are in the waiting room. -->
-            <section id="knock-card" class="knock-card" hidden aria-labelledby="knock-card-title" aria-live="polite">
-                <h2 id="knock-card-title"></h2>
-                <p id="knock-card-names" class="muted"></p>
-                <div class="knock-card-actions">
-                    <button id="knock-card-view" class="ghost-btn text-btn" type="button" data-i18n="people:knock.view">
-                        View
-                    </button>
-                    <button id="knock-card-deny" class="ghost-btn text-btn" type="button" data-i18n="people:knock.deny">
-                        Deny
-                    </button>
-                    <button id="knock-card-admit" class="primary-btn" type="button" data-i18n="people:knock.admit">
-                        Admit
-                    </button>
-                </div>
-            </section>
+            <div class="host-cards">
+                <!-- Shown to hosts and co-hosts when guests ask to turn on mic, camera, or screen share. -->
+                <section
+                    id="perm-request-card"
+                    class="knock-card perm-request-card"
+                    hidden
+                    aria-labelledby="perm-request-title"
+                    aria-live="polite"
+                >
+                    <h2 id="perm-request-title"></h2>
+                    <p id="perm-request-body" class="muted"></p>
+                    <div class="knock-card-actions">
+                        <button
+                            id="perm-request-deny"
+                            class="ghost-btn text-btn"
+                            type="button"
+                            data-i18n="people:knock.deny"
+                        >
+                            Deny
+                        </button>
+                        <button
+                            id="perm-request-allow"
+                            class="primary-btn"
+                            type="button"
+                            data-i18n="people:permRequest.allow"
+                        >
+                            Allow
+                        </button>
+                    </div>
+                </section>
+                <!-- Shown to the host while people are in the waiting room. -->
+                <section
+                    id="knock-card"
+                    class="knock-card"
+                    hidden
+                    aria-labelledby="knock-card-title"
+                    aria-live="polite"
+                >
+                    <h2 id="knock-card-title"></h2>
+                    <p id="knock-card-names" class="muted"></p>
+                    <div class="knock-card-actions">
+                        <button
+                            id="knock-card-view"
+                            class="ghost-btn text-btn"
+                            type="button"
+                            data-i18n="people:knock.view"
+                        >
+                            View
+                        </button>
+                        <button
+                            id="knock-card-deny"
+                            class="ghost-btn text-btn"
+                            type="button"
+                            data-i18n="people:knock.deny"
+                        >
+                            Deny
+                        </button>
+                        <button id="knock-card-admit" class="primary-btn" type="button" data-i18n="people:knock.admit">
+                            Admit
+                        </button>
+                    </div>
+                </section>
+            </div>
             <div id="audio-sink" hidden></div>
         </main>
 
@@ -2005,19 +2188,20 @@
                             <span data-i18n="room:calendar.start">Start time</span>
                             <input id="invite-cal-time" type="time" step="300" required />
                         </label>
-                        <label class="invite-field">
-                            <span data-i18n="room:calendar.duration">Duration</span>
-                            <select id="invite-cal-duration"></select>
-                        </label>
-                        <label class="invite-field">
-                            <span data-i18n="room:calendar.timeZone">Time zone</span>
-                            <select id="invite-cal-tz"></select>
-                        </label>
                     </div>
                     <p id="invite-cal-when" class="invite-note invite-cal-when" aria-live="polite"></p>
                     <p id="invite-host-note" class="invite-note invite-warning" data-i18n="room:invite.hostNote" hidden>
                         Whoever joins this room first becomes its host, so join a few minutes early.
                     </p>
+                    <button
+                        id="invite-save"
+                        class="primary-btn invite-save-btn"
+                        type="button"
+                        data-i18n="lobby:scheduled.save"
+                        hidden
+                    >
+                        Save &amp; create link
+                    </button>
                     <div class="invite-cal-actions">
                         <button id="invite-cal-ics" class="ghost-btn invite-action" type="button">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2066,33 +2250,6 @@
                             <span data-i18n="room:calendar.copyInvitation">Copy invitation</span>
                         </button>
                     </div>
-                    <form id="invite-email-form" class="invite-email" novalidate>
-                        <label class="invite-field" for="invite-email">
-                            <span data-i18n="room:calendar.email">Send via email</span>
-                        </label>
-                        <div class="invite-email-row">
-                            <input
-                                id="invite-email"
-                                type="email"
-                                multiple
-                                autocomplete="email"
-                                spellcheck="false"
-                                placeholder="name@example.com, …"
-                                aria-describedby="invite-email-hint invite-email-error"
-                                data-i18n="[placeholder]room:calendar.emailPlaceholder"
-                            />
-                            <button id="invite-email-send" class="primary-btn" type="submit">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2Z" />
-                                </svg>
-                                <span data-i18n="room:calendar.send">Send</span>
-                            </button>
-                        </div>
-                        <p id="invite-email-hint" class="invite-note" data-i18n="room:calendar.emailHint">
-                            Separate addresses with commas. Your email app opens with the invitation ready to send.
-                        </p>
-                        <p id="invite-email-error" class="error" role="alert" hidden></p>
-                    </form>
                 </section>
             </div>
         </dialog>
@@ -2142,6 +2299,24 @@
                 <strong class="moderation-heading" data-i18n="people:moderation.letParticipants"
                     >Let participants</strong
                 >
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.unmuteMic">Turn on their microphone</strong>
+                        <small class="muted" data-i18n="people:moderation.unmuteMicText"
+                            >When off, active microphones mute and guests need permission</small
+                        >
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="micHostsOnly" data-allow />
+                </label>
+                <label class="switch-row">
+                    <span class="switch-text">
+                        <strong data-i18n="people:moderation.turnOnCamera">Turn on their camera</strong>
+                        <small class="muted" data-i18n="people:moderation.turnOnCameraText"
+                            >When off, active cameras stop and guests need permission</small
+                        >
+                    </span>
+                    <input type="checkbox" role="switch" data-moderation="cameraHostsOnly" data-allow />
+                </label>
                 <label class="switch-row">
                     <span class="switch-text">
                         <strong data-i18n="people:moderation.shareScreen">Share their screen</strong>

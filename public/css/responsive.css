@@ -117,12 +117,12 @@
 
     .ctrl-btn {
         flex-shrink: 0;
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
     }
 
     .ctrl-btn.danger {
-        width: 56px;
+        width: 48px;
     }
 
     .room-body {
@@ -166,5 +166,21 @@
         width: 38px;
         height: 38px;
         font-size: 22px;
+    }
+}
+
+@media (max-width: 380px) {
+    .room-controls {
+        gap: 3px;
+        padding: 0 4px env(safe-area-inset-bottom);
+    }
+
+    .ctrl-btn {
+        width: 36px;
+        height: 38px;
+    }
+
+    .ctrl-btn.danger {
+        width: 44px;
     }
 }

@@ -21,7 +21,13 @@
     "makeCohost": "Ustaw jako współgospodarza",
     "removeCohost": "Usuń współgospodarza",
     "makeHost": "Ustaw jako gospodarza",
-    "remove": "Usuń ze spotkania"
+    "remove": "Usuń ze spotkania",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "Ręka podniesiona",
@@ -125,7 +131,11 @@
     "annotate": "Rysować na udostępnionych ekranach",
     "annotateText": "Wskaźnik i rysowanie odręczne, znikają po kilku sekundach",
     "whiteboard": "Rysować na tablicy",
-    "whiteboardText": "Po wyłączeniu mogą ją tylko oglądać"
+    "whiteboardText": "Po wyłączeniu mogą ją tylko oglądać",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "Czekają na dołączenie",
@@ -162,5 +172,16 @@
     "deny": "Odrzuć",
     "admit": "Wpuść",
     "admitAll": "Wpuść wszystkich"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

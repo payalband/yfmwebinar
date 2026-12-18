@@ -20,6 +20,7 @@ import { createRolesRouter } from './host/roles.ts';
 import { createWaitingRoomRouter } from './host/waiting-room.ts';
 import { createKnockRouter } from './knock.ts';
 import { createRecordingsRouter } from './recordings.ts';
+import { createScheduledMeetingsRouter } from './scheduled-meetings.ts';
 import { createTokenRouter } from './token.ts';
 import { createWebhooksRouter } from './webhooks.ts';
 import { createWidgetRouter } from './widget.ts';
@@ -115,6 +116,14 @@ export function mountApi(app: Express, { config, services }: { config: Config; s
                 message: (req: Request) => ({ error: translateFor(req, 'tooManySignInAttempts') }),
             }),
             ssoLimiter: createLimiter('sso'),
+        }),
+    );
+    app.use(
+        '/api/scheduled-meetings',
+        createScheduledMeetingsRouter({
+            scheduledMeetings: services.scheduledMeetings,
+            hostAuth,
+            limiter: createLimiter('scheduled-meetings'),
         }),
     );
     app.use(

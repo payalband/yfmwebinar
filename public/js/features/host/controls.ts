@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // The host controls on people: on their tiles, on their row in the People panel and in its "More options" menu, and
 // the panel's "More actions" menu (moderation settings, the attendance report, remove everyone). Shown to hosts and co-hosts only.
-import { ROLES, isModerator } from '../../../../shared/constants.ts';
+import { PERMS_ATTRIBUTE, ROLES, isModerator } from '../../../../shared/constants.ts';
+import { parseMediaPerms } from '../../../../shared/room-meta.ts';
 import type { Participant } from '../../infrastructure/livekit/index.ts';
 import { child, currentElement, els, targetElement } from '../../common/dom.ts';
 import { downloadAttendance } from '../attendance/index.ts';
@@ -21,6 +22,7 @@ import {
     lowerParticipantHand,
     muteParticipant,
     setCohost,
+    setParticipantPermissions,
     setStage,
     spotlightForEveryone,
     stopParticipantVideo,
@@ -139,6 +141,8 @@ const personControls: FeatureHooks<PersonRowHooks> = {
 // Whether `p`'s camera is in the spotlight for everyone.
 const isSpotlit = (p: Participant): boolean => activeRoomSpotlight()?.identity === p.identity;
 const canChangeRole = (p: Participant): boolean => state.isHost && roleOf(p) !== ROLES.HOST;
+const permsOf = (p: Participant) => parseMediaPerms(p.attributes?.[PERMS_ATTRIBUTE]);
+const canGrantMedia = (p: Participant) => state.isModerator && !isModerator(roleOf(p));
 
 function addPersonMenuItems(): void {
     addPersonMenuItem({
@@ -154,6 +158,24 @@ function addPersonMenuItems(): void {
         isVisible: (p) => state.isModerator && (isAttendee(p) || (state.webinar && !isModerator(roleOf(p)))),
         label: (p) => `people:menu.${isAttendee(p) ? 'inviteToStage' : 'moveToAudience'}`,
         run: (p, btn) => setStage(p.identity, isAttendee(p), btn),
+    });
+    addPersonMenuItem({
+        action: 'allow-mic',
+        isVisible: (p) => canGrantMedia(p) && state.moderation.micHostsOnly,
+        label: (p) => `people:menu.${permsOf(p).mic ? 'revokeMic' : 'allowMic'}`,
+        run: (p, btn) => setParticipantPermissions(p.identity, { mic: !permsOf(p).mic }, btn),
+    });
+    addPersonMenuItem({
+        action: 'allow-camera',
+        isVisible: (p) => canGrantMedia(p) && state.moderation.cameraHostsOnly,
+        label: (p) => `people:menu.${permsOf(p).camera ? 'revokeCamera' : 'allowCamera'}`,
+        run: (p, btn) => setParticipantPermissions(p.identity, { camera: !permsOf(p).camera }, btn),
+    });
+    addPersonMenuItem({
+        action: 'allow-screen',
+        isVisible: (p) => canGrantMedia(p) && state.moderation.screenShareHostsOnly,
+        label: (p) => `people:menu.${permsOf(p).screen ? 'revokeScreen' : 'allowScreen'}`,
+        run: (p, btn) => setParticipantPermissions(p.identity, { screen: !permsOf(p).screen }, btn),
     });
     addPersonMenuItem({
         action: 'cohost',

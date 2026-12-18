@@ -119,5 +119,17 @@
       "latency": "Sunucuya gecikme yüksek, bu yüzden konuşmalar ağır hissedilebilir. Kablolu bağlantı veya daha güçlü bir Wi-Fi yardımcı olur.",
       "loss": "Bazı veriler yolda kayboluyor, bu yüzden ses ve görüntü kesilebilir. Kablolu bağlantı veya daha güçlü bir Wi-Fi yardımcı olur."
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }

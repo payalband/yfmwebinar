@@ -26,6 +26,7 @@ import { createRecordingUploads } from './services/recording-uploads.ts';
 import { createRoomAccess } from './services/room-access.ts';
 import { createRoomMetaStore } from './services/room-meta-store.ts';
 import { createRoomSettings } from './services/room-settings.ts';
+import { createScheduledMeetings } from './services/scheduled-meetings.ts';
 import { createS3Staging, createS3Storage } from './services/s3-storage.ts';
 import { createSharedState } from './services/shared-state.ts';
 import { createStreamer } from './services/streaming.ts';
@@ -163,7 +164,7 @@ function createHostServices({
     issueJoin: IssueJoin;
 }) {
     return {
-        participants: createParticipantControls({ gateway, roomAccess }),
+        participants: createParticipantControls({ gateway, roomAccess, roomSettings }),
         roles: createRoleControls({ gateway, roomAccess, roomSettings }),
         meeting: createMeetingControls({ gateway, roomSettings, waitingRoom }),
         webinar: createWebinarControls({ gateway, roomAccess, roomSettings }),
@@ -235,6 +236,11 @@ export function createServices(config: Config, overrides: ServiceOverrides = {})
         meetingLimit,
     });
     const roomSettings = createRoomSettings({ gateway, store });
+    const scheduledMeetings = createScheduledMeetings({
+        kv: state.kv,
+        lock: state.lock('scheduled-meetings'),
+        filePath: config.scheduledMeetings?.file ?? '',
+    });
     const attendance = config.attendance?.enabled ? createAttendance({ kv: state.kv }) : null;
     const issueToken = createTokenIssuer({ apiKey, apiSecret, ttl: config.tokenTtl });
     const issueJoin = createJoinIssuer({
@@ -294,6 +300,7 @@ export function createServices(config: Config, overrides: ServiceOverrides = {})
         whiteboard,
         sso,
         hostAuth,
+        scheduledMeetings,
         waitingRoom,
         roomAccess,
         issueJoin,

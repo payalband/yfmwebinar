@@ -10,7 +10,7 @@ test('on a 320px screen every control fits and extras move into the More menu', 
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
-    for (const id of ['#btn-mic', '#btn-cam', '#btn-chat', '#btn-people', '#btn-more', '#btn-leave']) {
+    for (const id of ['#btn-mic', '#btn-cam', '#btn-screen', '#btn-chat', '#btn-people', '#btn-more', '#btn-leave']) {
         await expect(page.locator(id)).toBeInViewport();
     }
     await expect(page.locator('#btn-settings')).toBeHidden();

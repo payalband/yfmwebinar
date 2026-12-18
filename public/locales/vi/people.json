@@ -21,7 +21,13 @@
     "makeCohost": "Đặt làm đồng chủ trì",
     "removeCohost": "Bỏ đồng chủ trì",
     "makeHost": "Đặt làm người chủ trì",
-    "remove": "Xóa khỏi cuộc họp"
+    "remove": "Xóa khỏi cuộc họp",
+    "allowMic": "Allow microphone",
+    "revokeMic": "Revoke microphone",
+    "allowCamera": "Allow camera",
+    "revokeCamera": "Revoke camera",
+    "allowScreen": "Allow screen share",
+    "revokeScreen": "Revoke screen share"
   },
   "row": {
     "handRaised": "Đang giơ tay",
@@ -113,7 +119,11 @@
     "annotate": "Vẽ trên màn hình chia sẻ",
     "annotateText": "Con trỏ và vẽ tự do, biến mất sau vài giây",
     "whiteboard": "Vẽ trên bảng trắng",
-    "whiteboardText": "Khi tắt, họ chỉ có thể xem"
+    "whiteboardText": "Khi tắt, họ chỉ có thể xem",
+    "unmuteMic": "Turn on their microphone",
+    "unmuteMicText": "When off, active microphones mute and guests need permission",
+    "turnOnCamera": "Turn on their camera",
+    "turnOnCameraText": "When off, active cameras stop and guests need permission"
   },
   "waiting": {
     "title": "Đang chờ tham gia",
@@ -141,5 +151,16 @@
     "deny": "Từ chối",
     "admit": "Cho vào",
     "admitAll": "Cho tất cả vào"
+  },
+  "permRequest": {
+    "allow": "Allow",
+    "title": "{{name}} requests permission",
+    "titleMany": "{{name}} requests permission (+{{count, number}})",
+    "body": "Asking to turn on: {{items}}",
+    "kinds": {
+      "mic": "microphone",
+      "camera": "camera",
+      "screen": "screen share"
+    }
   }
 }

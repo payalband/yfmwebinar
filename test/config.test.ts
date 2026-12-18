@@ -228,6 +228,8 @@ test('branding and link preview defaults use YFM Webinar', () => {
     assert.equal(defaults.openGraph.description, '');
     assert.equal(defaults.openGraph.image, '/images/brand/yfm-webinar-logo.png');
     assert.equal(defaults.openGraph.imageAlt, 'YFM Webinar logo');
+    assert.deepEqual(defaults.hostAuth.users, [{ username: 'admin', password: 'YFM@2026' }]);
+    assert.deepEqual(load({ HOST_USERS: '' }).hostAuth.users, []);
     assert.equal(load({ BRAND_TAGLINE: '' }).branding.tagline, '');
     const acme = load({
         BRAND_NAME: ' Acme Meet ',

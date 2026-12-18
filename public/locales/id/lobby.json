@@ -119,5 +119,17 @@
       "latency": "Latensi ke server tinggi, jadi percakapan mungkin terasa lambat. Koneksi kabel atau Wi-Fi yang lebih kuat dapat membantu.",
       "loss": "Sebagian data hilang di perjalanan, jadi audio dan video mungkin terputus-putus. Koneksi kabel atau Wi-Fi yang lebih kuat dapat membantu."
     }
+  },
+  "scheduled": {
+    "heading": "Scheduled meetings",
+    "empty": "No scheduled meetings yet. Use \"Schedule for later\" to create a meeting link.",
+    "save": "Save & create link",
+    "saved": "Meeting scheduled and link created",
+    "start": "Start",
+    "delete": "Delete",
+    "deleted": "Scheduled meeting deleted",
+    "copyLink": "Copy link",
+    "locked": "Password protected",
+    "unlimited": "Unlimited"
   }
 }
