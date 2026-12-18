@@ -277,13 +277,14 @@ export function createRoomAccess({
         else await assertRoomHasSpace(existing);
         const key = newHostKey();
         const at = now();
-        // When host sign-in is required, new meetings start with guest media locked until host/co-host grants access.
+        // When host sign-in is required, new meetings start with guest media & annotations locked until host/co-host allows.
         const initialModeration =
             hostRequired && !active
                 ? storedModeration({
                       micHostsOnly: true,
                       cameraHostsOnly: true,
                       screenShareHostsOnly: true,
+                      annotateHostsOnly: true,
                       ...moderation,
                   })
                 : moderation;

@@ -2,6 +2,8 @@
 // The service worker (sw.js) provides offline support. The browser's own controls handle app installation.
 import { fireAndForget } from '../../common/utils.ts';
 export function initPwa() {
+    // Suppress Chrome/Android's automatic "Install app" prompt banner on mobile while keeping offline support.
+    window.addEventListener('beforeinstallprompt', (e) => e.preventDefault());
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
     const register = () =>
         navigator.serviceWorker

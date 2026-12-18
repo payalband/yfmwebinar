@@ -193,6 +193,7 @@ test('with host sign-in enabled, new meetings restrict guest mic, camera, and sc
             micHostsOnly: true,
             cameraHostsOnly: true,
             screenShareHostsOnly: true,
+            annotateHostsOnly: true,
         });
         const hostClaims = JSON.parse(Buffer.from(host.token.split('.')[1], 'base64url').toString());
         const guestClaims = JSON.parse(Buffer.from(guest.token.split('.')[1], 'base64url').toString());

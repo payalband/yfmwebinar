@@ -43,6 +43,8 @@ import { initWebinar } from './features/webinar/index.ts';
 import { initWhiteboard } from './features/whiteboard/index.ts';
 import './app/meeting-features.ts';
 
+// Register early so Chrome's mobile beforeinstallprompt banner is suppressed before translations finish loading.
+initPwa();
 // Translations load first, so every module renders in the user's language.
 await initI18n();
 initTheme();
@@ -77,7 +79,6 @@ initShareCard();
 initE2ee();
 initLobby();
 initNetworkCheck();
-initPwa();
 // Once everything listens: it tells a site embedding the app that it may send commands.
 initEmbed();
 await initAuth({ onAllowed: enterLobby, onBlocked: leaveLobby });
