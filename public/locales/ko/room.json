@@ -396,7 +396,9 @@
     "exit": "PIP 모드 종료",
     "notice": "회의가 PIP 모드로 표시되고 있습니다.",
     "showHere": "여기에 표시",
-    "unavailable": "PIP 모드를 사용할 수 없습니다: {{message}}"
+    "unavailable": "PIP 모드를 사용할 수 없습니다: {{message}}",
+    "minimizedTitle": "Meeting minimized",
+    "minimizedHint": "Audio and video stay active. Tap the mini screen to expand."
   },
   "reactions": {
     "thumbsUp": "좋아요",
@@ -457,5 +459,8 @@
     "joined": "참가",
     "left": "퇴장",
     "duration": "시간"
-  }
+  },
+  "resumeAudio": "Audio paused for a call · Tap to resume",
+  "callPausedAudio": "Meeting audio paused and mic muted during your phone call",
+  "callEndedAudio": "Meeting audio resumed"
 }

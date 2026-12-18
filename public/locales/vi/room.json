@@ -396,7 +396,9 @@
     "exit": "Thoát hình trong hình",
     "notice": "Cuộc họp đang hiển thị ở chế độ hình trong hình.",
     "showHere": "Hiển thị tại đây",
-    "unavailable": "Không dùng được hình trong hình: {{message}}"
+    "unavailable": "Không dùng được hình trong hình: {{message}}",
+    "minimizedTitle": "Meeting minimized",
+    "minimizedHint": "Audio and video stay active. Tap the mini screen to expand."
   },
   "reactions": {
     "thumbsUp": "Thích",
@@ -457,5 +459,8 @@
     "joined": "Tham gia",
     "left": "Rời đi",
     "duration": "Thời lượng"
-  }
+  },
+  "resumeAudio": "Audio paused for a call · Tap to resume",
+  "callPausedAudio": "Meeting audio paused and mic muted during your phone call",
+  "callEndedAudio": "Meeting audio resumed"
 }

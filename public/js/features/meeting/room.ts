@@ -28,7 +28,7 @@ import { onLanguageChanged, t } from '../../common/i18n.ts';
 import { endedByTimeLimit } from '../meeting-timer/index.ts';
 import { takeLobbyScreen } from '../media/index.ts';
 import { startPreview, startPreviewMic, stopPreview, stopPreviewMic, takePreviewTrack } from '../media/index.ts';
-import { initRoomAudio, syncAudioPlayback } from './audio.ts';
+import { initRoomAudio, startCallAudioGuard, syncAudioPlayback, watchLocalMicForCall } from './audio.ts';
 import { hideLobbyForHome, updateCount } from './room-view.ts';
 import { NO_CAPABILITIES, setState, state } from '../../core/state.ts';
 import { confirmDialog } from '../../common/ui/confirm.ts';
@@ -131,6 +131,8 @@ export async function connect({
     meetingHooks.run('onConnected', room, { room: roomName, isHost, e2ee: Boolean(e2eeKey), feedback });
 
     await publishInitialMedia(room);
+    watchLocalMicForCall(room);
+    startCallAudioGuard();
     syncAudioPlayback(room);
     meetingHooks.run('onMediaPublished', room);
 }

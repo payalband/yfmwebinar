@@ -1482,6 +1482,19 @@
                         </div>
                     </div>
                     <button
+                        id="btn-expand-mini"
+                        class="ctrl-btn mini-only"
+                        type="button"
+                        data-tooltip="Show it here"
+                        data-i18n="[data-tooltip]room:pip.showHere"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 14H5v5h5v-2H7v-3Zm-2-4h2V7h3V5H5v5Zm12 7h-3v2h5v-5h-2v3ZM14 5v2h3v3h2V5h-5Z" />
+                        </svg>
+                        <span class="label" data-i18n="room:pip.showHere">Show it here</span>
+                    </button>
+                    <button
                         id="btn-leave"
                         class="ctrl-btn danger"
                         type="button"
@@ -1805,6 +1818,17 @@
             </div>
             <div id="audio-sink" hidden></div>
         </main>
+        <div id="mini-backdrop" class="mini-backdrop" hidden>
+            <div class="mini-backdrop-card">
+                <h2 data-i18n="room:pip.minimizedTitle">Meeting minimized</h2>
+                <p class="muted" data-i18n="room:pip.minimizedHint">
+                    Audio and video stay active. Tap the mini screen to expand.
+                </p>
+                <button id="mini-expand" class="primary-btn" type="button" data-i18n="room:pip.showHere">
+                    Show it here
+                </button>
+            </div>
+        </div>
 
         <div id="toasts" class="toasts" aria-live="polite"></div>
 

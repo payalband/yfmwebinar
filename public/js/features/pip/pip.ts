@@ -4,7 +4,7 @@
 // and apps. It opens by itself when you switch tabs (Chrome's automatic picture-in-picture for sites using
 // the camera or microphone) and can be opened with the Picture-in-picture button. LiveKit keeps streaming
 // video to tiles in the PiP window while the meeting's own tab is hidden.
-import { child, els, setPressed } from '../../common/dom.ts';
+import { child, els, setPressed, targetElement } from '../../common/dom.ts';
 import { applyDocumentLanguage, localize, onLanguageChanged, setI18n, t } from '../../common/i18n.ts';
 import { state } from '../../core/state.ts';
 import { applyTheme, onThemeChanged } from '../theme/index.ts';
@@ -16,6 +16,8 @@ const supported = 'documentPictureInPicture' in window;
 const PIP_SIZE = { width: 480, height: 360 };
 
 let pipWindow: Window | null = null;
+let miniOpen = false;
+let historyArmed = false;
 let openedAutomatically = false;
 // Holds the stage's place in the page while the stage is in the PiP window.
 let placeholder: HTMLElement | null = null;
@@ -24,7 +26,39 @@ let mirrors: MutationObserver[] = [];
 // Removes the listeners on the PiP window when it closes.
 let windowListeners: AbortController | null = null;
 
-export const isPipOpen = (): boolean => Boolean(pipWindow);
+export const isPipOpen = (): boolean => Boolean(pipWindow) || miniOpen;
+
+function armBackMinimize(): void {
+    if (historyArmed || !state.room) return;
+    try {
+        history.pushState({ mirotalkMini: true }, '');
+        historyArmed = true;
+    } catch {
+        /* sandboxed iframe without history */
+    }
+}
+
+export function openMiniPip(): void {
+    if (!state.room || pipWindow || miniOpen) return;
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    miniOpen = true;
+    els.room.classList.add('is-minimized');
+    els.miniBackdrop.hidden = false;
+    els.btnExpandMini.hidden = false;
+    updatePipButton();
+    requestLayout();
+}
+
+export function closeMiniPip({ rearm = true }: { rearm?: boolean } = {}): void {
+    if (!miniOpen) return;
+    miniOpen = false;
+    els.room.classList.remove('is-minimized');
+    els.miniBackdrop.hidden = true;
+    els.btnExpandMini.hidden = true;
+    updatePipButton();
+    requestLayout();
+    if (rearm) armBackMinimize();
+}
 
 function updatePipButton(): void {
     const open = isPipOpen();
@@ -146,13 +180,19 @@ async function openPip({ auto = false }: { auto?: boolean } = {}): Promise<void>
 }
 
 export function closePip(): void {
+    closeMiniPip({ rearm: false });
     const win = pipWindow;
     if (!win) return;
     onPipClosed();
     win.close();
 }
 
-const togglePip = (): void | Promise<void> => (pipWindow ? closePip() : openPip());
+const togglePip = (): void | Promise<void> => {
+    if (supported) return pipWindow ? closePip() : openPip();
+    if (miniOpen) closeMiniPip();
+    else openMiniPip();
+    return undefined;
+};
 
 // Chrome's action for automatic picture-in-picture, not in TypeScript's MediaSessionAction yet.
 type AutoPipMediaSession = Omit<MediaSession, 'setActionHandler'> & {
@@ -171,31 +211,53 @@ function setAutoPip(handler: MediaSessionActionHandler | null): void {
     }
 }
 
-// While in a meeting, switching tabs opens picture-in-picture where the browser supports it.
+// While in a meeting, switching tabs opens picture-in-picture where the browser supports it,
+// and pressing Back on mobile minimizes the screen instead of leaving the meeting.
 export function enablePip(): void {
+    armBackMinimize();
     if (supported) setAutoPip(() => void openPip({ auto: true }));
 }
 
 export function disablePip(): void {
+    historyArmed = false;
+    closeMiniPip({ rearm: false });
     if (supported) setAutoPip(null);
 }
 
 export function initPip(): void {
-    els.btnPip.hidden = !supported;
-    if (!supported) return;
-    // The stage (tiles) is in the picture-in-picture window's document while it's open.
-    onLanguageChanged(() => {
-        if (!pipWindow) return;
-        applyDocumentLanguage(pipWindow.document);
-        localize(pipWindow.document);
-    });
-    onThemeChanged(() => {
-        if (pipWindow) applyTheme(pipWindow.document);
-    });
+    els.btnPip.hidden = false;
     els.btnPip.addEventListener('click', fireAndForget(togglePip));
-    // Coming back to the tab closes a window that opened by itself.
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && openedAutomatically) closePip();
+    els.btnExpandMini.addEventListener('click', () => closeMiniPip());
+    els.miniExpand.addEventListener('click', () => closeMiniPip());
+    els.stage.addEventListener('click', (e) => {
+        if (!miniOpen) return;
+        if (targetElement(e)?.closest('button')) return;
+        closeMiniPip();
     });
+    window.addEventListener('popstate', () => {
+        historyArmed = false;
+        if (!state.room) return;
+        if (document.fullscreenElement) {
+            void document.exitFullscreen().catch(() => {});
+            armBackMinimize();
+            return;
+        }
+        if (!miniOpen && !pipWindow) openMiniPip();
+    });
+    if (supported) {
+        // The stage (tiles) is in the picture-in-picture window's document while it's open.
+        onLanguageChanged(() => {
+            if (!pipWindow) return;
+            applyDocumentLanguage(pipWindow.document);
+            localize(pipWindow.document);
+        });
+        onThemeChanged(() => {
+            if (pipWindow) applyTheme(pipWindow.document);
+        });
+        // Coming back to the tab closes a window that opened by itself.
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && openedAutomatically) closePip();
+        });
+    }
     updatePipButton();
 }

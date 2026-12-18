@@ -398,7 +398,9 @@
     "exit": "पिक्चर-इन-पिक्चर से बाहर निकलें",
     "notice": "मीटिंग पिक्चर-इन-पिक्चर में दिखाई जा रही है।",
     "showHere": "यहां दिखाएं",
-    "unavailable": "पिक्चर-इन-पिक्चर उपलब्ध नहीं है: {{message}}"
+    "unavailable": "पिक्चर-इन-पिक्चर उपलब्ध नहीं है: {{message}}",
+    "minimizedTitle": "Meeting minimized",
+    "minimizedHint": "Audio and video stay active. Tap the mini screen to expand."
   },
   "reactions": {
     "thumbsUp": "थम्स अप",
@@ -459,5 +461,8 @@
     "joined": "शामिल हुए",
     "left": "छोड़ा",
     "duration": "अवधि"
-  }
+  },
+  "resumeAudio": "Audio paused for a call · Tap to resume",
+  "callPausedAudio": "Meeting audio paused and mic muted during your phone call",
+  "callEndedAudio": "Meeting audio resumed"
 }

@@ -400,7 +400,9 @@
     "exit": "Salir de imagen en imagen",
     "notice": "La reunión se muestra en imagen en imagen.",
     "showHere": "Mostrar aquí",
-    "unavailable": "Imagen en imagen no está disponible: {{message}}"
+    "unavailable": "Imagen en imagen no está disponible: {{message}}",
+    "minimizedTitle": "Meeting minimized",
+    "minimizedHint": "Audio and video stay active. Tap the mini screen to expand."
   },
   "reactions": {
     "thumbsUp": "Me gusta",
@@ -461,5 +463,8 @@
     "joined": "Entrada",
     "left": "Salida",
     "duration": "Duración"
-  }
+  },
+  "resumeAudio": "Audio paused for a call · Tap to resume",
+  "callPausedAudio": "Meeting audio paused and mic muted during your phone call",
+  "callEndedAudio": "Meeting audio resumed"
 }

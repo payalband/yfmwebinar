@@ -13,6 +13,7 @@ import {
 } from '../../infrastructure/livekit/index.ts';
 import type { Room } from '../../infrastructure/livekit/index.ts';
 import { localEffectiveMedia, onModerationChanged, requestMediaPermission } from '../moderation/index.ts';
+import { isMeetingAudioHeld, resumeMeetingAudio, watchLocalMicForCall } from '../meeting/index.ts';
 import { initMutedHint, syncMutedHint } from './muted-hint.ts';
 import { initPushToTalk } from './push-to-talk.ts';
 import { setState, state } from '../../core/state.ts';
@@ -52,6 +53,7 @@ export function updateControls() {
     updateMediaButtons();
     const room = state.room;
     if (!room) return;
+    watchLocalMicForCall(room);
     setPressed(els.btnMic, isMicrophoneOn(room));
     setPressed(els.btnCam, isCameraOn(room));
     els.btnSwitchCam.hidden = !canSwitchCamera();
@@ -108,7 +110,9 @@ const toggleMic = () => {
     return toggleLocalMedia(
         'mic',
         async (room) => {
-            await setMicrophone(room, !isMicrophoneOn(room));
+            const turningOn = !isMicrophoneOn(room);
+            if (turningOn && isMeetingAudioHeld()) await resumeMeetingAudio({ silent: true });
+            await setMicrophone(room, turningOn);
             savePrefs(room);
             // Unmuting to speak answers a raised hand.
             if (isMicrophoneOn(room) && isHandRaised(room.localParticipant)) void setHandRaised(false);

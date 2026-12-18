@@ -398,7 +398,9 @@
     "exit": "পিকচার-ইন-পিকচার থেকে বের হন",
     "notice": "মিটিং পিকচার-ইন-পিকচারে দেখানো হচ্ছে।",
     "showHere": "এখানে দেখান",
-    "unavailable": "পিকচার-ইন-পিকচার পাওয়া যাচ্ছে না: {{message}}"
+    "unavailable": "পিকচার-ইন-পিকচার পাওয়া যাচ্ছে না: {{message}}",
+    "minimizedTitle": "Meeting minimized",
+    "minimizedHint": "Audio and video stay active. Tap the mini screen to expand."
   },
   "reactions": {
     "thumbsUp": "থাম্বস আপ",
@@ -459,5 +461,8 @@
     "joined": "যোগ দিয়েছেন",
     "left": "চলে গেছেন",
     "duration": "সময়কাল"
-  }
+  },
+  "resumeAudio": "Audio paused for a call · Tap to resume",
+  "callPausedAudio": "Meeting audio paused and mic muted during your phone call",
+  "callEndedAudio": "Meeting audio resumed"
 }

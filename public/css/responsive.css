@@ -184,3 +184,101 @@
         width: 44px;
     }
 }
+
+/* ---------- Minimized floating screen (mobile Back button or PiP fallback) ---------- */
+.mini-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--bg);
+}
+
+.mini-backdrop[hidden] {
+    display: none;
+}
+
+.mini-backdrop-card {
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.mini-backdrop-card h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.mini-backdrop-card p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.room.is-minimized {
+    position: fixed;
+    inset-inline-end: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 45;
+    width: min(220px, 58vw);
+    height: 250px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 20px 60px var(--shadow);
+}
+
+.room.is-minimized .room-header,
+.room.is-minimized .controls-left,
+.room.is-minimized .controls-right,
+.room.is-minimized .more-wrap,
+.room.is-minimized .room-panel,
+.room.is-minimized .host-cards,
+.room.is-minimized .share-card,
+.room.is-minimized .muted-hint,
+.room.is-minimized #btn-switch-cam,
+.room.is-minimized #btn-screen,
+.room.is-minimized #btn-reactions,
+.room.is-minimized #btn-hand,
+.room.is-minimized #btn-captions,
+.room.is-minimized #btn-whiteboard,
+.room.is-minimized .tile-actions,
+.room.is-minimized .hand-tag,
+.room.is-minimized .quality {
+    display: none;
+}
+
+.room.is-minimized .room-body {
+    padding: 6px;
+}
+
+.room.is-minimized .stage {
+    cursor: pointer;
+}
+
+.room.is-minimized .room-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    padding: 4px 8px;
+    gap: 6px;
+}
+
+.room.is-minimized .controls-center {
+    display: contents;
+}
+
+.room.is-minimized .ctrl-btn {
+    width: 38px;
+    height: 38px;
+}
+
+.room.is-minimized .ctrl-btn.danger {
+    width: 44px;
+}
