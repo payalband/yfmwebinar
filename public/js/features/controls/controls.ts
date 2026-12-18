@@ -176,7 +176,12 @@ function screenShareBlocked(): boolean {
 function toggleScreen() {
     if (!isScreenSharing(state.room) && screenShareBlocked()) return undefined;
     if (!isScreenSharing(state.room) && !navigator.mediaDevices?.getDisplayMedia) {
-        toast(t('room:moderation.screenShareUnsupported'), 'info', 5000);
+        if (fileShareSupported()) {
+            toast(t('room:moderation.screenShareMobileFallback'), 'info', 5000);
+            pickVideoFile();
+        } else {
+            toast(t('room:moderation.screenShareUnsupported'), 'info', 5000);
+        }
         return undefined;
     }
     return toggleLocalMedia(

@@ -70,8 +70,73 @@ function loadVideo(video: HTMLVideoElement, url: string): Promise<void> {
     });
 }
 
-// Plays `file` and publishes it as your screen share (stop any other screen share first).
+const IMAGE_MAX_W = 1920;
+const IMAGE_MAX_H = 1080;
+const IMAGE_FPS = 5;
+
+function loadImage(url: string): Promise<HTMLImageElement> {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error(t('room:controls.shareFileUnplayable')));
+        img.src = url;
+    });
+}
+
+async function shareImageFile(room: Room, file: File): Promise<void> {
+    stopFileShare();
+    const url = URL.createObjectURL(file);
+    let stopped = false;
+    const cleanups: (() => void)[] = [];
+    const onStop = (fn: () => void) => (stopped ? fn() : cleanups.push(fn));
+    const stop = () => {
+        stopped = true;
+        if (stopCurrent === stop) stopCurrent = null;
+        cleanups.splice(0).forEach((fn) => fn());
+    };
+    stopCurrent = stop;
+    onStop(() => URL.revokeObjectURL(url));
+
+    let shared: MediaStreamTrack | undefined;
+    const ours = () => Boolean(shared) && localScreenShareTrack(room) === shared;
+    try {
+        const img = await loadImage(url);
+        if (stopped || !img.naturalWidth || !img.naturalHeight) {
+            throw new Error(t('room:controls.shareFileUnplayable'));
+        }
+        const scale = Math.min(1, IMAGE_MAX_W / img.naturalWidth, IMAGE_MAX_H / img.naturalHeight);
+        const width = Math.max(2, Math.round((img.naturalWidth * scale) / 2) * 2);
+        const height = Math.max(2, Math.round((img.naturalHeight * scale) / 2) * 2);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        const draw = () => ctx?.drawImage(img, 0, 0, width, height);
+        draw();
+        const timer = setInterval(draw, Math.round(1000 / IMAGE_FPS));
+        onStop(() => clearInterval(timer));
+        const [track] = canvas.captureStream(IMAGE_FPS).getVideoTracks();
+        onStop(() => track.stop());
+        shared = track;
+        await publishAsScreenShare(room, track);
+        if (stopped) {
+            if (ours()) await setScreenShare(room, false).catch(() => {});
+            return;
+        }
+        onStop(onRoomMediaChanged(room, () => ours() || stop()));
+    } catch (err) {
+        stop();
+        if (ours()) await setScreenShare(room, false).catch(() => {});
+        throw err;
+    }
+}
+
+// Plays `file` (video or image/screenshot) and publishes it as your screen share (stop any other screen share first).
 export async function shareVideoFile(room: Room, file: File): Promise<void> {
+    if (file.type.startsWith('image/')) {
+        await shareImageFile(room, file);
+        return;
+    }
     stopFileShare();
     const url = URL.createObjectURL(file);
     const video = document.createElement('video');

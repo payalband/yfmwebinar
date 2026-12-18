@@ -241,7 +241,8 @@
       "mic": "Your microphone request was declined",
       "camera": "Your camera request was declined",
       "screen": "Your screen share request was declined"
-    }
+    },
+    "screenShareMobileFallback": "Mobile browsers block live phone screen capture — select an image, screenshot, or video to share."
   },
   "recording": {
     "record": "রেকর্ড",
