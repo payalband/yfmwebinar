@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
@@ -116,4 +116,25 @@ test('scheduled meetings persist to disk across service instances', async (t) =>
     assert.equal(await second.remove(created.id), true);
     const third = createScheduledMeetings({ filePath });
     assert.deepEqual(await third.list(), []);
+});
+
+test('scheduled meetings still succeed in memory when the disk path is not writable', async (t) => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'mirotalk-sched-ro-'));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const blockerFile = path.join(dir, 'not-a-dir');
+    await writeFile(blockerFile, 'blocked', 'utf8');
+
+    const svc = createScheduledMeetings({ filePath: path.join(blockerFile, 'scheduled.json'), now: () => 2000 });
+    const created = await svc.create({
+        room: 'fallback-room',
+        title: 'Fallback Sync',
+        startAt: 3_000_000,
+        durationMinutes: 0,
+        timeZone: 'Asia/Kolkata',
+        locked: false,
+    });
+    assert.equal(created.room, 'fallback-room');
+    assert.equal((await svc.list()).length, 1);
+    assert.equal(await svc.remove(created.id), true);
+    assert.deepEqual(await svc.list(), []);
 });

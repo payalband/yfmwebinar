@@ -4,6 +4,8 @@
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createLogger } from '../logger.ts';
+import type { Logger } from '../logger.ts';
 import { createMemoryKv } from './shared-state.ts';
 import { createKeyedLock } from './rooms.ts';
 import type { KeyedLock } from './rooms.ts';
@@ -43,11 +45,13 @@ export function createScheduledMeetings({
     lock = createKeyedLock(),
     filePath = '',
     now = Date.now,
+    logger: log = createLogger('scheduled-meetings'),
 }: {
     kv?: Pick<Kv, 'get' | 'set'>;
     lock?: KeyedLock;
     filePath?: string;
     now?: () => number;
+    logger?: Logger;
 } = {}) {
     async function load(): Promise<ScheduledMeeting[]> {
         const stored = await kv.get(STORE_KEY);
@@ -67,8 +71,13 @@ export function createScheduledMeetings({
         const json = JSON.stringify(list, null, 2);
         await kv.set(STORE_KEY, json);
         if (!filePath) return;
-        await fs.mkdir(path.dirname(filePath), { recursive: true });
-        await fs.writeFile(filePath, json, 'utf8');
+        try {
+            await fs.mkdir(path.dirname(filePath), { recursive: true });
+            await fs.writeFile(filePath, json, 'utf8');
+        } catch (err) {
+            // Read-only or unprivileged containers keep the schedule in shared state instead of failing with 500.
+            log.warn('Could not persist scheduled meetings to disk', { filePath, error: err });
+        }
     }
 
     return {

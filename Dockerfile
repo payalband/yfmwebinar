@@ -15,8 +15,8 @@ RUN npm ci --omit=dev && npm cache clean --force \
 COPY src ./src
 COPY shared ./shared
 COPY public ./public
-# Uploaded in-browser recordings (mounted to ./recordings by docker-compose.yml).
-RUN mkdir -p recordings && chown node:node recordings
+# Uploaded in-browser recordings (mounted to ./recordings by docker-compose.yml) and scheduled meetings data.
+RUN mkdir -p recordings data && chown node:node recordings data
 
 USER node
 EXPOSE 3030
