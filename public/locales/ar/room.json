@@ -239,7 +239,7 @@
     "cameraRevoked": "Your camera permission was removed",
     "screenGranted": "You now have permission to share your screen",
     "screenRevoked": "Your screen share permission was removed",
-    "screenShareUnsupported": "Screen sharing is not supported in this browser",
+    "screenShareUnsupported": "This mobile browser does not allow screen sharing. Use latest Chrome on Android or a desktop browser.",
     "requestSent": {
       "mic": "Request sent to host and co-hosts to turn on your microphone",
       "camera": "Request sent to host and co-hosts to turn on your camera",

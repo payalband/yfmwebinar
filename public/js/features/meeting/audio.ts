@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Everyone else's sound (microphones, screen share audio) plays through hidden <audio> elements in #audio-sink.
 // Browsers may block it until the page is clicked: the "Start audio" button then shows.
-// Also pauses meeting audio and mutes the mic when another call interrupts the OS audio session, so the two
-// voices don't mix.
+// Also pauses meeting audio and mutes the mic when another call genuinely steals the OS microphone cleanly,
+// without interfering with normal mobile audio routing or autoplay.
 import {
     isAudioTrack,
     isMicrophoneOn,
@@ -22,10 +22,15 @@ import { fireAndForget } from '../../common/utils.ts';
 const elements = new Map<Track, HTMLMediaElement>();
 const watchedMics = new WeakSet<MediaStreamTrack>();
 
+const CALL_MUTE_CONFIRM_MS = 1500;
 let audioHeld = false;
-let internalPause = false;
-let audioCtx: AudioContext | null = null;
-let audioCtxState: string = '';
+let micHoldTimer: ReturnType<typeof setTimeout> | null = null;
+
+function clearMicHoldTimer(): void {
+    if (!micHoldTimer) return;
+    clearTimeout(micHoldTimer);
+    micHoldTimer = null;
+}
 
 function updateAudioButton(): void {
     const room = state.room;
@@ -39,15 +44,10 @@ function updateAudioButton(): void {
 }
 
 function pauseElements(paused: boolean): void {
-    internalPause = true;
-    try {
-        for (const el of elements.values()) {
-            el.muted = paused;
-            if (paused) el.pause();
-            else void el.play().catch(() => {});
-        }
-    } finally {
-        internalPause = false;
+    for (const el of elements.values()) {
+        el.muted = paused;
+        if (paused) el.pause();
+        else void el.play().catch(() => {});
     }
 }
 
@@ -67,6 +67,7 @@ export function holdAudioForCall(): void {
 export async function resumeMeetingAudio({ silent = false } = {}): Promise<void> {
     const room = state.room;
     if (!room) return;
+    clearMicHoldTimer();
     audioHeld = false;
     pauseElements(false);
     try {
@@ -83,53 +84,36 @@ export function watchLocalMicForCall(room: Room | null | undefined): void {
     const mst = localMicrophoneTrack(room)?.mediaStreamTrack;
     if (!mst || watchedMics.has(mst)) return;
     watchedMics.add(mst);
-    const onInterrupt = () => {
-        if (state.room !== room || audioHeld || !isMicrophoneOn(room)) return;
-        if (mst.muted || mst.readyState === 'ended') holdAudioForCall();
-    };
-    mst.addEventListener('mute', onInterrupt);
-    mst.addEventListener('ended', onInterrupt);
-}
 
-export function startCallAudioGuard(): void {
-    if (audioCtx || typeof AudioContext === 'undefined') return;
-    try {
-        const ctx = new AudioContext();
-        audioCtx = ctx;
-        audioCtxState = ctx.state;
-        void ctx.resume().catch(() => {});
-        ctx.addEventListener('statechange', () => {
-            if (audioCtx !== ctx) return;
-            const prev = audioCtxState;
-            audioCtxState = ctx.state;
-            // iOS Safari sets state === 'interrupted' on incoming phone calls and restores 'running' afterwards.
-            if (audioCtxState === 'interrupted') {
+    mst.addEventListener('mute', () => {
+        if (state.room !== room || audioHeld || !isMicrophoneOn(room)) return;
+        clearMicHoldTimer();
+        // Wait briefly so normal Android/iOS audio-route switches don't trigger a false call hold.
+        micHoldTimer = setTimeout(() => {
+            micHoldTimer = null;
+            if (state.room === room && !audioHeld && isMicrophoneOn(room) && mst.muted) {
                 holdAudioForCall();
-            } else if (prev === 'interrupted' && audioCtxState === 'running' && audioHeld) {
-                void resumeMeetingAudio();
             }
-        });
-    } catch {
-        /* AudioContext unavailable */
-    }
+        }, CALL_MUTE_CONFIRM_MS);
+    });
+
+    mst.addEventListener('unmute', () => {
+        clearMicHoldTimer();
+        if (state.room === room && audioHeld) void resumeMeetingAudio();
+    });
+
+    mst.addEventListener('ended', () => {
+        clearMicHoldTimer();
+    });
 }
 
 export function playRemoteAudio(track: Track): void {
     if (!isAudioTrack(track)) return;
     const el = track.attach();
     if (audioHeld) {
-        internalPause = true;
-        try {
-            el.muted = true;
-            el.pause();
-        } finally {
-            internalPause = false;
-        }
+        el.muted = true;
+        el.pause();
     }
-    el.addEventListener('pause', () => {
-        if (internalPause || audioHeld || !state.room || !el.isConnected || !el.srcObject || el.ended) return;
-        holdAudioForCall();
-    });
     elements.get(track)?.remove();
     elements.set(track, el);
     els.audioSink.append(el);
@@ -137,14 +121,9 @@ export function playRemoteAudio(track: Track): void {
 
 export function stopRemoteAudio(track: Track): void {
     if (!isAudioTrack(track)) return;
-    internalPause = true;
-    try {
-        track.detach();
-        elements.get(track)?.remove();
-        elements.delete(track);
-    } finally {
-        internalPause = false;
-    }
+    track.detach();
+    elements.get(track)?.remove();
+    elements.delete(track);
 }
 
 export function syncAudioPlayback(room: Room): void {
@@ -153,25 +132,20 @@ export function syncAudioPlayback(room: Room): void {
 }
 
 export function clearRemoteAudio(): void {
+    clearMicHoldTimer();
     audioHeld = false;
-    internalPause = true;
-    try {
-        elements.clear();
-        els.audioSink.replaceChildren();
-    } finally {
-        internalPause = false;
-    }
-    if (audioCtx) {
-        const ctx = audioCtx;
-        audioCtx = null;
-        audioCtxState = '';
-        void ctx.close().catch(() => {});
-    }
+    elements.clear();
+    els.audioSink.replaceChildren();
     setI18n(els.startAudio, 'room:startAudio');
     els.startAudio.hidden = true;
 }
 
 export function initRoomAudio(): void {
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && audioHeld && state.room) {
+            void resumeMeetingAudio({ silent: true });
+        }
+    });
     els.startAudio.addEventListener(
         'click',
         fireAndForget(async () => {

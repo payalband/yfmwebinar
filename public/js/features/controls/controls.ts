@@ -20,7 +20,7 @@ import { setState, state } from '../../core/state.ts';
 import * as storage from '../../infrastructure/storage.ts';
 import { syncParticipant } from '../tiles/index.ts';
 import { toast } from '../../common/ui/toast.ts';
-import { fireAndForget, formatTime, guarded, mediaErrorMessage } from '../../common/utils.ts';
+import { fieldOf, fireAndForget, formatTime, guarded, mediaErrorMessage } from '../../common/utils.ts';
 import { closeOnClickOutside, closeOnEscape } from '../../common/ui/menu.ts';
 import {
     SCREEN_SHARE_OPTIONS,
@@ -176,12 +176,25 @@ function screenShareBlocked(): boolean {
 function toggleScreen() {
     if (!isScreenSharing(state.room) && screenShareBlocked()) return undefined;
     if (!isScreenSharing(state.room) && !navigator.mediaDevices?.getDisplayMedia) {
-        toast(t('room:moderation.screenShareUnsupported'));
+        toast(t('room:moderation.screenShareUnsupported'), 'info', 5000);
         return undefined;
     }
     return toggleLocalMedia(
         'screen',
-        (room) => setScreenShare(room, !isScreenSharing(room), SCREEN_SHARE_OPTIONS),
+        async (room) => {
+            if (isScreenSharing(room)) {
+                await setScreenShare(room, false);
+                return;
+            }
+            try {
+                await setScreenShare(room, true, SCREEN_SHARE_OPTIONS);
+            } catch (err) {
+                const name = fieldOf(err, 'name');
+                if (name === 'NotAllowedError' || name === 'AbortError') throw err;
+                // Mobile browsers that implement getDisplayMedia often disallow system/tab audio capture.
+                await setScreenShare(room, true, { audio: false });
+            }
+        },
         screenShareFailed,
     );
 }
