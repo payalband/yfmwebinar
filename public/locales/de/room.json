@@ -132,6 +132,7 @@
     "prompt": "Kopieren Sie diesen Einladungslink:"
   },
   "screenShareFailed": "Bildschirmfreigabe fehlgeschlagen: {{message}}",
+  "screenShareNoAudio": "Bildschirm ohne Ton geteilt. Für Videoton aktiviere „Systemaudio teilen“ oder teile einen Browser-Tab.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (Sie)",

@@ -130,6 +130,7 @@
     "prompt": "Salin tautan undangan ini:"
   },
   "screenShareFailed": "Berbagi layar gagal: {{message}}",
+  "screenShareNoAudio": "Layar dibagikan tanpa audio. Untuk menyertakan suara video, aktifkan “Bagikan audio” atau bagikan tab browser.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (Anda)",

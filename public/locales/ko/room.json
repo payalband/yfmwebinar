@@ -130,6 +130,7 @@
     "prompt": "이 초대 링크를 복사하세요:"
   },
   "screenShareFailed": "화면 공유 실패: {{message}}",
+  "screenShareNoAudio": "오디오 없이 화면을 공유 중입니다. 동영상 소리를 포함하려면 “오디오 공유”를 켜거나 브라우저 탭을 공유하세요.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}}(나)",

@@ -100,3 +100,6 @@ export const localMicrophoneTrack = (room: Room | null | undefined): LocalAudioT
 // The browser track of your published screen share, if any.
 export const localScreenShareTrack = (room: Room | null | undefined): MediaStreamTrack | undefined =>
     room?.localParticipant.getTrackPublication(Track.Source.ScreenShare)?.track?.mediaStreamTrack;
+// Whether your active screen share includes a system/tab audio track.
+export const hasLocalScreenShareAudio = (room: Room | null | undefined): boolean =>
+    Boolean(room?.localParticipant.getTrackPublication(Track.Source.ScreenShareAudio)?.track);

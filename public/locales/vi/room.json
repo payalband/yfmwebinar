@@ -130,6 +130,7 @@
     "prompt": "Sao chép liên kết mời này:"
   },
   "screenShareFailed": "Chia sẻ màn hình thất bại: {{message}}",
+  "screenShareNoAudio": "Đang chia sẻ màn hình không có âm thanh. Để phát kèm âm thanh video, hãy bật “Chia sẻ âm thanh” hoặc chia sẻ một thẻ trình duyệt.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (Bạn)",

@@ -113,10 +113,14 @@ export function playRemoteAudio(track: Track): void {
     if (audioHeld) {
         el.muted = true;
         el.pause();
+    } else {
+        el.muted = false;
     }
     elements.get(track)?.remove();
     elements.set(track, el);
     els.audioSink.append(el);
+    if (!audioHeld) void el.play().catch(() => {});
+    if (state.room) syncAudioPlayback(state.room);
 }
 
 export function stopRemoteAudio(track: Track): void {

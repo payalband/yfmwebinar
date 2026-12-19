@@ -134,6 +134,7 @@
     "prompt": "Copie este link de convite:"
   },
   "screenShareFailed": "Falha ao compartilhar a tela: {{message}}",
+  "screenShareNoAudio": "Tela compartilhada sem áudio. Para incluir o som do vídeo, ative “Compartilhar áudio” ou compartilhe uma guia do navegador.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (Você)",

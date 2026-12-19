@@ -136,6 +136,7 @@
     "prompt": "Skopiuj ten link z zaproszeniem:"
   },
   "screenShareFailed": "Nie udało się udostępnić ekranu: {{message}}",
+  "screenShareNoAudio": "Ekran udostępniany bez dźwięku. Aby przesyłać dźwięk wideo, włącz „Udostępnij dźwięk” lub udostępnij kartę przeglądarki.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (Ty)",

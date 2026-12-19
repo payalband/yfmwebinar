@@ -132,6 +132,7 @@
     "prompt": "Bu davet bağlantısını kopyalayın:"
   },
   "screenShareFailed": "Ekran paylaşımı başarısız oldu: {{message}}",
+  "screenShareNoAudio": "Ekran ses olmadan paylaşılıyor. Video sesini eklemek için “Sesi paylaş” seçeneğini açın veya bir tarayıcı sekmesi paylaşın.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (Siz)",

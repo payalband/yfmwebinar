@@ -132,6 +132,7 @@
     "prompt": "Copy this invite link:"
   },
   "screenShareFailed": "Screen sharing failed: {{message}}",
+  "screenShareNoAudio": "Screen shared without audio. To include video sound, turn on “Share audio” or share a browser tab.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (You)",

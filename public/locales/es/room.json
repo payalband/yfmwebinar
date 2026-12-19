@@ -134,6 +134,7 @@
     "prompt": "Copia este enlace de invitación:"
   },
   "screenShareFailed": "No se pudo compartir la pantalla: {{message}}",
+  "screenShareNoAudio": "Pantalla compartida sin audio. Para incluir el sonido del vídeo, activa «Compartir audio» o comparte una pestaña del navegador.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (Tú)",

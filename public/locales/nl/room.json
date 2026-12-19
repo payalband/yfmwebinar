@@ -132,6 +132,7 @@
     "prompt": "Kopieer deze uitnodigingslink:"
   },
   "screenShareFailed": "Scherm delen mislukt: {{message}}",
+  "screenShareNoAudio": "Scherm gedeeld zonder audio. Schakel “Audio delen” in of deel een browsertabblad om videogeluid mee te sturen.",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}} (Jij)",

@@ -130,6 +130,7 @@
     "prompt": "复制此邀请链接："
   },
   "screenShareFailed": "屏幕共享失败：{{message}}",
+  "screenShareNoAudio": "当前共享屏幕不包含音频。如需共享视频声音，请勾选“共享音频”或改为共享浏览器标签页。",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}}（我）",

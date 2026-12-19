@@ -130,6 +130,7 @@
     "prompt": "この招待リンクをコピーしてください："
   },
   "screenShareFailed": "画面を共有できませんでした：{{message}}",
+  "screenShareNoAudio": "音声なしで画面を共有しています。動画の音声を含めるには「音声を共有」をオンにするか、ブラウザのタブを共有してください。",
   "tile": {
     "name": "{{name}}",
     "name_you": "{{name}}（自分）",

@@ -3,6 +3,7 @@ import { els, setPressed, targetElement } from '../../common/dom.ts';
 import { isHandRaised, setHandRaised, toggleHand } from '../hand/index.ts';
 import { locale, onLanguageChanged, setI18n, t } from '../../common/i18n.ts';
 import {
+    hasLocalScreenShareAudio,
     isCameraOn,
     isMicrophoneOn,
     isScreenSharing,
@@ -197,8 +198,18 @@ function toggleScreen() {
             } catch (err) {
                 const name = fieldOf(err, 'name');
                 if (name === 'NotAllowedError' || name === 'AbortError') throw err;
-                // Mobile browsers that implement getDisplayMedia often disallow system/tab audio capture.
-                await setScreenShare(room, true, { audio: false });
+                try {
+                    // Retry with plain audio: true for browsers that reject Chrome-only surface/systemAudio hints.
+                    await setScreenShare(room, true, { audio: true });
+                } catch (audioErr) {
+                    const audioErrName = fieldOf(audioErr, 'name');
+                    if (audioErrName === 'NotAllowedError' || audioErrName === 'AbortError') throw audioErr;
+                    // Mobile browsers that implement getDisplayMedia often disallow system/tab audio capture.
+                    await setScreenShare(room, true, { audio: false });
+                }
+            }
+            if (isScreenSharing(room) && !hasLocalScreenShareAudio(room)) {
+                toast(t('room:screenShareNoAudio'), 'info', 6000);
             }
         },
         screenShareFailed,
