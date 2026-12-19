@@ -14,6 +14,7 @@ import { addPersonMenuItem, extendPeople, onPeopleToggled, setPersonAction } fro
 import type { PersonRowHooks } from '../people/index.ts';
 import type { FeatureHooks } from '../../core/lifecycle.ts';
 import { MENU_GAP, closeOnClickOutside, onMenuKeydown } from '../../common/ui/menu.ts';
+import { setI18n } from '../../common/i18n.ts';
 import { displayName, isAttendee, roleOf } from '../../common/utils.ts';
 import {
     canRemove,
@@ -25,8 +26,10 @@ import {
     setParticipantPermissions,
     setStage,
     spotlightForEveryone,
+    startParticipantVideo,
     stopParticipantVideo,
     transferHost,
+    unmuteParticipant,
 } from './participant-actions.ts';
 
 // ---------- "More actions" menu next to Mute all / Stop all video ----------
@@ -80,14 +83,18 @@ const tileControls: FeatureHooks<TileHooks> = {
             child(el, '.host-actions').remove();
             return;
         }
-        child(el, '.host-mute').addEventListener(
-            'click',
-            (e) => void muteParticipant(identity, currentElement<HTMLButtonElement>(e)),
-        );
-        child(el, '.host-camera-off').addEventListener(
-            'click',
-            (e) => void stopParticipantVideo(identity, currentElement<HTMLButtonElement>(e)),
-        );
+        child(el, '.host-mute').addEventListener('click', (e) => {
+            const btn = currentElement<HTMLButtonElement>(e);
+            const p = state.room?.getParticipantByIdentity(identity);
+            if (!p) return;
+            void (p.isMicrophoneEnabled ? muteParticipant(identity, btn) : unmuteParticipant(identity, btn));
+        });
+        child(el, '.host-camera-off').addEventListener('click', (e) => {
+            const btn = currentElement<HTMLButtonElement>(e);
+            const p = state.room?.getParticipantByIdentity(identity);
+            if (!p) return;
+            void (p.isCameraEnabled ? stopParticipantVideo(identity, btn) : startParticipantVideo(identity, btn));
+        });
         child(el, '.host-kick').addEventListener(
             'click',
             (e) => void kickParticipant(identity, currentElement<HTMLButtonElement>(e)),
@@ -97,29 +104,43 @@ const tileControls: FeatureHooks<TileHooks> = {
         const kick = el.querySelector<HTMLElement>('.host-kick');
         if (kick) kick.hidden = !canRemove(p);
     },
-    // Mute shows while their microphone is on, camera off while their camera is.
+    // Shows mute / camera off while on, and unmute / turn on camera while off.
     onTileMediaChanged: ({ el }, { microphone, camera }) => {
         const mute = el.querySelector<HTMLElement>('.host-mute');
-        if (mute) mute.hidden = !microphone;
+        if (mute) {
+            mute.hidden = false;
+            mute.classList.toggle('is-off', !microphone);
+            const key = microphone ? 'room:tile.mute' : 'room:tile.unmute';
+            setI18n(mute, `[title]${key};[aria-label]${key}`);
+        }
         const cameraOff = el.querySelector<HTMLElement>('.host-camera-off');
-        if (cameraOff) cameraOff.hidden = !camera;
+        if (cameraOff) {
+            cameraOff.hidden = false;
+            cameraOff.classList.toggle('is-off', !camera);
+            const key = camera ? 'room:tile.cameraOff' : 'room:tile.cameraOn';
+            setI18n(cameraOff, `[title]${key};[aria-label]${key}`);
+        }
     },
 };
 
 // ---------- A person's row in the People panel ----------
 
-// Mute and camera off cover the person's microphone / camera status while it's on; the "Hand raised" tag lowers
+// Mute / unmute and camera off / on cover the person's microphone / camera status; the "Hand raised" tag lowers
 // someone else's hand (your own is the hand feature's).
 const personControls: FeatureHooks<PersonRowHooks> = {
     onRowCreated: (row, identity) => {
-        child(row, '.person-mute').addEventListener(
-            'click',
-            (e) => void muteParticipant(identity, currentElement<HTMLButtonElement>(e)),
-        );
-        child(row, '.person-camera-off').addEventListener(
-            'click',
-            (e) => void stopParticipantVideo(identity, currentElement<HTMLButtonElement>(e)),
-        );
+        child(row, '.person-mute').addEventListener('click', (e) => {
+            const btn = currentElement<HTMLButtonElement>(e);
+            const p = state.room?.getParticipantByIdentity(identity);
+            if (!p) return;
+            void (p.isMicrophoneEnabled ? muteParticipant(identity, btn) : unmuteParticipant(identity, btn));
+        });
+        child(row, '.person-camera-off').addEventListener('click', (e) => {
+            const btn = currentElement<HTMLButtonElement>(e);
+            const p = state.room?.getParticipantByIdentity(identity);
+            if (!p) return;
+            void (p.isCameraEnabled ? stopParticipantVideo(identity, btn) : startParticipantVideo(identity, btn));
+        });
         child(row, '.hand-tag').addEventListener('click', (e) => {
             if (identity !== state.room?.localParticipant.identity) {
                 void lowerParticipantHand(identity, currentElement<HTMLButtonElement>(e));
@@ -128,9 +149,15 @@ const personControls: FeatureHooks<PersonRowHooks> = {
     },
     onRowUpdated: (row, p) => {
         const name = displayName(p);
-        const canModerate = state.isModerator && !p.isLocal;
-        setPersonAction(child(row, '.person-mute'), canModerate && p.isMicrophoneEnabled, 'people:row.mute', { name });
-        setPersonAction(child(row, '.person-camera-off'), canModerate && p.isCameraEnabled, 'people:row.cameraOff', {
+        const canModerate = state.isModerator && !p.isLocal && !isAttendee(p);
+        const muteBtn = child(row, '.person-mute');
+        const camBtn = child(row, '.person-camera-off');
+        muteBtn.classList.toggle('is-off', !p.isMicrophoneEnabled);
+        camBtn.classList.toggle('is-off', !p.isCameraEnabled);
+        setPersonAction(muteBtn, canModerate, p.isMicrophoneEnabled ? 'people:row.mute' : 'people:row.unmute', {
+            name,
+        });
+        setPersonAction(camBtn, canModerate, p.isCameraEnabled ? 'people:row.cameraOff' : 'people:row.cameraOn', {
             name,
         });
     },

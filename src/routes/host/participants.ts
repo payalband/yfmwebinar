@@ -26,12 +26,25 @@ export function createParticipantsRouter({
         res.json({ ok: true, muted });
     });
 
+    router.post('/unmute', ...moderatorOnly, async (req, res) => {
+        await participants.requestUnmute(res.locals.host.room, parseTargetIdentity(req.body, res.locals.host.identity));
+        res.json({ ok: true });
+    });
+
     router.post('/camera-off', ...moderatorOnly, async (req, res) => {
         const stopped = await participants.turnOffCamera(
             res.locals.host.room,
             parseTargetIdentity(req.body, res.locals.host.identity),
         );
         res.json({ ok: true, stopped });
+    });
+
+    router.post('/camera-on', ...moderatorOnly, async (req, res) => {
+        await participants.requestCameraOn(
+            res.locals.host.room,
+            parseTargetIdentity(req.body, res.locals.host.identity),
+        );
+        res.json({ ok: true });
     });
 
     router.post('/mute-all', ...moderatorOnly, async (req, res) => {

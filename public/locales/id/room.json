@@ -155,7 +155,9 @@
     "spotlighted": "Disorot untuk semua orang",
     "fullscreen": "Layar penuh",
     "annotate": "Gambar di layar",
-    "stopAnnotating": "Berhenti menggambar"
+    "stopAnnotating": "Berhenti menggambar",
+    "unmute": "Minta nyalakan mikrofon",
+    "cameraOn": "Minta nyalakan kamera"
   },
   "spotlight": {
     "on": "{{name}} disorot untuk semua orang",
@@ -195,7 +197,14 @@
   "hostActions": {
     "muted": "Host membisukan mikrofon Anda",
     "cameraOff": "Host mematikan kamera Anda",
-    "handLowered": "Host menurunkan tangan Anda"
+    "handLowered": "Host menurunkan tangan Anda",
+    "unmuteTitle": "Nyalakan mikrofon?",
+    "unmuteMessage": "Host meminta Anda menyalakan mikrofon.",
+    "unmuteConfirm": "Nyalakan",
+    "cameraOnTitle": "Nyalakan kamera?",
+    "cameraOnMessage": "Host meminta Anda menyalakan kamera.",
+    "cameraOnConfirm": "Nyalakan",
+    "keepOff": "Tetap matikan"
   },
   "webinar": {
     "joinedAsAttendee": "Anda bergabung sebagai penonton. Anda dapat menonton dan chat; angkat tangan untuk meminta bicara.",

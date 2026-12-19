@@ -39,7 +39,9 @@
     "camOff": "カメラ オフ",
     "mute": "{{name}} さんをミュート",
     "cameraOff": "{{name}} さんのカメラをオフにする",
-    "more": "{{name}} さんのその他のオプション"
+    "more": "{{name}} さんのその他のオプション",
+    "unmute": "{{name}} にミュート解除を依頼",
+    "cameraOn": "{{name}} にカメラのオンを依頼"
   },
   "roles": {
     "nowHost": "{{name}} さんがホストになりました",
@@ -65,12 +67,12 @@
     "noOneElse": "会議には他に誰もいません",
     "allMuted": "全員がすでにミュートされています",
     "muteAllTitle": "全員をミュートしますか？",
-    "muteAllMessage": "すべての参加者がミュートされます。参加者は自分でミュートを解除できます。",
+    "muteAllMessage": "ホストと共同ホスト以外の全参加者がミュートされます。",
     "muteAll": "全員をミュート",
     "mutedCount_other": "{{count, number}} 人の参加者をミュートしました",
     "allCamerasOff": "全員のカメラがすでにオフになっています",
     "cameraOffAllTitle": "全員のカメラをオフにしますか？",
-    "cameraOffAllMessage": "すべての参加者のカメラがオフになります。参加者は自分でカメラをオンに戻せます。",
+    "cameraOffAllMessage": "ホストと共同ホスト以外の全参加者のカメラがオフになります。",
     "cameraOffAll": "全員のビデオを停止",
     "camerasOffCount_other": "{{count, number}} 台のカメラをオフにしました",
     "cohostCannotRemove": "共同ホストは、ホストや他の共同ホストを削除できません",
@@ -81,7 +83,9 @@
     "rejoinOpen": "ルームがロックされているか待機室が有効でない限り、再参加できます。",
     "removeAll": "全員を削除",
     "removedCount_other": "{{count, number}} 人の参加者を削除しました",
-    "noneRemoved": "削除された参加者はいません"
+    "noneRemoved": "削除された参加者はいません",
+    "unmuteAsked": "{{name}} にミュート解除を依頼しました",
+    "cameraOnAsked": "{{name}} にカメラのオンを依頼しました"
   },
   "lock": {
     "title": "ルームへのアクセス",

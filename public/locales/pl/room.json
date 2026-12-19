@@ -161,7 +161,9 @@
     "spotlighted": "Wyróżniony dla wszystkich",
     "fullscreen": "Pełny ekran",
     "annotate": "Rysuj na ekranie",
-    "stopAnnotating": "Przestań rysować"
+    "stopAnnotating": "Przestań rysować",
+    "unmute": "Poproś o włączenie mikrofonu",
+    "cameraOn": "Poproś o włączenie kamery"
   },
   "spotlight": {
     "on": "{{name}} jest wyróżniony(-a) dla wszystkich",
@@ -201,7 +203,14 @@
   "hostActions": {
     "muted": "Gospodarz wyciszył Twój mikrofon",
     "cameraOff": "Gospodarz wyłączył Twoją kamerę",
-    "handLowered": "Gospodarz opuścił Twoją rękę"
+    "handLowered": "Gospodarz opuścił Twoją rękę",
+    "unmuteTitle": "Włączyć mikrofon?",
+    "unmuteMessage": "Gospodarz poprosił Cię o włączenie mikrofonu.",
+    "unmuteConfirm": "Włącz",
+    "cameraOnTitle": "Włączyć kamerę?",
+    "cameraOnMessage": "Gospodarz poprosił Cię o włączenie kamery.",
+    "cameraOnConfirm": "Włącz",
+    "keepOff": "Zostaw wyłączone"
   },
   "webinar": {
     "joinedAsAttendee": "Dołączono jako widz. Możesz oglądać i pisać na czacie; podnieś rękę, aby poprosić o głos.",

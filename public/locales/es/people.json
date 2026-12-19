@@ -39,7 +39,9 @@
     "camOff": "Cámara desactivada",
     "mute": "Silenciar a {{name}}",
     "cameraOff": "Desactivar la cámara de {{name}}",
-    "more": "Más opciones para {{name}}"
+    "more": "Más opciones para {{name}}",
+    "unmute": "Pedir a {{name}} que active el micrófono",
+    "cameraOn": "Pedir a {{name}} que encienda la cámara"
   },
   "roles": {
     "nowHost": "{{name}} es ahora el anfitrión",
@@ -65,14 +67,14 @@
     "noOneElse": "No hay nadie más en la reunión",
     "allMuted": "Todos ya están silenciados",
     "muteAllTitle": "¿Silenciar a todos?",
-    "muteAllMessage": "Se silenciará a todos los participantes. Podrán activar su micrófono.",
+    "muteAllMessage": "Se silenciará a todos los participantes excepto anfitriones y coanfitriones.",
     "muteAll": "Silenciar a todos",
     "mutedCount_one": "Se silenció a {{count, number}} participante",
     "mutedCount_many": "Se silenció a {{count, number}} participantes",
     "mutedCount_other": "Se silenció a {{count, number}} participantes",
     "allCamerasOff": "La cámara de todos ya está desactivada",
     "cameraOffAllTitle": "¿Desactivar la cámara de todos?",
-    "cameraOffAllMessage": "Se desactivará la cámara de todos los participantes. Podrán volver a activarla.",
+    "cameraOffAllMessage": "Se apagará la cámara de todos los participantes excepto anfitriones y coanfitriones.",
     "cameraOffAll": "Detener todo el video",
     "camerasOffCount_one": "Se desactivó {{count, number}} cámara",
     "camerasOffCount_many": "Se desactivaron {{count, number}} cámaras",
@@ -89,7 +91,9 @@
     "removedCount_one": "Se quitó a {{count, number}} participante",
     "removedCount_many": "Se quitó a {{count, number}} participantes",
     "removedCount_other": "Se quitó a {{count, number}} participantes",
-    "noneRemoved": "No se quitó a nadie"
+    "noneRemoved": "No se quitó a nadie",
+    "unmuteAsked": "Se pidió a {{name}} que active el micrófono",
+    "cameraOnAsked": "Se pidió a {{name}} que encienda la cámara"
   },
   "lock": {
     "title": "Acceso a la sala",

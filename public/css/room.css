@@ -571,6 +571,15 @@
     height: 18px;
 }
 
+.host-actions button .icon-on,
+.host-actions button.is-off .icon-off {
+    display: none;
+}
+
+.host-actions button.is-off .icon-on {
+    display: block;
+}
+
 .host-actions .host-mute:hover,
 .host-actions .host-camera-off:hover {
     background: rgba(0, 0, 0, 0.75);

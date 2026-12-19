@@ -157,7 +157,9 @@
     "spotlighted": "Herkes için öne çıkarıldı",
     "fullscreen": "Tam ekran",
     "annotate": "Ekrana çiz",
-    "stopAnnotating": "Çizimi durdur"
+    "stopAnnotating": "Çizimi durdur",
+    "unmute": "Mikrofonu açmasını iste",
+    "cameraOn": "Kamerayı açmasını iste"
   },
   "spotlight": {
     "on": "{{name}} herkes için öne çıkarıldı",
@@ -197,7 +199,14 @@
   "hostActions": {
     "muted": "Toplantı sahibi mikrofonunuzu kapattı",
     "cameraOff": "Toplantı sahibi kameranızı kapattı",
-    "handLowered": "Toplantı sahibi elinizi indirdi"
+    "handLowered": "Toplantı sahibi elinizi indirdi",
+    "unmuteTitle": "Mikrofon açılsın mı?",
+    "unmuteMessage": "Yönetici mikrofonunuzu açmanızı istedi.",
+    "unmuteConfirm": "Aç",
+    "cameraOnTitle": "Kamera açılsın mı?",
+    "cameraOnMessage": "Yönetici kameranızı açmanızı istedi.",
+    "cameraOnConfirm": "Aç",
+    "keepOff": "Kapalı tut"
   },
   "webinar": {
     "joinedAsAttendee": "İzleyici olarak katıldınız. İzleyebilir ve sohbet edebilirsiniz; konuşmak için el kaldırın.",

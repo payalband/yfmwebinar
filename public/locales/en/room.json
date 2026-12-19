@@ -157,7 +157,9 @@
     "spotlighted": "In the spotlight for everyone",
     "fullscreen": "Fullscreen",
     "annotate": "Draw on screen",
-    "stopAnnotating": "Stop drawing"
+    "stopAnnotating": "Stop drawing",
+    "unmute": "Ask to unmute",
+    "cameraOn": "Ask to turn on camera"
   },
   "spotlight": {
     "on": "{{name}} is in the spotlight for everyone",
@@ -197,7 +199,14 @@
   "hostActions": {
     "muted": "The host muted your microphone",
     "cameraOff": "The host turned off your camera",
-    "handLowered": "The host lowered your hand"
+    "handLowered": "The host lowered your hand",
+    "unmuteTitle": "Unmute microphone?",
+    "unmuteMessage": "The host asked you to unmute your microphone.",
+    "unmuteConfirm": "Unmute",
+    "cameraOnTitle": "Turn on camera?",
+    "cameraOnMessage": "The host asked you to turn on your camera.",
+    "cameraOnConfirm": "Turn on",
+    "keepOff": "Keep off"
   },
   "webinar": {
     "joinedAsAttendee": "You joined as an attendee. You can watch and chat; raise your hand to ask to speak.",

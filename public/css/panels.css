@@ -1135,11 +1135,17 @@
 }
 
 .person-status .action-icon,
-.person-status button:is(:hover, :focus-visible) .state-icon {
+.person-status .state-icon-off,
+.person-status .action-icon-on,
+.person-status button.is-off .state-icon,
+.person-status button:is(:hover, :focus-visible) .state-icon,
+.person-status button.is-off:is(:hover, :focus-visible) .state-icon-off {
     display: none;
 }
 
-.person-status button:is(:hover, :focus-visible) .action-icon {
+.person-status button.is-off .state-icon-off,
+.person-status button:not(.is-off):is(:hover, :focus-visible) .action-icon,
+.person-status button.is-off:is(:hover, :focus-visible) .action-icon-on {
     display: block;
 }
 

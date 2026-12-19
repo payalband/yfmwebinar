@@ -39,7 +39,9 @@
     "camOff": "الكاميرا متوقفة",
     "mute": "كتم صوت {{name}}",
     "cameraOff": "إيقاف كاميرا {{name}}",
-    "more": "المزيد من الخيارات لـ {{name}}"
+    "more": "المزيد من الخيارات لـ {{name}}",
+    "unmute": "اطلب من {{name}} إلغاء كتم الصوت",
+    "cameraOn": "اطلب من {{name}} تشغيل الكاميرا"
   },
   "roles": {
     "nowHost": "أصبح {{name}} المضيف الآن",
@@ -65,7 +67,7 @@
     "noOneElse": "لا يوجد أحد آخر في الاجتماع",
     "allMuted": "صوت الجميع مكتوم بالفعل",
     "muteAllTitle": "هل تريد كتم صوت الجميع؟",
-    "muteAllMessage": "سيتم كتم صوت جميع المشاركين. ويمكنهم إلغاء كتم الصوت بأنفسهم.",
+    "muteAllMessage": "سيتم كتم صوت جميع المشاركين باستثناء المضيفين والمضيفين المشاركين.",
     "muteAll": "كتم صوت الجميع",
     "mutedCount_zero": "لم يتم كتم صوت أي مشارك",
     "mutedCount_one": "تم كتم صوت مشارك واحد",
@@ -75,7 +77,7 @@
     "mutedCount_other": "تم كتم صوت {{count, number}} مشارك",
     "allCamerasOff": "كاميرات الجميع متوقفة بالفعل",
     "cameraOffAllTitle": "هل تريد إيقاف كاميرات الجميع؟",
-    "cameraOffAllMessage": "سيتم إيقاف كاميرات جميع المشاركين. ويمكنهم إعادة تشغيلها.",
+    "cameraOffAllMessage": "سيتم إيقاف كاميرا جميع المشاركين باستثناء المضيفين والمضيفين المشاركين.",
     "cameraOffAll": "إيقاف كل الفيديوهات",
     "camerasOffCount_zero": "لم يتم إيقاف أي كاميرا",
     "camerasOffCount_one": "تم إيقاف كاميرا واحدة",
@@ -101,7 +103,9 @@
     "removedCount_few": "تمت إزالة {{count, number}} مشاركين",
     "removedCount_many": "تمت إزالة {{count, number}} مشاركًا",
     "removedCount_other": "تمت إزالة {{count, number}} مشارك",
-    "noneRemoved": "لم تتم إزالة أحد"
+    "noneRemoved": "لم تتم إزالة أحد",
+    "unmuteAsked": "تم الطلب من {{name}} إلغاء كتم الصوت",
+    "cameraOnAsked": "تم الطلب من {{name}} تشغيل الكاميرا"
   },
   "lock": {
     "title": "الوصول إلى الغرفة",

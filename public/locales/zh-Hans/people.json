@@ -39,7 +39,9 @@
     "camOff": "摄像头已关闭",
     "mute": "将 {{name}} 静音",
     "cameraOff": "关闭 {{name}} 的摄像头",
-    "more": "{{name}} 的更多选项"
+    "more": "{{name}} 的更多选项",
+    "unmute": "请 {{name}} 取消静音",
+    "cameraOn": "请 {{name}} 开启摄像头"
   },
   "roles": {
     "nowHost": "{{name}} 已成为主持人",
@@ -65,12 +67,12 @@
     "noOneElse": "会议中没有其他人",
     "allMuted": "所有人已处于静音状态",
     "muteAllTitle": "全体静音？",
-    "muteAllMessage": "所有成员将被静音，成员可自行解除静音。",
+    "muteAllMessage": "除主持人和联席主持人外的所有参与者将被静音。",
     "muteAll": "全体静音",
     "mutedCount_other": "已将 {{count, number}} 名成员静音",
     "allCamerasOff": "所有人的摄像头均已关闭",
     "cameraOffAllTitle": "关闭所有人的摄像头？",
-    "cameraOffAllMessage": "所有成员的摄像头将被关闭，成员可自行重新开启。",
+    "cameraOffAllMessage": "除主持人和联席主持人外的所有参与者的摄像头将被关闭。",
     "cameraOffAll": "关闭所有视频",
     "camerasOffCount_other": "已关闭 {{count, number}} 个摄像头",
     "cohostCannotRemove": "联席主持人不能移出主持人或其他联席主持人",
@@ -81,7 +83,9 @@
     "rejoinOpen": "除非锁定会议室或开启等候室，否则他们可以重新加入。",
     "removeAll": "全部移出",
     "removedCount_other": "已移出 {{count, number}} 名成员",
-    "noneRemoved": "未移出任何人"
+    "noneRemoved": "未移出任何人",
+    "unmuteAsked": "已请求 {{name}} 取消静音",
+    "cameraOnAsked": "已请求 {{name}} 开启摄像头"
   },
   "lock": {
     "title": "会议室访问",

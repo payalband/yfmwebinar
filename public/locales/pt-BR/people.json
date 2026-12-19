@@ -39,7 +39,9 @@
     "camOff": "Câmera desligada",
     "mute": "Silenciar {{name}}",
     "cameraOff": "Desligar a câmera de {{name}}",
-    "more": "Mais opções para {{name}}"
+    "more": "Mais opções para {{name}}",
+    "unmute": "Pedir para {{name}} ativar o microfone",
+    "cameraOn": "Pedir para {{name}} ligar a câmera"
   },
   "roles": {
     "nowHost": "{{name}} agora é o anfitrião",
@@ -65,14 +67,14 @@
     "noOneElse": "Não há mais ninguém na reunião",
     "allMuted": "Todos já estão silenciados",
     "muteAllTitle": "Silenciar todos?",
-    "muteAllMessage": "Todos os participantes serão silenciados. Eles podem reativar o próprio som.",
+    "muteAllMessage": "Todos os participantes, exceto anfitriões e coanfitriões, serão silenciados.",
     "muteAll": "Silenciar todos",
     "mutedCount_one": "{{count, number}} participante silenciado",
     "mutedCount_many": "{{count, number}} participantes silenciados",
     "mutedCount_other": "{{count, number}} participantes silenciados",
     "allCamerasOff": "A câmera de todos já está desligada",
     "cameraOffAllTitle": "Desligar a câmera de todos?",
-    "cameraOffAllMessage": "A câmera de todos os participantes será desligada. Eles podem ligá-la novamente.",
+    "cameraOffAllMessage": "A câmera de todos os participantes, exceto anfitriões e coanfitriões, será desligada.",
     "cameraOffAll": "Parar todos os vídeos",
     "camerasOffCount_one": "{{count, number}} câmera desligada",
     "camerasOffCount_many": "{{count, number}} câmeras desligadas",
@@ -89,7 +91,9 @@
     "removedCount_one": "{{count, number}} participante removido",
     "removedCount_many": "{{count, number}} participantes removidos",
     "removedCount_other": "{{count, number}} participantes removidos",
-    "noneRemoved": "Ninguém foi removido"
+    "noneRemoved": "Ninguém foi removido",
+    "unmuteAsked": "Foi pedido para {{name}} ativar o microfone",
+    "cameraOnAsked": "Foi pedido para {{name}} ligar a câmera"
   },
   "lock": {
     "title": "Acesso à sala",

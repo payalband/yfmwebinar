@@ -165,7 +165,9 @@
     "spotlighted": "في دائرة الضوء للجميع",
     "fullscreen": "ملء الشاشة",
     "annotate": "الرسم على الشاشة",
-    "stopAnnotating": "إيقاف الرسم"
+    "stopAnnotating": "إيقاف الرسم",
+    "unmute": "اطلب إلغاء كتم الصوت",
+    "cameraOn": "اطلب تشغيل الكاميرا"
   },
   "spotlight": {
     "on": "{{name}} في دائرة الضوء للجميع",
@@ -205,7 +207,14 @@
   "hostActions": {
     "muted": "كتم المضيف صوت الميكروفون لديك",
     "cameraOff": "أوقف المضيف الكاميرا لديك",
-    "handLowered": "خفض المضيف يدك"
+    "handLowered": "خفض المضيف يدك",
+    "unmuteTitle": "إلغاء كتم الميكروفون؟",
+    "unmuteMessage": "طلب منك المضيف إلغاء كتم الميكروفون.",
+    "unmuteConfirm": "إلغاء الكتم",
+    "cameraOnTitle": "تشغيل الكاميرا؟",
+    "cameraOnMessage": "طلب منك المضيف تشغيل الكاميرا.",
+    "cameraOnConfirm": "تشغيل",
+    "keepOff": "إبقاء الإيقاف"
   },
   "webinar": {
     "joinedAsAttendee": "انضممت كحاضر. يمكنك المشاهدة والدردشة؛ ارفع يدك لتطلب التحدث.",

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { DataPacket_Kind, TrackSource } from 'livekit-server-sdk';
-import { ATTENDEE_ATTRIBUTE, HAND_ATTRIBUTE } from '../../../shared/constants.ts';
+import { ATTENDEE_ATTRIBUTE, HAND_ATTRIBUTE, ROLE_ATTRIBUTE, isModerator } from '../../../shared/constants.ts';
 import type { MediaPerms } from '../../../shared/room-meta.ts';
 import { isNotFound, livekitError } from '../../errors.ts';
 import { createLogger } from '../../logger.ts';
@@ -102,12 +102,12 @@ export function createRoomGateway(
         return tracks.length;
     };
 
-    // Mutes every live `source` track except `exceptIdentity`'s. Returns the identities that were muted.
+    // Mutes every live `source` track except `exceptIdentity`'s and hosts/co-hosts'. Returns the identities that were muted.
     // Participants who leave mid-way are skipped rather than failing the whole request.
     const muteAllTracks = async (room: string, exceptIdentity: string, source: TrackSource): Promise<string[]> => {
         const participants = await call(() => roomService.listParticipants(room), MEETING_NOT_FOUND);
         const targets = participants
-            .filter((p) => p.identity !== exceptIdentity)
+            .filter((p) => p.identity !== exceptIdentity && !isModerator(p.attributes?.[ROLE_ATTRIBUTE]))
             .map((p) => ({ identity: p.identity, tracks: liveTracks(p, source) }))
             .filter((t) => t.tracks.length);
         const results = await Promise.allSettled(

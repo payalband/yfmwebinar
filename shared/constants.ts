@@ -79,6 +79,8 @@ export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
 export const HOST_MESSAGES = Object.freeze({
     MUTED: 'muted',
     CAMERA_OFF: 'camera-off',
+    UNMUTE_REQUEST: 'unmute-request',
+    CAMERA_ON_REQUEST: 'camera-on-request',
     RECORDING: 'recording',
     HAND_LOWERED: 'hand-lowered',
     // To hosts only: the list of people in the waiting room changed.

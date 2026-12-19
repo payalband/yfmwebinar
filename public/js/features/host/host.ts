@@ -11,9 +11,11 @@ import { els } from '../../common/dom.ts';
 import { setI18n, t } from '../../common/i18n.ts';
 import { setState, state } from '../../core/state.ts';
 import * as storage from '../../infrastructure/storage.ts';
+import { confirmDialog } from '../../common/ui/confirm.ts';
 import { toast } from '../../common/ui/toast.ts';
 import { displayName, fireAndForget, guarded, roleOf } from '../../common/utils.ts';
 import type { ParticipantLike } from '../../common/utils.ts';
+import { setCameraOn, setMicrophoneOn } from '../controls/index.ts';
 import { otherRoleChange, ownRoleChange } from './policy.ts';
 import { clearWaitingList, refreshWaiting, resetWaitingRoom } from '../waiting-room/index.ts';
 import { onHostMessage } from '../../core/messages.ts';
@@ -106,11 +108,31 @@ const HOST_ACTION_TOASTS: Partial<Record<HostMessageType, string>> = {
     [HOST_MESSAGES.HAND_LOWERED]: 'room:hostActions.handLowered',
 };
 
+async function promptHostMediaOn(kind: 'mic' | 'camera'): Promise<void> {
+    const room = state.room;
+    if (!room || state.attendee) return;
+    const isMic = kind === 'mic';
+    const alreadyOn = isMic ? room.localParticipant.isMicrophoneEnabled : room.localParticipant.isCameraEnabled;
+    if (alreadyOn) return;
+    const key = isMic ? 'unmute' : 'cameraOn';
+    const ok = await confirmDialog({
+        title: t(`room:hostActions.${key}Title`),
+        message: t(`room:hostActions.${key}Message`),
+        confirmText: t(`room:hostActions.${key}Confirm`),
+        cancelText: t('room:hostActions.keepOff'),
+    });
+    if (!ok || state.room !== room) return;
+    if (isMic) await setMicrophoneOn(true);
+    else await setCameraOn(true);
+}
+
 export function initHostUi(): void {
     for (const type of Object.values(HOST_MESSAGES)) {
         const key = HOST_ACTION_TOASTS[type];
         if (key) onHostMessage(type, () => toast(t(key), 'info', 5000));
     }
+    onHostMessage(HOST_MESSAGES.UNMUTE_REQUEST, () => void promptHostMediaOn('mic'));
+    onHostMessage(HOST_MESSAGES.CAMERA_ON_REQUEST, () => void promptHostMediaOn('camera'));
     initHostControls();
     initPermissionRequests();
     initLock();

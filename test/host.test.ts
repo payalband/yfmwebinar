@@ -74,16 +74,19 @@ test('host can mute, remove and lock', async () => {
     assert.deepEqual(svc.calls.at(-1), ['kick', 'mod-room', guest.identity]);
 });
 
-test('host can mute everyone except themselves', async () => {
+test('host and co-hosts can mute everyone except hosts and co-hosts', async () => {
     const host = await (await postToken({ name: 'Host', room: 'mute-all' })).json();
+    const cohost = await (await postToken({ name: 'Cohost', room: 'mute-all' })).json();
     const a = await (await postToken({ name: 'A', room: 'mute-all' })).json();
     const b = await (await postToken({ name: 'B', room: 'mute-all' })).json();
     const c = await (await postToken({ name: 'C', room: 'mute-all' })).json();
     const mic = (sid: string, muted = false) => ({ sid, source: TrackSource.MICROPHONE, muted });
     svc.connect(host, [mic('TR_host')]);
+    svc.connect(cohost, [mic('TR_cohost')]);
     svc.join('mute-all', a.identity, [mic('TR_a'), { sid: 'TR_a_cam', source: TrackSource.CAMERA, muted: false }]);
     svc.join('mute-all', b.identity, [mic('TR_b', true)]);
     svc.join('mute-all', c.identity, [mic('TR_c')]);
+    assert.equal((await hostPost('cohost', host.token, { identity: cohost.identity, enabled: true })).status, 200);
     svc.calls.length = 0;
 
     assert.equal((await hostPost('mute-all', a.token)).status, 403);
@@ -134,15 +137,18 @@ test("host can turn off one participant's camera", async () => {
     assert.equal(svc.calls.length, 0);
 });
 
-test("host can turn off everyone's camera except their own", async () => {
+test("host and co-hosts can turn off everyone's camera except hosts and co-hosts", async () => {
     const room = 'camera-off-all';
     const host = await (await postToken({ name: 'Host', room })).json();
+    const cohost = await (await postToken({ name: 'Cohost', room })).json();
     const a = await (await postToken({ name: 'A', room })).json();
     const b = await (await postToken({ name: 'B', room })).json();
     const cam = (sid: string, muted = false) => ({ sid, source: TrackSource.CAMERA, muted });
     svc.connect(host, [cam('TR_host')]);
+    svc.connect(cohost, [cam('TR_cohost')]);
     svc.join(room, a.identity, [cam('TR_a'), { sid: 'TR_a_mic', source: TrackSource.MICROPHONE, muted: false }]);
     svc.join(room, b.identity, [cam('TR_b', true)]);
+    assert.equal((await hostPost('cohost', host.token, { identity: cohost.identity, enabled: true })).status, 200);
     svc.calls.length = 0;
 
     assert.equal((await hostPost('camera-off-all', a.token)).status, 403);
@@ -155,6 +161,42 @@ test("host can turn off everyone's camera except their own", async () => {
     const [data] = svc.calls.filter(([type]) => type === 'data');
     assert.equal(data[2], a.identity);
     assert.equal(at(JSON.parse(String(data?.[3])), 'type'), HOST_MESSAGES.CAMERA_OFF);
+});
+
+test('host and co-host can ask a participant to unmute or turn on camera (auto-granting when restricted)', async (t) => {
+    const roomService = fakeRoomService();
+    const own = await startServer(config, { roomService });
+    t.after(() => own.close());
+    const room = 'media-on-req';
+    const host = await (
+        await own.post('/api/token', {
+            name: 'Host',
+            room,
+            moderation: { micHostsOnly: true, cameraHostsOnly: true },
+        })
+    ).json();
+    const guest = await (await own.post('/api/token', { name: 'Guest', room })).json();
+    roomService.connect(host);
+    roomService.connect(guest);
+    roomService.calls.length = 0;
+
+    assert.equal((await own.post('/api/host/unmute', { identity: host.identity }, guest.token)).status, 403);
+    assert.equal((await own.post('/api/host/camera-on', { identity: host.identity }, guest.token)).status, 403);
+
+    const unmuteRes = await own.post('/api/host/unmute', { identity: guest.identity }, host.token);
+    assert.equal(unmuteRes.status, 200);
+    const unmuteMsg = roomService.calls.find(([type]) => type === 'data');
+    assert.equal(unmuteMsg?.[2], guest.identity);
+    assert.equal(at(JSON.parse(String(unmuteMsg?.[3])), 'type'), HOST_MESSAGES.UNMUTE_REQUEST);
+    assert.equal(participantOf(roomService, room, guest.identity).attributes?.perms, 'm');
+
+    roomService.calls.length = 0;
+    const camRes = await own.post('/api/host/camera-on', { identity: guest.identity }, host.token);
+    assert.equal(camRes.status, 200);
+    const camMsg = roomService.calls.find(([type]) => type === 'data');
+    assert.equal(camMsg?.[2], guest.identity);
+    assert.equal(at(JSON.parse(String(camMsg?.[3])), 'type'), HOST_MESSAGES.CAMERA_ON_REQUEST);
+    assert.equal(participantOf(roomService, room, guest.identity).attributes?.perms, 'mc');
 });
 
 test('host can remove everyone; co-hosts keep the host and other co-hosts', async (t) => {

@@ -39,7 +39,9 @@
     "camOff": "Camera đang tắt",
     "mute": "Tắt tiếng {{name}}",
     "cameraOff": "Tắt camera của {{name}}",
-    "more": "Tùy chọn khác cho {{name}}"
+    "more": "Tùy chọn khác cho {{name}}",
+    "unmute": "Yêu cầu {{name}} bật micrô",
+    "cameraOn": "Yêu cầu {{name}} bật camera"
   },
   "roles": {
     "nowHost": "{{name}} hiện là người chủ trì",
@@ -65,12 +67,12 @@
     "noOneElse": "Không có ai khác trong cuộc họp",
     "allMuted": "Mọi người đều đã tắt tiếng",
     "muteAllTitle": "Tắt tiếng mọi người?",
-    "muteAllMessage": "Tất cả người tham gia sẽ bị tắt tiếng. Họ có thể tự bật tiếng.",
+    "muteAllMessage": "Tất cả người tham gia trừ chủ phòng và đồng chủ phòng sẽ bị tắt tiếng.",
     "muteAll": "Tắt tiếng tất cả",
     "mutedCount_other": "Đã tắt tiếng {{count, number}} người tham gia",
     "allCamerasOff": "Camera của mọi người đều đã tắt",
     "cameraOffAllTitle": "Tắt camera của mọi người?",
-    "cameraOffAllMessage": "Camera của tất cả người tham gia sẽ bị tắt. Họ có thể bật lại.",
+    "cameraOffAllMessage": "Camera của tất cả người tham gia trừ chủ phòng và đồng chủ phòng sẽ bị tắt.",
     "cameraOffAll": "Dừng tất cả video",
     "camerasOffCount_other": "Đã tắt {{count, number}} camera",
     "cohostCannotRemove": "Đồng chủ trì không thể xóa người chủ trì hoặc đồng chủ trì khác",
@@ -81,7 +83,9 @@
     "rejoinOpen": "Họ có thể tham gia lại trừ khi phòng bị khóa hoặc có phòng chờ.",
     "removeAll": "Xóa tất cả",
     "removedCount_other": "Đã xóa {{count, number}} người tham gia",
-    "noneRemoved": "Không có ai bị xóa"
+    "noneRemoved": "Không có ai bị xóa",
+    "unmuteAsked": "Đã yêu cầu {{name}} bật micrô",
+    "cameraOnAsked": "Đã yêu cầu {{name}} bật camera"
   },
   "lock": {
     "title": "Quyền vào phòng",

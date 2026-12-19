@@ -39,7 +39,9 @@
     "camOff": "Kamera wyłączona",
     "mute": "Wycisz: {{name}}",
     "cameraOff": "Wyłącz kamerę: {{name}}",
-    "more": "Więcej opcji: {{name}}"
+    "more": "Więcej opcji: {{name}}",
+    "unmute": "Poproś {{name}} o włączenie mikrofonu",
+    "cameraOn": "Poproś {{name}} o włączenie kamery"
   },
   "roles": {
     "nowHost": "{{name}} jest teraz gospodarzem",
@@ -65,7 +67,7 @@
     "noOneElse": "Na spotkaniu nie ma nikogo więcej",
     "allMuted": "Wszyscy są już wyciszeni",
     "muteAllTitle": "Wyciszyć wszystkich?",
-    "muteAllMessage": "Wszyscy uczestnicy zostaną wyciszeni. Mogą sami wyłączyć wyciszenie.",
+    "muteAllMessage": "Wszyscy uczestnicy oprócz gospodarzy i współgospodarzy zostaną wyciszeni.",
     "muteAll": "Wycisz wszystkich",
     "mutedCount_one": "Wyciszono {{count, number}} uczestnika",
     "mutedCount_few": "Wyciszono {{count, number}} uczestników",
@@ -73,7 +75,7 @@
     "mutedCount_other": "Wyciszono {{count, number}} uczestnika",
     "allCamerasOff": "Kamery wszystkich są już wyłączone",
     "cameraOffAllTitle": "Wyłączyć kamery wszystkim?",
-    "cameraOffAllMessage": "Wszystkim uczestnikom zostaną wyłączone kamery. Mogą je ponownie włączyć.",
+    "cameraOffAllMessage": "Kamery wszystkich uczestników oprócz gospodarzy i współgospodarzy zostaną wyłączone.",
     "cameraOffAll": "Zatrzymaj wszystkie wideo",
     "camerasOffCount_one": "Wyłączono {{count, number}} kamerę",
     "camerasOffCount_few": "Wyłączono {{count, number}} kamery",
@@ -93,7 +95,9 @@
     "removedCount_few": "Usunięto {{count, number}} uczestników",
     "removedCount_many": "Usunięto {{count, number}} uczestników",
     "removedCount_other": "Usunięto {{count, number}} uczestnika",
-    "noneRemoved": "Nikt nie został usunięty"
+    "noneRemoved": "Nikt nie został usunięty",
+    "unmuteAsked": "Poproszono {{name}} o włączenie mikrofonu",
+    "cameraOnAsked": "Poproszono {{name}} o włączenie kamery"
   },
   "lock": {
     "title": "Dostęp do pokoju",

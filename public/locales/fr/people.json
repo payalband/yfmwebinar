@@ -39,7 +39,9 @@
     "camOff": "Caméra désactivée",
     "mute": "Couper le micro de {{name}}",
     "cameraOff": "Désactiver la caméra de {{name}}",
-    "more": "Plus d'options pour {{name}}"
+    "more": "Plus d'options pour {{name}}",
+    "unmute": "Demander à {{name}} de réactiver le micro",
+    "cameraOn": "Demander à {{name}} d’activer la caméra"
   },
   "roles": {
     "nowHost": "{{name}} est maintenant l'hôte",
@@ -65,14 +67,14 @@
     "noOneElse": "Personne d'autre ne participe à la réunion",
     "allMuted": "Le micro de tout le monde est déjà coupé",
     "muteAllTitle": "Couper le micro de tout le monde ?",
-    "muteAllMessage": "Le micro de tous les participants sera coupé. Ils pourront le réactiver eux-mêmes.",
+    "muteAllMessage": "Tous les participants sauf les hôtes et co-hôtes seront coupés.",
     "muteAll": "Couper tous les micros",
     "mutedCount_one": "Micro coupé pour {{count, number}} participant",
     "mutedCount_many": "Micro coupé pour {{count, number}} participants",
     "mutedCount_other": "Micro coupé pour {{count, number}} participants",
     "allCamerasOff": "La caméra de tout le monde est déjà désactivée",
     "cameraOffAllTitle": "Désactiver la caméra de tout le monde ?",
-    "cameraOffAllMessage": "La caméra de tous les participants sera désactivée. Ils pourront la réactiver.",
+    "cameraOffAllMessage": "La caméra de tous les participants sauf les hôtes et co-hôtes sera éteinte.",
     "cameraOffAll": "Arrêter toutes les vidéos",
     "camerasOffCount_one": "{{count, number}} caméra désactivée",
     "camerasOffCount_many": "{{count, number}} caméras désactivées",
@@ -89,7 +91,9 @@
     "removedCount_one": "{{count, number}} participant retiré",
     "removedCount_many": "{{count, number}} participants retirés",
     "removedCount_other": "{{count, number}} participants retirés",
-    "noneRemoved": "Personne n'a été retiré"
+    "noneRemoved": "Personne n'a été retiré",
+    "unmuteAsked": "Il a été demandé à {{name}} de réactiver le micro",
+    "cameraOnAsked": "Il a été demandé à {{name}} d’activer la caméra"
   },
   "lock": {
     "title": "Accès à la salle",

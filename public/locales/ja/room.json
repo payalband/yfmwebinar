@@ -155,7 +155,9 @@
     "spotlighted": "全員にスポットライト中",
     "fullscreen": "全画面表示",
     "annotate": "画面に描く",
-    "stopAnnotating": "描画を終了"
+    "stopAnnotating": "描画を終了",
+    "unmute": "ミュート解除を依頼",
+    "cameraOn": "カメラのオンを依頼"
   },
   "spotlight": {
     "on": "{{name}} さんが全員にスポットライト表示されています",
@@ -195,7 +197,14 @@
   "hostActions": {
     "muted": "ホストがあなたのマイクをミュートしました",
     "cameraOff": "ホストがあなたのカメラをオフにしました",
-    "handLowered": "ホストがあなたの手を下ろしました"
+    "handLowered": "ホストがあなたの手を下ろしました",
+    "unmuteTitle": "マイクのミュートを解除しますか？",
+    "unmuteMessage": "ホストがマイクのミュート解除をリクエストしました。",
+    "unmuteConfirm": "解除する",
+    "cameraOnTitle": "カメラをオンにしますか？",
+    "cameraOnMessage": "ホストがカメラをオンにするようリクエストしました。",
+    "cameraOnConfirm": "オンにする",
+    "keepOff": "オフのまま"
   },
   "webinar": {
     "joinedAsAttendee": "視聴者として参加しました。視聴とチャットができます。発言するには手を挙げてください。",

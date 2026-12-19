@@ -2,6 +2,7 @@
 // What hosts and co-hosts do to the people in the meeting: one person (mute, camera off, lower hand, spotlight,
 // remove, co-host, stage, make host) or everyone (mute all, stop all video, remove all). Each runs from a button,
 // disabled while it does.
+import { isModerator } from '../../../../shared/constants.ts';
 import type { MediaPerms, SpotlightType } from '../../../../shared/room-meta.ts';
 import type { HostActionBody, HostActionName, HostActionResult } from '../../../../shared/api.ts';
 import { hostAction } from '../../infrastructure/api.ts';
@@ -39,9 +40,21 @@ export function muteParticipant(identity: string, btn: HTMLButtonElement): Promi
     );
 }
 
+export function unmuteParticipant(identity: string, btn: HTMLButtonElement): Promise<void> {
+    return runHostAction(btn, 'unmute', { identity }, () =>
+        toast(t('people:actions.unmuteAsked', { name: participantName(identity) })),
+    );
+}
+
 export function stopParticipantVideo(identity: string, btn: HTMLButtonElement): Promise<void> {
     return runHostAction(btn, 'camera-off', { identity }, () =>
         toast(t('people:actions.cameraOff', { name: participantName(identity) })),
+    );
+}
+
+export function startParticipantVideo(identity: string, btn: HTMLButtonElement): Promise<void> {
+    return runHostAction(btn, 'camera-on', { identity }, () =>
+        toast(t('people:actions.cameraOnAsked', { name: participantName(identity) })),
     );
 }
 
@@ -152,7 +165,8 @@ async function turnOffForAll<A extends 'mute-all' | 'camera-off-all'>({
 }: BulkMedia<A>): Promise<void> {
     const others = remotePeople(state.room);
     if (!others.length) return toast(t('people:actions.noOneElse'));
-    if (!others.some(isOn)) return toast(t(`people:actions.${allOff}`));
+    const targets = others.filter((p) => !isModerator(roleOf(p)));
+    if (!targets.length || !targets.some(isOn)) return toast(t(`people:actions.${allOff}`));
 
     const ok = await confirmDialog({
         title: t(`people:actions.${confirm}Title`),

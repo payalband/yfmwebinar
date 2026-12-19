@@ -39,7 +39,9 @@
     "camOff": "카메라 꺼짐",
     "mute": "{{name}}님 음소거",
     "cameraOff": "{{name}}님의 카메라 끄기",
-    "more": "{{name}}님에 대한 추가 옵션"
+    "more": "{{name}}님에 대한 추가 옵션",
+    "unmute": "{{name}}님에게 음소거 해제 요청",
+    "cameraOn": "{{name}}님에게 카메라 켜기 요청"
   },
   "roles": {
     "nowHost": "{{name}}님이 이제 호스트입니다",
@@ -65,12 +67,12 @@
     "noOneElse": "회의에 다른 참가자가 없습니다",
     "allMuted": "모든 참가자가 이미 음소거되어 있습니다",
     "muteAllTitle": "모든 참가자를 음소거할까요?",
-    "muteAllMessage": "모든 참가자가 음소거됩니다. 참가자는 직접 음소거를 해제할 수 있습니다.",
+    "muteAllMessage": "호스트와 공동 호스트를 제외한 모든 참가자가 음소거됩니다.",
     "muteAll": "모두 음소거",
     "mutedCount_other": "참가자 {{count, number}}명을 음소거했습니다",
     "allCamerasOff": "모든 참가자의 카메라가 이미 꺼져 있습니다",
     "cameraOffAllTitle": "모든 참가자의 카메라를 끌까요?",
-    "cameraOffAllMessage": "모든 참가자의 카메라가 꺼집니다. 참가자는 다시 카메라를 켤 수 있습니다.",
+    "cameraOffAllMessage": "호스트와 공동 호스트를 제외한 모든 참가자의 카메라가 꺼집니다.",
     "cameraOffAll": "모든 비디오 중지",
     "camerasOffCount_other": "카메라 {{count, number}}대를 껐습니다",
     "cohostCannotRemove": "공동 호스트는 호스트나 다른 공동 호스트를 내보낼 수 없습니다",
@@ -81,7 +83,9 @@
     "rejoinOpen": "회의실이 잠겨 있거나 대기실이 켜져 있지 않으면 다시 참가할 수 있습니다.",
     "removeAll": "모두 내보내기",
     "removedCount_other": "참가자 {{count, number}}명을 내보냈습니다",
-    "noneRemoved": "내보낸 참가자가 없습니다"
+    "noneRemoved": "내보낸 참가자가 없습니다",
+    "unmuteAsked": "{{name}}님에게 음소거 해제를 요청했습니다",
+    "cameraOnAsked": "{{name}}님에게 카메라 켜기를 요청했습니다"
   },
   "lock": {
     "title": "회의실 액세스",

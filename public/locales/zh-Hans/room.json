@@ -155,7 +155,9 @@
     "spotlighted": "已为所有人设为焦点",
     "fullscreen": "全屏",
     "annotate": "在屏幕上绘制",
-    "stopAnnotating": "停止绘制"
+    "stopAnnotating": "停止绘制",
+    "unmute": "请求取消静音",
+    "cameraOn": "请求开启摄像头"
   },
   "spotlight": {
     "on": "{{name}} 已为所有人设为焦点",
@@ -195,7 +197,14 @@
   "hostActions": {
     "muted": "主持人已将您静音",
     "cameraOff": "主持人已关闭您的摄像头",
-    "handLowered": "主持人已将您的手放下"
+    "handLowered": "主持人已将您的手放下",
+    "unmuteTitle": "开启麦克风？",
+    "unmuteMessage": "主持人请求你开启麦克风。",
+    "unmuteConfirm": "开启",
+    "cameraOnTitle": "开启摄像头？",
+    "cameraOnMessage": "主持人请求你开启摄像头。",
+    "cameraOnConfirm": "开启",
+    "keepOff": "保持关闭"
   },
   "webinar": {
     "joinedAsAttendee": "您以观众身份加入。您可以观看和聊天；如需发言，请举手。",

@@ -39,7 +39,9 @@
     "camOff": "Kamera mati",
     "mute": "Bisukan {{name}}",
     "cameraOff": "Matikan kamera {{name}}",
-    "more": "Opsi lainnya untuk {{name}}"
+    "more": "Opsi lainnya untuk {{name}}",
+    "unmute": "Minta {{name}} menyalakan mikrofon",
+    "cameraOn": "Minta {{name}} menyalakan kamera"
   },
   "roles": {
     "nowHost": "{{name}} sekarang menjadi host",
@@ -65,12 +67,12 @@
     "noOneElse": "Tidak ada orang lain di rapat",
     "allMuted": "Semua orang sudah dibisukan",
     "muteAllTitle": "Bisukan semua orang?",
-    "muteAllMessage": "Semua peserta akan dibisukan. Mereka dapat menyalakan suaranya sendiri.",
+    "muteAllMessage": "Semua peserta kecuali host dan co-host akan dibisukan.",
     "muteAll": "Bisukan semua",
     "mutedCount_other": "{{count, number}} peserta dibisukan",
     "allCamerasOff": "Kamera semua orang sudah mati",
     "cameraOffAllTitle": "Matikan kamera semua orang?",
-    "cameraOffAllMessage": "Kamera semua peserta akan dimatikan. Mereka dapat menyalakannya kembali.",
+    "cameraOffAllMessage": "Kamera semua peserta kecuali host dan co-host akan dimatikan.",
     "cameraOffAll": "Hentikan semua video",
     "camerasOffCount_other": "{{count, number}} kamera dimatikan",
     "cohostCannotRemove": "Co-host tidak dapat mengeluarkan host atau co-host lain",
@@ -81,7 +83,9 @@
     "rejoinOpen": "Mereka dapat bergabung kembali kecuali ruang dikunci atau memiliki ruang tunggu.",
     "removeAll": "Keluarkan semua",
     "removedCount_other": "{{count, number}} peserta dikeluarkan",
-    "noneRemoved": "Tidak ada yang dikeluarkan"
+    "noneRemoved": "Tidak ada yang dikeluarkan",
+    "unmuteAsked": "Meminta {{name}} menyalakan mikrofon",
+    "cameraOnAsked": "Meminta {{name}} menyalakan kamera"
   },
   "lock": {
     "title": "Akses ruang",

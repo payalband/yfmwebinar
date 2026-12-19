@@ -39,7 +39,9 @@
     "camOff": "Camera uit",
     "mute": "{{name}} dempen",
     "cameraOff": "Camera van {{name}} uitzetten",
-    "more": "Meer opties voor {{name}}"
+    "more": "Meer opties voor {{name}}",
+    "unmute": "{{name}} vragen het geluid in te schakelen",
+    "cameraOn": "{{name}} vragen de camera aan te zetten"
   },
   "roles": {
     "nowHost": "{{name}} is nu de host",
@@ -65,13 +67,13 @@
     "noOneElse": "Er is verder niemand in de vergadering",
     "allMuted": "Iedereen is al gedempt",
     "muteAllTitle": "Iedereen dempen?",
-    "muteAllMessage": "Alle deelnemers worden gedempt. Ze kunnen hun microfoon zelf weer aanzetten.",
+    "muteAllMessage": "Alle deelnemers behalve hosts en co-hosts worden gedempt.",
     "muteAll": "Iedereen dempen",
     "mutedCount_one": "{{count, number}} deelnemer gedempt",
     "mutedCount_other": "{{count, number}} deelnemers gedempt",
     "allCamerasOff": "De camera van iedereen staat al uit",
     "cameraOffAllTitle": "Camera van iedereen uitzetten?",
-    "cameraOffAllMessage": "De camera van alle deelnemers wordt uitgezet. Ze kunnen hem zelf weer aanzetten.",
+    "cameraOffAllMessage": "De camera van alle deelnemers behalve hosts en co-hosts wordt uitgeschakeld.",
     "cameraOffAll": "Alle video stoppen",
     "camerasOffCount_one": "{{count, number}} camera uitgezet",
     "camerasOffCount_other": "{{count, number}} camera's uitgezet",
@@ -85,7 +87,9 @@
     "removeAll": "Iedereen verwijderen",
     "removedCount_one": "{{count, number}} deelnemer verwijderd",
     "removedCount_other": "{{count, number}} deelnemers verwijderd",
-    "noneRemoved": "Er is niemand verwijderd"
+    "noneRemoved": "Er is niemand verwijderd",
+    "unmuteAsked": "{{name}} is gevraagd het geluid in te schakelen",
+    "cameraOnAsked": "{{name}} is gevraagd de camera aan te zetten"
   },
   "lock": {
     "title": "Toegang tot ruimte",

@@ -157,7 +157,9 @@
     "spotlighted": "Für alle hervorgehoben",
     "fullscreen": "Vollbild",
     "annotate": "Auf dem Bildschirm zeichnen",
-    "stopAnnotating": "Zeichnen beenden"
+    "stopAnnotating": "Zeichnen beenden",
+    "unmute": "Stummschaltung aufheben anfragen",
+    "cameraOn": "Kamera einschalten anfragen"
   },
   "spotlight": {
     "on": "{{name}} ist für alle hervorgehoben",
@@ -197,7 +199,14 @@
   "hostActions": {
     "muted": "Der Host hat Ihr Mikrofon stummgeschaltet",
     "cameraOff": "Der Host hat Ihre Kamera ausgeschaltet",
-    "handLowered": "Der Host hat Ihre Hand gesenkt"
+    "handLowered": "Der Host hat Ihre Hand gesenkt",
+    "unmuteTitle": "Mikrofon einschalten?",
+    "unmuteMessage": "Der Host bittet dich, dein Mikrofon einzuschalten.",
+    "unmuteConfirm": "Einschalten",
+    "cameraOnTitle": "Kamera einschalten?",
+    "cameraOnMessage": "Der Host bittet dich, deine Kamera einzuschalten.",
+    "cameraOnConfirm": "Einschalten",
+    "keepOff": "Aus lassen"
   },
   "webinar": {
     "joinedAsAttendee": "Sie sind als Zuschauer beigetreten. Sie können zuschauen und chatten; heben Sie die Hand, um sich zu Wort zu melden.",

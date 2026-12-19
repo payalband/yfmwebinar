@@ -37,7 +37,33 @@ export function createParticipantControls({
         return stopped;
     }
 
-    // Everyone but `except`. Return how many people were muted / had their camera turned off.
+    // Grants `kind` if room moderation restricts it, then asks the participant to turn it on (browsers don't let
+    // the server silently unmute someone's microphone or camera hardware).
+    async function requestMediaOn(
+        room: string,
+        identity: string,
+        kind: 'mic' | 'camera',
+        message: PlainHostMessageType,
+    ): Promise<void> {
+        const participant = await gateway.getParticipant(room, identity);
+        if (!isModerator(roleOf(participant)) && !isAttendee(participant)) {
+            const settings = await roomSettings.getModeration(room);
+            const restricted = kind === 'mic' ? settings.micHostsOnly : settings.cameraHostsOnly;
+            const current = parseMediaPerms(participant.attributes?.[PERMS_ATTRIBUTE]);
+            if (restricted && !current[kind]) {
+                await setPermissions(room, identity, { [kind]: true });
+            }
+        }
+        await notify(room, identity, message);
+    }
+
+    const requestUnmute = (room: string, identity: string): Promise<void> =>
+        requestMediaOn(room, identity, 'mic', HOST_MESSAGES.UNMUTE_REQUEST);
+
+    const requestCameraOn = (room: string, identity: string): Promise<void> =>
+        requestMediaOn(room, identity, 'camera', HOST_MESSAGES.CAMERA_ON_REQUEST);
+
+    // Everyone except `except` and hosts/co-hosts. Return how many people were muted / had their camera turned off.
     async function muteAll(room: string, except: string): Promise<number> {
         const muted = await gateway.muteAllMicrophones(room, except);
         await notifyAll(room, muted, HOST_MESSAGES.MUTED);
@@ -100,7 +126,18 @@ export function createParticipantControls({
         return next;
     }
 
-    return { mute, turnOffCamera, muteAll, turnOffAllCameras, lowerHand, setPermissions, remove, removeEveryone };
+    return {
+        mute,
+        requestUnmute,
+        turnOffCamera,
+        requestCameraOn,
+        muteAll,
+        turnOffAllCameras,
+        lowerHand,
+        setPermissions,
+        remove,
+        removeEveryone,
+    };
 }
 
 export type ParticipantControls = ReturnType<typeof createParticipantControls>;

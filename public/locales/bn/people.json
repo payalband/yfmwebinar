@@ -39,7 +39,9 @@
     "camOff": "ক্যামেরা বন্ধ",
     "mute": "{{name}}-কে মিউট করুন",
     "cameraOff": "{{name}}-এর ক্যামেরা বন্ধ করুন",
-    "more": "{{name}}-এর জন্য আরও বিকল্প"
+    "more": "{{name}}-এর জন্য আরও বিকল্প",
+    "unmute": "{{name}}-কে আনমিউট করতে বলুন",
+    "cameraOn": "{{name}}-কে ক্যামেরা চালু করতে বলুন"
   },
   "roles": {
     "nowHost": "{{name}} এখন হোস্ট",
@@ -65,13 +67,13 @@
     "noOneElse": "মিটিংয়ে আর কেউ নেই",
     "allMuted": "সবাই ইতিমধ্যে মিউট আছেন",
     "muteAllTitle": "সবাইকে মিউট করবেন?",
-    "muteAllMessage": "সব অংশগ্রহণকারী মিউট হবেন। তাঁরা নিজেরাই আনমিউট করতে পারবেন।",
+    "muteAllMessage": "হোস্ট ও কো-হোস্ট ছাড়া সবাই মিউট হয়ে যাবে। তারা নিজেরাই আনমিউট করতে পারবেন।",
     "muteAll": "সবাইকে মিউট করুন",
     "mutedCount_one": "{{count, number}} জন অংশগ্রহণকারীকে মিউট করা হয়েছে",
     "mutedCount_other": "{{count, number}} জন অংশগ্রহণকারীকে মিউট করা হয়েছে",
     "allCamerasOff": "সবার ক্যামেরা ইতিমধ্যে বন্ধ",
     "cameraOffAllTitle": "সবার ক্যামেরা বন্ধ করবেন?",
-    "cameraOffAllMessage": "সব অংশগ্রহণকারীর ক্যামেরা বন্ধ হবে। তাঁরা আবার চালু করতে পারবেন।",
+    "cameraOffAllMessage": "হোস্ট ও কো-হোস্ট ছাড়া সবার ক্যামেরা বন্ধ হয়ে যাবে। তারা আবার চালু করতে পারবেন।",
     "cameraOffAll": "সব ভিডিও বন্ধ করুন",
     "camerasOffCount_one": "{{count, number}}টি ক্যামেরা বন্ধ করা হয়েছে",
     "camerasOffCount_other": "{{count, number}}টি ক্যামেরা বন্ধ করা হয়েছে",
@@ -85,7 +87,9 @@
     "removeAll": "সবাইকে সরান",
     "removedCount_one": "{{count, number}} জন অংশগ্রহণকারীকে সরানো হয়েছে",
     "removedCount_other": "{{count, number}} জন অংশগ্রহণকারীকে সরানো হয়েছে",
-    "noneRemoved": "কাউকে সরানো হয়নি"
+    "noneRemoved": "কাউকে সরানো হয়নি",
+    "unmuteAsked": "{{name}}-কে আনমিউট করতে বলা হয়েছে",
+    "cameraOnAsked": "{{name}}-কে ক্যামেরা চালু করতে বলা হয়েছে"
   },
   "lock": {
     "title": "রুম অ্যাক্সেস",

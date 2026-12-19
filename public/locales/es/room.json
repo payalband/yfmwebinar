@@ -159,7 +159,9 @@
     "spotlighted": "Destacado para todos",
     "fullscreen": "Pantalla completa",
     "annotate": "Dibujar en la pantalla",
-    "stopAnnotating": "Dejar de dibujar"
+    "stopAnnotating": "Dejar de dibujar",
+    "unmute": "Pedir activar micrófono",
+    "cameraOn": "Pedir encender cámara"
   },
   "spotlight": {
     "on": "{{name}} está destacado para todos",
@@ -199,7 +201,14 @@
   "hostActions": {
     "muted": "El anfitrión silenció tu micrófono",
     "cameraOff": "El anfitrión desactivó tu cámara",
-    "handLowered": "El anfitrión bajó tu mano"
+    "handLowered": "El anfitrión bajó tu mano",
+    "unmuteTitle": "¿Activar micrófono?",
+    "unmuteMessage": "El anfitrión te pidió que actives el micrófono.",
+    "unmuteConfirm": "Activar",
+    "cameraOnTitle": "¿Encender cámara?",
+    "cameraOnMessage": "El anfitrión te pidió que enciendas la cámara.",
+    "cameraOnConfirm": "Encender",
+    "keepOff": "Mantener apagado"
   },
   "webinar": {
     "joinedAsAttendee": "Te uniste como asistente. Puedes mirar y chatear; levanta la mano para pedir la palabra.",

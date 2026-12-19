@@ -216,7 +216,9 @@ export interface HostActions {
     webinar: { body: { enabled: boolean }; response: Ok<{ enabled: boolean; onStage: number }> };
     stage: { body: Target & { onStage: boolean }; response: Ok<{ onStage: boolean; changed: boolean }> };
     mute: { body: Target; response: Ok<{ muted: number }> };
+    unmute: { body: Target; response: Ok };
     'camera-off': { body: Target; response: Ok<{ stopped: number }> };
+    'camera-on': { body: Target; response: Ok };
     'mute-all': { body: object; response: Ok<{ muted: number }> };
     'camera-off-all': { body: object; response: Ok<{ stopped: number }> };
     permissions: {

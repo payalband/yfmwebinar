@@ -38,6 +38,8 @@ export interface WaitingGuest {
 export type HostMessage =
     | { type: typeof HOST_MESSAGES.MUTED }
     | { type: typeof HOST_MESSAGES.CAMERA_OFF }
+    | { type: typeof HOST_MESSAGES.UNMUTE_REQUEST }
+    | { type: typeof HOST_MESSAGES.CAMERA_ON_REQUEST }
     | { type: typeof HOST_MESSAGES.HAND_LOWERED }
     | { type: typeof HOST_MESSAGES.STOP_RECORDING }
     | { type: typeof HOST_MESSAGES.RECORDING; active: boolean }

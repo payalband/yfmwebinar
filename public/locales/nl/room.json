@@ -157,7 +157,9 @@
     "spotlighted": "Uitgelicht voor iedereen",
     "fullscreen": "Volledig scherm",
     "annotate": "Op scherm tekenen",
-    "stopAnnotating": "Stoppen met tekenen"
+    "stopAnnotating": "Stoppen met tekenen",
+    "unmute": "Vragen geluid in te schakelen",
+    "cameraOn": "Vragen camera aan te zetten"
   },
   "spotlight": {
     "on": "{{name}} is uitgelicht voor iedereen",
@@ -197,7 +199,14 @@
   "hostActions": {
     "muted": "De host heeft je microfoon gedempt",
     "cameraOff": "De host heeft je camera uitgezet",
-    "handLowered": "De host heeft je hand laten zakken"
+    "handLowered": "De host heeft je hand laten zakken",
+    "unmuteTitle": "Microfoon inschakelen?",
+    "unmuteMessage": "De host vraagt je om je microfoon in te schakelen.",
+    "unmuteConfirm": "Inschakelen",
+    "cameraOnTitle": "Camera inschakelen?",
+    "cameraOnMessage": "De host vraagt je om je camera aan te zetten.",
+    "cameraOnConfirm": "Inschakelen",
+    "keepOff": "Uit laten"
   },
   "webinar": {
     "joinedAsAttendee": "Je neemt deel als toeschouwer. Je kunt kijken en chatten; steek je hand op om te vragen of je mag spreken.",

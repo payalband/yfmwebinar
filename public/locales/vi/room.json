@@ -155,7 +155,9 @@
     "spotlighted": "Đang được làm nổi bật cho mọi người",
     "fullscreen": "Toàn màn hình",
     "annotate": "Vẽ trên màn hình",
-    "stopAnnotating": "Dừng vẽ"
+    "stopAnnotating": "Dừng vẽ",
+    "unmute": "Yêu cầu bật micrô",
+    "cameraOn": "Yêu cầu bật camera"
   },
   "spotlight": {
     "on": "{{name}} đang được làm nổi bật cho mọi người",
@@ -195,7 +197,14 @@
   "hostActions": {
     "muted": "Người chủ trì đã tắt micrô của bạn",
     "cameraOff": "Người chủ trì đã tắt camera của bạn",
-    "handLowered": "Người chủ trì đã hạ tay của bạn"
+    "handLowered": "Người chủ trì đã hạ tay của bạn",
+    "unmuteTitle": "Bật micrô?",
+    "unmuteMessage": "Chủ phòng đã yêu cầu bạn bật micrô.",
+    "unmuteConfirm": "Bật",
+    "cameraOnTitle": "Bật camera?",
+    "cameraOnMessage": "Chủ phòng đã yêu cầu bạn bật camera.",
+    "cameraOnConfirm": "Bật",
+    "keepOff": "Giữ tắt"
   },
   "webinar": {
     "joinedAsAttendee": "Bạn đã tham gia với tư cách người xem. Bạn có thể xem và trò chuyện; hãy giơ tay để xin phát biểu.",

@@ -39,7 +39,9 @@
     "camOff": "Камеру вимкнено",
     "mute": "Вимкнути мікрофон {{name}}",
     "cameraOff": "Вимкнути камеру {{name}}",
-    "more": "Інші параметри для {{name}}"
+    "more": "Інші параметри для {{name}}",
+    "unmute": "Попросити {{name}} увімкнути мікрофон",
+    "cameraOn": "Попросити {{name}} увімкнути камеру"
   },
   "roles": {
     "nowHost": "{{name}} тепер організатор",
@@ -65,7 +67,7 @@
     "noOneElse": "На зустрічі більше нікого немає",
     "allMuted": "У всіх уже вимкнено мікрофон",
     "muteAllTitle": "Вимкнути мікрофон усім?",
-    "muteAllMessage": "У всіх учасників буде вимкнено мікрофон. Вони зможуть увімкнути його самі.",
+    "muteAllMessage": "Усі учасники, крім організаторів і співорганізаторів, будуть вимкнені.",
     "muteAll": "Вимкнути звук усім",
     "mutedCount_one": "Звук вимкнено в {{count, number}} учасника",
     "mutedCount_few": "Звук вимкнено в {{count, number}} учасників",
@@ -73,7 +75,7 @@
     "mutedCount_other": "Звук вимкнено в {{count, number}} учасника",
     "allCamerasOff": "У всіх уже вимкнено камеру",
     "cameraOffAllTitle": "Вимкнути камеру всім?",
-    "cameraOffAllMessage": "У всіх учасників буде вимкнено камеру. Вони зможуть увімкнути її знову.",
+    "cameraOffAllMessage": "Камери всіх учасників, крім організаторів і співорганізаторів, буде вимкнено.",
     "cameraOffAll": "Зупинити все відео",
     "camerasOffCount_one": "Вимкнено {{count, number}} камеру",
     "camerasOffCount_few": "Вимкнено {{count, number}} камери",
@@ -93,7 +95,9 @@
     "removedCount_few": "Видалено {{count, number}} учасників",
     "removedCount_many": "Видалено {{count, number}} учасників",
     "removedCount_other": "Видалено {{count, number}} учасника",
-    "noneRemoved": "Нікого не видалено"
+    "noneRemoved": "Нікого не видалено",
+    "unmuteAsked": "{{name}} попросили увімкнути мікрофон",
+    "cameraOnAsked": "{{name}} попросили увімкнути камеру"
   },
   "lock": {
     "title": "Доступ до кімнати",
