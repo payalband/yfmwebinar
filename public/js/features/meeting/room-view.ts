@@ -41,9 +41,10 @@ export function hideRoom(): void {
 }
 
 // Leaving for the home page: the lobby stays hidden, so it doesn't flash while that page loads. Back may restore this
-// page as it was (the browser's back/forward cache), so the lobby shows again then.
-export function hideLobbyForHome(): void {
+// page as it was (the browser's back/forward cache), so the lobby shows again then unless `restoreOnBack` is false.
+export function hideLobbyForHome({ restoreOnBack = true } = {}): void {
     els.lobby.hidden = true;
+    if (!restoreOnBack) return;
     window.addEventListener(
         'pageshow',
         (e) => {

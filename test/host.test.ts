@@ -87,6 +87,10 @@ test('host and co-hosts can mute everyone except hosts and co-hosts', async () =
     svc.join('mute-all', b.identity, [mic('TR_b', true)]);
     svc.join('mute-all', c.identity, [mic('TR_c')]);
     assert.equal((await hostPost('cohost', host.token, { identity: cohost.identity, enabled: true })).status, 200);
+    assert.equal(
+        (await hostPost('permissions', host.token, { identity: a.identity, mic: true, camera: true })).status,
+        200,
+    );
     svc.calls.length = 0;
 
     assert.equal((await hostPost('mute-all', a.token)).status, 403);
@@ -104,6 +108,17 @@ test('host and co-hosts can mute everyone except hosts and co-hosts', async () =
     );
     const notified = svc.calls.filter(([type]) => type === 'data').map(([, , identity]) => identity);
     assert.deepEqual(notified.sort(), [a.identity, c.identity].sort());
+    assert.equal(JSON.parse(svc.rooms.get('mute-all')?.metadata || '{}').mod?.micHostsOnly, true);
+    assert.equal(participantOf(svc, 'mute-all', a.identity).attributes?.perms, 'c');
+    assert.deepEqual(
+        participantOf(svc, 'mute-all', a.identity).permission?.canPublishSources?.includes(TrackSource.MICROPHONE),
+        false,
+    );
+    assert.deepEqual(
+        participantOf(svc, 'mute-all', c.identity).permission?.canPublishSources?.includes(TrackSource.MICROPHONE),
+        false,
+    );
+    assert.equal(participantOf(svc, 'mute-all', cohost.identity).permission?.canPublishSources?.length ?? 0, 0);
 });
 
 test("host can turn off one participant's camera", async () => {
@@ -149,6 +164,10 @@ test("host and co-hosts can turn off everyone's camera except hosts and co-hosts
     svc.join(room, a.identity, [cam('TR_a'), { sid: 'TR_a_mic', source: TrackSource.MICROPHONE, muted: false }]);
     svc.join(room, b.identity, [cam('TR_b', true)]);
     assert.equal((await hostPost('cohost', host.token, { identity: cohost.identity, enabled: true })).status, 200);
+    assert.equal(
+        (await hostPost('permissions', host.token, { identity: a.identity, mic: true, camera: true })).status,
+        200,
+    );
     svc.calls.length = 0;
 
     assert.equal((await hostPost('camera-off-all', a.token)).status, 403);
@@ -161,6 +180,17 @@ test("host and co-hosts can turn off everyone's camera except hosts and co-hosts
     const [data] = svc.calls.filter(([type]) => type === 'data');
     assert.equal(data[2], a.identity);
     assert.equal(at(JSON.parse(String(data?.[3])), 'type'), HOST_MESSAGES.CAMERA_OFF);
+    assert.equal(JSON.parse(svc.rooms.get(room)?.metadata || '{}').mod?.cameraHostsOnly, true);
+    assert.equal(participantOf(svc, room, a.identity).attributes?.perms, 'm');
+    assert.deepEqual(
+        participantOf(svc, room, a.identity).permission?.canPublishSources?.includes(TrackSource.CAMERA),
+        false,
+    );
+    assert.deepEqual(
+        participantOf(svc, room, b.identity).permission?.canPublishSources?.includes(TrackSource.CAMERA),
+        false,
+    );
+    assert.equal(participantOf(svc, room, cohost.identity).permission?.canPublishSources?.length ?? 0, 0);
 });
 
 test('host and co-host can ask a participant to unmute or turn on camera (auto-granting when restricted)', async (t) => {

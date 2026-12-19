@@ -1,10 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { HAND_ATTRIBUTE, HOST_MESSAGES, PERMS_ATTRIBUTE, ROLES, isModerator } from '../../../shared/constants.ts';
-import { effectiveMedia, formatMediaPerms, parseMediaPerms } from '../../../shared/room-meta.ts';
+import {
+    effectiveMedia,
+    formatMediaPerms,
+    moderationOf,
+    parseMediaPerms,
+    storedModeration,
+} from '../../../shared/room-meta.ts';
 import type { MediaPerms } from '../../../shared/room-meta.ts';
 import { HttpError } from '../../errors.ts';
 import { isServiceParticipant } from '../livekit/gateway.ts';
-import { forEachPresent, isAttendee, notifier, roleOf } from './helpers.ts';
+import { forEachPresent, ignoreNotFound, isAttendee, notifier, roleOf } from './helpers.ts';
 import type { PlainHostMessageType } from './helpers.ts';
 import type { RoomGateway } from '../livekit/gateway.ts';
 import type { RoomAccess } from '../room-access.ts';
@@ -18,7 +24,7 @@ export function createParticipantControls({
 }: {
     gateway: RoomGateway;
     roomAccess: Pick<RoomAccess, 'currentRole'>;
-    roomSettings: Pick<RoomSettings, 'getModeration'>;
+    roomSettings: Pick<RoomSettings, 'getModeration' | 'setModeration'>;
 }) {
     const notify = notifier(gateway);
     const notifyAll = (room: string, identities: string[], type: PlainHostMessageType) =>
@@ -63,15 +69,42 @@ export function createParticipantControls({
     const requestCameraOn = (room: string, identity: string): Promise<void> =>
         requestMediaOn(room, identity, 'camera', HOST_MESSAGES.CAMERA_ON_REQUEST);
 
-    // Everyone except `except` and hosts/co-hosts. Return how many people were muted / had their camera turned off.
+    // Restricts `kind` room-wide and revokes individual `kind` grants from every non-moderator (hosts and co-hosts
+    // stay unrestricted). LiveKit immediately stops any participant from publishing `kind` again until a host allows it.
+    async function revokeForAll(room: string, kind: 'mic' | 'camera'): Promise<void> {
+        const modKey = kind === 'mic' ? 'micHostsOnly' : 'cameraHostsOnly';
+        const { settings } = await roomSettings.setModeration(room, { [modKey]: true });
+        const mod = moderationOf({ mod: storedModeration(settings) });
+        const targets = (await gateway.listParticipants(room)).filter(
+            (p) => !isServiceParticipant(p) && !isModerator(roleOf(p)),
+        );
+        await Promise.all(
+            targets.map((p) => {
+                const current = parseMediaPerms(p.attributes?.[PERMS_ATTRIBUTE]);
+                const next: MediaPerms = { ...current, [kind]: false };
+                const attrs = current[kind] ? { [PERMS_ATTRIBUTE]: formatMediaPerms(next) } : undefined;
+                if (isAttendee(p)) {
+                    return attrs
+                        ? gateway.setParticipantAttributes(room, p.identity, attrs).catch(ignoreNotFound)
+                        : Promise.resolve();
+                }
+                const media = effectiveMedia(mod, '', next);
+                return gateway.setMediaPermissions(room, p.identity, media, attrs).catch(ignoreNotFound);
+            }),
+        );
+    }
+
+    // Everyone except `except` and hosts/co-hosts. Also revokes mic/camera permission so they can't turn it back on.
     async function muteAll(room: string, except: string): Promise<number> {
         const muted = await gateway.muteAllMicrophones(room, except);
+        await revokeForAll(room, 'mic');
         await notifyAll(room, muted, HOST_MESSAGES.MUTED);
         return muted.length;
     }
 
     async function turnOffAllCameras(room: string, except: string): Promise<number> {
         const stopped = await gateway.muteAllCameras(room, except);
+        await revokeForAll(room, 'camera');
         await notifyAll(room, stopped, HOST_MESSAGES.CAMERA_OFF);
         return stopped.length;
     }

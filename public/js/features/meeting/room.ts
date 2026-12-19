@@ -33,11 +33,12 @@ import { hideLobbyForHome, updateCount } from './room-view.ts';
 import { NO_CAPABILITIES, setState, state } from '../../core/state.ts';
 import { confirmDialog } from '../../common/ui/confirm.ts';
 import { toast } from '../../common/ui/toast.ts';
-import { errorMessage, fireAndForget, guarded, mediaErrorMessage, remotePeople } from '../../common/utils.ts';
+import { errorMessage, fireAndForget, guarded, mediaErrorMessage, remotePeople, sleep } from '../../common/utils.ts';
 import { screenShareFailed } from '../media/index.ts';
 import { routeDataMessage } from '../../core/messages.ts';
 import { meetingHooks } from '../../core/meeting-hooks.ts';
 import { feedbackClosed } from '../feedback/index.ts';
+import { auth } from '../auth/index.ts';
 
 // LiveKit disconnect reason -> message key (room:disconnect.*).
 const DISCONNECT_MESSAGES: Partial<Record<DisconnectReason, string>> = {
@@ -58,6 +59,14 @@ let leaving = false;
 async function goHome(): Promise<void> {
     await feedbackClosed();
     location.assign('/');
+}
+
+// When host sign-in is enabled, non-admin users who leave a meeting go straight to `/` (the sign-in gate) so they
+// can't return to the lobby / room creation page.
+async function leaveToLogin({ delayMs = 0 } = {}): Promise<void> {
+    await feedbackClosed();
+    if (delayMs) await sleep(delayMs);
+    location.replace('/');
 }
 
 // `e2eeKey` (end-to-end encrypted meetings) encrypts everything you send with it, and decrypts what others send.
@@ -204,18 +213,24 @@ function onDisconnected(reason?: DisconnectReason): void {
         endingMeeting && (reason === DisconnectReason.CLIENT_INITIATED || reason === DisconnectReason.ROOM_DELETED);
     const timeUp = reason === DisconnectReason.ROOM_DELETED && endedByTimeLimit();
     const byChoice = leaving || endedByMe;
+    const guestOnly = auth.enabled && !auth.user;
     cleanupRoom();
     if (!wasInRoom) return;
     if (byChoice && hasHomePage()) {
-        hideLobbyForHome();
-        void goHome();
+        hideLobbyForHome({ restoreOnBack: !guestOnly });
+        void (guestOnly ? leaveToLogin() : goHome());
         return;
     }
+    if (guestOnly) hideLobbyForHome({ restoreOnBack: false });
     if (endedByMe) toast(t('room:disconnect.endedByYou'), 'info');
     else if (timeUp) toast(t('room:disconnect.timeLimit'), 'info');
     else {
         const type = reason === DisconnectReason.CLIENT_INITIATED ? 'info' : 'error';
         toast(t(`room:disconnect.${(reason !== undefined && DISCONNECT_MESSAGES[reason]) || 'other'}`), type);
+    }
+    if (guestOnly) {
+        void leaveToLogin({ delayMs: byChoice ? 0 : 2000 });
+        return;
     }
     void startPreview();
     void startPreviewMic();

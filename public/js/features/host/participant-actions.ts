@@ -2,7 +2,8 @@
 // What hosts and co-hosts do to the people in the meeting: one person (mute, camera off, lower hand, spotlight,
 // remove, co-host, stage, make host) or everyone (mute all, stop all video, remove all). Each runs from a button,
 // disabled while it does.
-import { isModerator } from '../../../../shared/constants.ts';
+import { PERMS_ATTRIBUTE, isModerator } from '../../../../shared/constants.ts';
+import { parseMediaPerms } from '../../../../shared/room-meta.ts';
 import type { MediaPerms, SpotlightType } from '../../../../shared/room-meta.ts';
 import type { HostActionBody, HostActionName, HostActionResult } from '../../../../shared/api.ts';
 import { hostAction } from '../../infrastructure/api.ts';
@@ -125,21 +126,26 @@ export async function transferHost(identity: string, btn: HTMLButtonElement): Pr
     return runHostAction(btn, 'transfer', { identity }, () => {});
 }
 
-// Mute all or Stop all video: its button, server action, who still has it on, and the people:actions.* keys.
+// Mute all or Stop all video: its button, server action, who still has it on or allowed, and the people:actions.* keys.
 interface BulkMedia<A extends 'mute-all' | 'camera-off-all'> {
     button: () => HTMLButtonElement;
     action: A;
+    permKey: 'mic' | 'camera';
+    isRestricted: () => boolean;
     isOn: (p: RemoteParticipant) => boolean;
     allOff: string;
     confirm: string;
     count: (result: HostActionResult<A>) => [number, string];
 }
 
-// Mute all and Stop all video: after confirming, the server turns everyone else's microphone / camera off.
+// Mute all and Stop all video: after confirming, the server turns off and revokes everyone's microphone / camera
+// except hosts and co-hosts.
 const BULK_MEDIA: { mute: BulkMedia<'mute-all'>; camera: BulkMedia<'camera-off-all'> } = {
     mute: {
         button: () => els.btnMuteAll,
         action: 'mute-all',
+        permKey: 'mic',
+        isRestricted: () => state.moderation.micHostsOnly,
         isOn: (p) => p.isMicrophoneEnabled,
         allOff: 'allMuted',
         confirm: 'muteAll',
@@ -148,6 +154,8 @@ const BULK_MEDIA: { mute: BulkMedia<'mute-all'>; camera: BulkMedia<'camera-off-a
     camera: {
         button: () => els.btnCameraOffAll,
         action: 'camera-off-all',
+        permKey: 'camera',
+        isRestricted: () => state.moderation.cameraHostsOnly,
         isOn: (p) => p.isCameraEnabled,
         allOff: 'allCamerasOff',
         confirm: 'cameraOffAll',
@@ -158,6 +166,8 @@ const BULK_MEDIA: { mute: BulkMedia<'mute-all'>; camera: BulkMedia<'camera-off-a
 async function turnOffForAll<A extends 'mute-all' | 'camera-off-all'>({
     button,
     action,
+    permKey,
+    isRestricted,
     isOn,
     allOff,
     confirm,
@@ -166,7 +176,10 @@ async function turnOffForAll<A extends 'mute-all' | 'camera-off-all'>({
     const others = remotePeople(state.room);
     if (!others.length) return toast(t('people:actions.noOneElse'));
     const targets = others.filter((p) => !isModerator(roleOf(p)));
-    if (!targets.length || !targets.some(isOn)) return toast(t(`people:actions.${allOff}`));
+    const hasGrant = targets.some((p) => parseMediaPerms(p.attributes?.[PERMS_ATTRIBUTE])[permKey]);
+    if (!targets.length || (!targets.some(isOn) && isRestricted() && !hasGrant)) {
+        return toast(t(`people:actions.${allOff}`));
+    }
 
     const ok = await confirmDialog({
         title: t(`people:actions.${confirm}Title`),
