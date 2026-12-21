@@ -12,4 +12,4 @@ export {
     watchLocalMicForCall,
 } from './audio.ts';
 export { hideRoom, showReconnected, showReconnecting, showRoom, updateCount, warnIfUnstable } from './room-view.ts';
-export { cleanupRoom, connect, initRoom } from './room.ts';
+export { cleanupRoom, connect, hasActiveMeetingToResume, initRoom, resumeMeetingAfterRefresh } from './room.ts';

@@ -19,8 +19,9 @@ import {
     setScreenShare,
 } from '../../infrastructure/livekit/index.ts';
 import type { LocalTrack, Room, RoomOptions } from '../../infrastructure/livekit/index.ts';
-import type { JoinInfo } from '../../../../shared/api.ts';
 import { hostAction } from '../../infrastructure/api.ts';
+import * as storage from '../../infrastructure/storage.ts';
+import type { ActiveMeeting } from '../../infrastructure/storage.ts';
 import { ALL_KINDS, canSelectSpeaker, deviceOption } from '../media/index.ts';
 import { els, hasHomePage } from '../../common/dom.ts';
 import { isDenoiseOn } from '../media/index.ts';
@@ -29,7 +30,8 @@ import { endedByTimeLimit } from '../meeting-timer/index.ts';
 import { takeLobbyScreen } from '../media/index.ts';
 import { startPreview, startPreviewMic, stopPreview, stopPreviewMic, takePreviewTrack } from '../media/index.ts';
 import { initRoomAudio, syncAudioPlayback, watchLocalMicForCall } from './audio.ts';
-import { hideLobbyForHome, updateCount } from './room-view.ts';
+import { hideLobbyForHome, hideRoom, showReconnected, showReconnecting, updateCount } from './room-view.ts';
+import { acquireWakeLock, initWakeLock } from './wake-lock.ts';
 import { NO_CAPABILITIES, setState, state } from '../../core/state.ts';
 import { confirmDialog } from '../../common/ui/confirm.ts';
 import { toast } from '../../common/ui/toast.ts';
@@ -49,10 +51,127 @@ const DISCONNECT_MESSAGES: Partial<Record<DisconnectReason, string>> = {
     [DisconnectReason.JOIN_FAILURE]: 'joinFailure',
 };
 
+// Disconnect reasons that must never trigger an automatic rejoin.
+const TERMINAL_DISCONNECT_REASONS = new Set<DisconnectReason>([
+    DisconnectReason.CLIENT_INITIATED,
+    DisconnectReason.DUPLICATE_IDENTITY,
+    DisconnectReason.PARTICIPANT_REMOVED,
+    DisconnectReason.ROOM_DELETED,
+    DisconnectReason.ROOM_CLOSED,
+    DisconnectReason.JOIN_FAILURE,
+]);
+
+// Backoff for rejoining with the saved token when the server rejects a stale session resume
+// (e.g. "could not restart participant" after a mobile OS froze the background tab).
+const REJOIN_DELAYS_MS = [1000, 2500, 5000, 7500, 10_000];
+const MAX_REJOIN_ATTEMPTS = 12;
+
+type ConnectInfo = ActiveMeeting;
+
 // Set while the host is ending the meeting, so the resulting disconnect gets its own message.
 let endingMeeting = false;
 // Set once you click to leave, so the resulting disconnect takes you home rather than back to the lobby.
 let leaving = false;
+// Saved session info for silent auto-rejoin after unexpected disconnects.
+let lastJoin: ConnectInfo | null = null;
+let rejoinTimer: ReturnType<typeof setTimeout> | null = null;
+let rejoinAttempts = 0;
+let autoRejoining = false;
+let rejoinInFlight = false;
+let lastDisconnectReason: DisconnectReason | undefined;
+
+function cancelRejoin(clearSession: boolean): void {
+    if (rejoinTimer) {
+        clearTimeout(rejoinTimer);
+        rejoinTimer = null;
+    }
+    autoRejoining = false;
+    rejoinAttempts = 0;
+    lastDisconnectReason = undefined;
+    if (clearSession) {
+        lastJoin = null;
+        storage.clearActiveMeeting();
+    }
+}
+
+function keepReconnectingView(): void {
+    els.lobby.hidden = true;
+    els.room.hidden = false;
+    showReconnecting();
+    void acquireWakeLock();
+}
+
+function finishUnexpectedDisconnect(reason?: DisconnectReason): void {
+    const guestOnly = auth.enabled && !auth.user;
+    cancelRejoin(true);
+    if (guestOnly) hideLobbyForHome({ restoreOnBack: false });
+    const type = reason === DisconnectReason.CLIENT_INITIATED ? 'info' : 'error';
+    toast(t(`room:disconnect.${(reason !== undefined && DISCONNECT_MESSAGES[reason]) || 'other'}`), type);
+    if (guestOnly) {
+        void leaveToLogin({ delayMs: 2000 });
+        return;
+    }
+    void startPreview();
+    void startPreviewMic();
+}
+
+function finishManualLeave(): void {
+    const guestOnly = auth.enabled && !auth.user;
+    cancelRejoin(true);
+    hideRoom();
+    if (hasHomePage()) {
+        hideLobbyForHome({ restoreOnBack: !guestOnly });
+        void (guestOnly ? leaveToLogin() : goHome());
+        return;
+    }
+    if (guestOnly) {
+        hideLobbyForHome({ restoreOnBack: false });
+        void leaveToLogin();
+        return;
+    }
+    void startPreview();
+    void startPreviewMic();
+}
+
+function scheduleRejoin(reason?: DisconnectReason): void {
+    if (rejoinTimer) clearTimeout(rejoinTimer);
+    lastDisconnectReason = reason;
+    const delay = REJOIN_DELAYS_MS[Math.min(rejoinAttempts, REJOIN_DELAYS_MS.length - 1)] ?? 10_000;
+    rejoinTimer = setTimeout(() => {
+        rejoinTimer = null;
+        void attemptAutoRejoin(reason);
+    }, delay);
+}
+
+async function attemptAutoRejoin(reason?: DisconnectReason): Promise<void> {
+    if (!autoRejoining || rejoinInFlight || leaving || endingMeeting) return;
+    const info = lastJoin;
+    if (!info || rejoinAttempts >= MAX_REJOIN_ATTEMPTS) {
+        finishUnexpectedDisconnect(reason);
+        return;
+    }
+    rejoinInFlight = true;
+    rejoinAttempts += 1;
+    try {
+        await connect(info, { isRejoin: true });
+        if (autoRejoining) {
+            cancelRejoin(false);
+            showReconnected();
+        }
+    } catch (err) {
+        console.warn('Auto-rejoin failed', err);
+        cleanupRoom();
+        if (!autoRejoining || leaving || endingMeeting || !lastJoin) return;
+        if (rejoinAttempts >= MAX_REJOIN_ATTEMPTS) {
+            finishUnexpectedDisconnect(reason);
+            return;
+        }
+        keepReconnectingView();
+        scheduleRejoin(reason);
+    } finally {
+        rejoinInFlight = false;
+    }
+}
 
 // After you leave on purpose, the home page, once you've answered the rating dialog if it asks. Back in the browser
 // returns to the meeting's lobby.
@@ -69,12 +188,27 @@ async function leaveToLogin({ delayMs = 0 } = {}): Promise<void> {
     location.replace('/');
 }
 
+// Keeps retrying with capped backoff (instead of giving up after ~44s) so mobile users returning from
+// backgrounding or network blips stay in the meeting until they explicitly leave.
+const RECONNECT_DELAYS_MS = [0, 300, 1200, 2700, 4800, 7000, 10_000];
+const MAX_FIRST_RETRY_JITTER_MS = 500;
+const meetingReconnectPolicy: NonNullable<RoomOptions['reconnectPolicy']> = {
+    nextRetryDelayInMs({ retryCount }) {
+        const base = RECONNECT_DELAYS_MS[Math.min(retryCount, RECONNECT_DELAYS_MS.length - 1)] ?? 10_000;
+        if (retryCount === 0 && base === 0) return Math.random() * MAX_FIRST_RETRY_JITTER_MS;
+        return Math.round(base * (0.5 + Math.random()));
+    },
+};
+
 // `e2eeKey` (end-to-end encrypted meetings) encrypts everything you send with it, and decrypts what others send.
 async function createRoom(e2eeKey: string | null): Promise<Room> {
     const [video, audio, output] = await Promise.all(ALL_KINDS.map((kind) => deviceOption(kind)));
     const options: RoomOptions = {
         adaptiveStream: true,
         dynacast: true,
+        // Don't disconnect on pagehide/beforeunload (mobile app switching, backgrounding, bfcache).
+        disconnectOnPageLeave: false,
+        reconnectPolicy: meetingReconnectPolicy,
         videoCaptureDefaults: { resolution: CAMERA_RESOLUTION, ...video },
         // The browser's own noise suppression is turned off while Longpipe's AI noise suppression handles it.
         audioCaptureDefaults: {
@@ -89,41 +223,39 @@ async function createRoom(e2eeKey: string | null): Promise<Room> {
     return e2eeKey ? createEncryptedRoom(options, e2eeKey) : createLivekitRoom(options);
 }
 
-export async function connect({
-    url,
-    token,
-    room: roomName,
-    isHost,
-    recording,
-    clientRecording,
-    recordingUploads,
-    streaming,
-    captions,
-    whiteboard,
-    feedback,
-    attendance,
-    e2eeKey = null,
-}: Pick<
-    JoinInfo,
-    | 'url'
-    | 'token'
-    | 'room'
-    | 'isHost'
-    | 'recording'
-    | 'clientRecording'
-    | 'recordingUploads'
-    | 'streaming'
-    | 'captions'
-    | 'whiteboard'
-    | 'feedback'
-    | 'attendance'
-> & { e2eeKey?: string | null }): Promise<void> {
+export async function connect(info: ConnectInfo, { isRejoin = false } = {}): Promise<void> {
+    const {
+        url,
+        token,
+        room: roomName,
+        isHost,
+        recording,
+        clientRecording,
+        recordingUploads,
+        streaming,
+        captions,
+        whiteboard,
+        feedback,
+        attendance,
+        e2eeKey = null,
+    } = info;
+    if (!isRejoin) cancelRejoin(false);
     const room = await createRoom(e2eeKey);
+    if (isRejoin && !autoRejoining) {
+        await releaseRoom(room).catch(() => {});
+        return;
+    }
     setState({ room });
     bindRoomEvents(room, { run: meetingHooks.run, onData: routeDataMessage, onDisconnected });
     meetingHooks.run('onRoomCreated', room);
 
     await connectRoom(room, url, token);
+    if (isRejoin && !autoRejoining) {
+        await disconnectRoom(room).catch(() => {});
+        return;
+    }
+    lastJoin = info;
+    storage.setActiveMeeting(info);
 
     setState({
         token,
@@ -213,9 +345,27 @@ function onDisconnected(reason?: DisconnectReason): void {
         endingMeeting && (reason === DisconnectReason.CLIENT_INITIATED || reason === DisconnectReason.ROOM_DELETED);
     const timeUp = reason === DisconnectReason.ROOM_DELETED && endedByTimeLimit();
     const byChoice = leaving || endedByMe;
+    const canRejoin =
+        wasInRoom &&
+        !byChoice &&
+        lastJoin !== null &&
+        (reason === undefined || !TERMINAL_DISCONNECT_REASONS.has(reason));
     const guestOnly = auth.enabled && !auth.user;
+    if (canRejoin && !autoRejoining) {
+        autoRejoining = true;
+        rejoinAttempts = 0;
+    }
     cleanupRoom();
-    if (!wasInRoom) return;
+    if (!wasInRoom) {
+        if (!autoRejoining) cancelRejoin(true);
+        return;
+    }
+    if (canRejoin) {
+        keepReconnectingView();
+        scheduleRejoin(reason);
+        return;
+    }
+    cancelRejoin(true);
     if (byChoice && hasHomePage()) {
         hideLobbyForHome({ restoreOnBack: !guestOnly });
         void (guestOnly ? leaveToLogin() : goHome());
@@ -240,6 +390,7 @@ function endMeeting(room: Room): Promise<void> {
     return guarded('end-meeting', async () => {
         els.btnLeave.disabled = true;
         endingMeeting = true;
+        cancelRejoin(true);
         try {
             await hostAction(state.token, 'end', {});
             if (state.room === room) await disconnectRoom(room);
@@ -255,9 +406,13 @@ function endMeeting(room: Room): Promise<void> {
 // A host leaving a meeting with others in it chooses whether to end it for everyone.
 async function leave(): Promise<void> {
     const room = state.room;
-    if (!room) return;
+    if (!room) {
+        if (autoRejoining || rejoinTimer) finishManualLeave();
+        return;
+    }
     if (!state.isHost || !remotePeople(room).length) {
         leaving = true;
+        cancelRejoin(true);
         await disconnectRoom(room);
         return;
     }
@@ -271,6 +426,7 @@ async function leave(): Promise<void> {
     if (state.room !== room) return;
     if (choice === 'alt') {
         leaving = true;
+        cancelRejoin(true);
         await disconnectRoom(room);
     } else if (choice) await endMeeting(room);
 }
@@ -290,11 +446,50 @@ export function cleanupRoom(): void {
     meetingHooks.run('onLeft');
 }
 
+function getResumableMeeting(): ActiveMeeting | null {
+    const saved = storage.getActiveMeeting();
+    if (!saved) return null;
+    // showRoom() always puts ?room=<name> in the URL; navigating away to / or another room clears it.
+    const urlRoom = new URLSearchParams(location.search).get('room');
+    if (urlRoom !== saved.room) {
+        storage.clearActiveMeeting();
+        return null;
+    }
+    return saved;
+}
+
+export const hasActiveMeetingToResume = (): boolean => getResumableMeeting() !== null;
+
+export async function resumeMeetingAfterRefresh(): Promise<boolean> {
+    const saved = getResumableMeeting();
+    if (!saved) return false;
+    autoRejoining = true;
+    keepReconnectingView();
+    try {
+        await connect(saved, { isRejoin: true });
+        if (!autoRejoining) return true;
+        cancelRejoin(false);
+        showReconnected();
+        return true;
+    } catch (err) {
+        console.warn('Resume after refresh failed', err);
+        cleanupRoom();
+        cancelRejoin(true);
+        return false;
+    }
+}
+
 export function initRoom(): void {
     onLanguageChanged(updateCount);
     els.btnLeave.addEventListener('click', fireAndForget(leave));
     initRoomAudio();
-    window.addEventListener('pagehide', () => {
-        if (state.room) void disconnectRoom(state.room);
+    initWakeLock();
+    // Retry immediately when the user switches back to the meeting tab during auto-rejoin.
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && autoRejoining && rejoinTimer) {
+            clearTimeout(rejoinTimer);
+            rejoinTimer = null;
+            void attemptAutoRejoin(lastDisconnectReason);
+        }
     });
 }

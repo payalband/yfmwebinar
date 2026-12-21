@@ -25,7 +25,7 @@ import { initInvite, initShareCard } from './features/invite/index.ts';
 import { initLive } from './features/live/index.ts';
 import { enterLobby, initLobby, leaveLobby } from './features/lobby/index.ts';
 import { preloadEffects } from './features/media/index.ts';
-import { initRoom } from './features/meeting/index.ts';
+import { hasActiveMeetingToResume, initRoom, resumeMeetingAfterRefresh } from './features/meeting/index.ts';
 import { initModeration } from './features/moderation/index.ts';
 import { initNetworkCheck } from './features/network-check/index.ts';
 import { initNotes } from './features/notes/index.ts';
@@ -81,4 +81,15 @@ initLobby();
 initNetworkCheck();
 // Once everything listens: it tells a site embedding the app that it may send commands.
 initEmbed();
-await initAuth({ onAllowed: enterLobby, onBlocked: leaveLobby });
+await initAuth({
+    onAllowed: () => {
+        if (!hasActiveMeetingToResume()) {
+            enterLobby();
+            return;
+        }
+        void resumeMeetingAfterRefresh().then((resumed) => {
+            if (!resumed) enterLobby();
+        });
+    },
+    onBlocked: leaveLobby,
+});

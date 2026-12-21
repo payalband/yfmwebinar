@@ -99,10 +99,9 @@ function updatePerson(p: Participant): void {
     refreshPeople();
 }
 
-// Webinar attendees coming and going aren't announced: the audience can be large.
+// Presence popup toasts are suppressed; joins and leaves still log in chat and play sound.
 function announcePresence(p: Participant, kind: 'joined' | 'left'): void {
     if (isAttendee(p)) return;
-    toast(t(`room:presence.${kind}`, { name: displayName(p) }));
     addPresenceEvent({ identity: p.identity, name: displayName(p), kind });
     void playSound(kind);
 }

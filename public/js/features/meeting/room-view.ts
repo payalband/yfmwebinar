@@ -8,6 +8,7 @@ import { locale, setI18n, t } from '../../common/i18n.ts';
 import { state } from '../../core/state.ts';
 import { toast } from '../../common/ui/toast.ts';
 import { formatNumber, remotePeople } from '../../common/utils.ts';
+import { acquireWakeLock, releaseWakeLock } from './wake-lock.ts';
 
 // The app's name, as the server wrote it into the page (BRAND_NAME).
 const appName = (): string => document.querySelector<HTMLMetaElement>('meta[name="application-name"]')?.content ?? '';
@@ -30,9 +31,11 @@ export function showRoom(roomName: string): void {
     els.barRoom.textContent = roomName;
     els.lobby.hidden = true;
     els.room.hidden = false;
+    void acquireWakeLock();
 }
 
 export function hideRoom(): void {
+    void releaseWakeLock();
     setStatus('');
     els.startAudio.hidden = true;
     els.room.hidden = true;

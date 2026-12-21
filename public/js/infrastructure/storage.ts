@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // All persisted client preferences live behind this module (localStorage keys are prefixed).
+import type { JoinInfo } from '../../../shared/api.ts';
 import type { ClientRecordingMode } from '../../../shared/constants.ts';
 import type { RoomMeta } from '../../../shared/room-meta.ts';
 import type { CameraReception } from './livekit/index.ts';
@@ -77,8 +78,8 @@ export const setDenoise = (on: boolean): void => write(key('effect', 'denoise'),
 export const getLayout = (): Layout => (read(key('layout')) === 'speaker' ? 'speaker' : 'grid');
 export const setLayout = (layout: Layout): void => write(key('layout'), layout === 'speaker' ? 'speaker' : '');
 
-export const getSoundsOn = (): boolean => read(key('sounds')) !== 'false';
-export const setSoundsOn = (on: boolean): void => write(key('sounds'), on ? '' : 'false');
+export const getSoundsOn = (): boolean => read(key('sounds')) === 'true';
+export const setSoundsOn = (on: boolean): void => write(key('sounds'), on ? 'true' : '');
 
 // Data saver: how you receive other people's cameras, and whether you hide your own video from yourself.
 export function getCameraReception(): CameraReception {
@@ -146,6 +147,53 @@ export function getSessionIdentity(room: string): string {
 export function setSessionIdentity(room: string, identity: string): void {
     try {
         sessionStorage.setItem(key('identity', room), identity);
+    } catch {
+        /* storage unavailable */
+    }
+}
+
+export type ActiveMeeting = Pick<
+    JoinInfo,
+    | 'url'
+    | 'token'
+    | 'room'
+    | 'isHost'
+    | 'recording'
+    | 'clientRecording'
+    | 'recordingUploads'
+    | 'streaming'
+    | 'captions'
+    | 'whiteboard'
+    | 'feedback'
+    | 'attendance'
+> & { e2eeKey?: string | null };
+
+// Per browser tab: the active meeting's join info so a page refresh (F5 / pull-to-refresh) rejoins automatically
+// with the same token instead of dropping back to the lobby or hitting "name taken". Cleared on manual leave.
+export function getActiveMeeting(): ActiveMeeting | null {
+    try {
+        const raw = sessionStorage.getItem(key('active-meeting'));
+        if (!raw) return null;
+        // Written only by setActiveMeeting below.
+        const parsed = JSON.parse(raw) as Partial<ActiveMeeting> | null;
+        if (!parsed || typeof parsed.url !== 'string' || typeof parsed.token !== 'string' || !parsed.room) {
+            return null;
+        }
+        return parsed as ActiveMeeting;
+    } catch {
+        return null;
+    }
+}
+export function setActiveMeeting(info: ActiveMeeting): void {
+    try {
+        sessionStorage.setItem(key('active-meeting'), JSON.stringify(info));
+    } catch {
+        /* storage unavailable */
+    }
+}
+export function clearActiveMeeting(): void {
+    try {
+        sessionStorage.removeItem(key('active-meeting'));
     } catch {
         /* storage unavailable */
     }
