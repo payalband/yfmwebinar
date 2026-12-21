@@ -43,6 +43,8 @@ export interface Tile {
     identity: string;
     type: TileType;
     local: boolean;
+    micOn: boolean;
+    camOn: boolean;
 }
 
 export interface TileHooks {
@@ -110,6 +112,8 @@ function createTile(p: Participant, type: TileType): Tile {
         identity,
         type,
         local: p.isLocal,
+        micOn: false,
+        camOn: false,
     };
     extensions.run('onTileCreated', tile, p);
     return tile;
@@ -179,6 +183,8 @@ export function syncParticipant(p: Participant | null | undefined): void {
     setTileTrack(camTile, camTrack);
     camTile.video.classList.toggle('back-camera', p.isLocal && isBackCamera(camTrack));
     const micLive = Boolean(mic && !mic.isMuted);
+    camTile.micOn = micLive;
+    camTile.camOn = Boolean(camTrack);
     child(camTile.el, '.mic-off').hidden = micLive;
     extensions.run('onTileMediaChanged', camTile, { microphone: micLive, camera: Boolean(camTrack) });
 
@@ -280,7 +286,7 @@ export function updateSpeakers(speakers: Participant[]): void {
     const remote = speakers.find((s) => !s.isLocal);
     if (remote && remote.identity !== speakerIdentity) {
         speakerIdentity = remote.identity;
-        if (layout === 'speaker') updateLayout();
+        updateLayout();
     }
 }
 

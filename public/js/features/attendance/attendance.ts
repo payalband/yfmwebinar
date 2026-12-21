@@ -7,7 +7,7 @@ import { els } from '../../common/dom.ts';
 import { t } from '../../common/i18n.ts';
 import { toast } from '../../common/ui/toast.ts';
 import { errorMessage, fireAndForget, guarded } from '../../common/utils.ts';
-import { state } from '../../core/state.ts';
+import { onStateChange, state } from '../../core/state.ts';
 import { attendanceCsv, csvSeparator, pad } from './report.ts';
 
 // A meeting's report is asked for with its token, which stays valid after leaving.
@@ -49,22 +49,28 @@ function download(meeting: Meeting | null): Promise<void> {
     });
 }
 
-export const downloadAttendance = (): Promise<void> => download(current);
+export const downloadAttendance = (): Promise<void> => (state.isModerator ? download(current) : Promise.resolve());
+
+function syncAttendanceButton(): void {
+    els.btnAttendance.hidden = !(current && state.isModerator);
+}
 
 // On joining (when the server keeps attendance).
 export function startAttendance(room: string): void {
     current = state.capabilities.attendance ? { room, token: state.token } : null;
-    els.btnAttendance.hidden = !current;
+    syncAttendanceButton();
 }
 
 // On leaving, before your role is reset: the lobby offers the report of a meeting you were a host or co-host of.
 export function offerAttendance(): void {
     if (current) left = state.isModerator ? current : null;
     current = null;
+    syncAttendanceButton();
     els.lobbyAttendance.hidden = !left;
 }
 
 export function initAttendance(): void {
+    onStateChange(['role'], syncAttendanceButton);
     els.lobbyAttendance.addEventListener(
         'click',
         fireAndForget(() => download(left)),

@@ -30,7 +30,7 @@ import type { Room } from '../../infrastructure/livekit/index.ts';
 import { initEmojiPicker, setEmojiPickerOpen } from './emoji-picker.ts';
 import { locale, localize, onLanguageChanged, t } from '../../common/i18n.ts';
 import { onModerationChanged } from '../moderation/index.ts';
-import { state } from '../../core/state.ts';
+import { onStateChange, state } from '../../core/state.ts';
 import { playSound } from '../sounds/index.ts';
 import { registerPanel } from '../../common/ui/panels.ts';
 import { toast } from '../../common/ui/toast.ts';
@@ -172,6 +172,7 @@ function addPresenceRow(conv: Conversation, { identity, name, kind, ts }: Presen
 // Join/leave activity: consecutive events of the same kind collapse into a single row. A private chat with
 // the person also shows it, so you know why you can't write to them anymore.
 export function addPresenceEvent({ identity, name, kind }: PresenceEvent): void {
+    if (!state.isModerator) return;
     const ts = Date.now();
     session.history.push({ ts, name, event: kind });
     addPresenceRow(conversation(PUBLIC), { identity, name, kind, ts });
@@ -182,6 +183,7 @@ export function addPresenceEvent({ identity, name, kind }: PresenceEvent): void 
 // ---------- Receiving ----------
 
 function notify(summary: string, key: string, icon: string): void {
+    if (!state.isModerator) return;
     const seen = key === visibleKey();
     if (!seen) toast(summary, 'info', undefined, icon);
     // Like Meet: chime only when the message could otherwise be missed.
@@ -192,6 +194,7 @@ const partnerIf = (isPrivate: boolean, from: ChatParty): ChatParty | null =>
     isPrivate ? { identity: from.identity, name: from.name } : null;
 
 function onMessage({ identity, name, text, ts, isPrivate }: ReceivedMessage): void {
+    if (!state.isModerator) return;
     addChatMessage({ identity, name, text, ts, mine: false, partner: partnerIf(isPrivate, { identity, name }) });
     const context = isPrivate ? 'private' : '';
     notify(
@@ -202,6 +205,7 @@ function onMessage({ identity, name, text, ts, isPrivate }: ReceivedMessage): vo
 }
 
 function onFile({ identity, name, file, blob, ts, isPrivate }: ReceivedFile): void {
+    if (!state.isModerator) return;
     addFileMessage({ identity, name, file, ts, mine: false, partner: partnerIf(isPrivate, { identity, name }) }, blob);
     const context = isPrivate ? 'private' : '';
     notify(
@@ -267,6 +271,7 @@ async function sendFile(file: File | undefined): Promise<void> {
 // ---------- Download chat ----------
 
 function exportChat(): void {
+    if (!state.isModerator) return;
     if (!downloadChatTranscript(session.history, state.room?.name || els.roomName.textContent || '')) {
         toast(t('chat:nothingToDownload'));
     }
@@ -303,6 +308,9 @@ export function initChat(): void {
     });
     onLanguageChanged(relocalizeChat);
     onModerationChanged(updateChatRecipients);
+    onStateChange(['role'], () => {
+        els.chatExport.hidden = !state.isModerator;
+    });
     els.btnChat.addEventListener('click', () => setChatOpen(!isChatOpen()));
     els.chatClose.addEventListener('click', () => setChatOpen(false));
     els.chatExport.addEventListener('click', exportChat);

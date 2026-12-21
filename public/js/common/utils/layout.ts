@@ -8,6 +8,8 @@ export interface TileSlot {
     type: 'camera' | 'screen';
     identity: string;
     local: boolean;
+    micOn?: boolean;
+    camOn?: boolean;
 }
 
 export interface Rect {
@@ -34,8 +36,9 @@ export function videoContentRect(boxW: number, boxH: number, videoW: number, vid
 
 // Which tiles go to the big spotlight area; the rest stay in the grid (or the strip next to the spotlight).
 // Your own pin wins, then the tile a host put in the spotlight for everyone (`spotlight`), then screen shares,
+// then whoever has both mic and camera on (preferring the active speaker, then remote participants),
 // then (speaker view) the remote participant who spoke last.
-// `tiles`: [{ key, type: 'camera' | 'screen', identity, local }] in display order.
+// `tiles`: [{ key, type: 'camera' | 'screen', identity, local, micOn, camOn }] in display order.
 export function pickSpotlight(
     tiles: readonly TileSlot[],
     {
@@ -50,6 +53,11 @@ export function pickSpotlight(
     }
     const screens = tiles.filter((t) => t.type === 'screen');
     if (screens.length) return screens.map((t) => t.key);
+    const activeAv = tiles.length > 1 ? tiles.filter((t) => t.type === 'camera' && t.micOn && t.camOn) : [];
+    if (activeAv.length) {
+        const picked = activeAv.find((t) => t.identity === speaker) || activeAv.find((t) => !t.local) || activeAv[0];
+        return picked ? [picked.key] : [];
+    }
     if (layout !== 'speaker') return [];
     const remotes = tiles.filter((t) => t.type === 'camera' && !t.local);
     const featured = remotes.find((t) => t.identity === speaker) || remotes[0];

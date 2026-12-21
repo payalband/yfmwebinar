@@ -313,6 +313,21 @@ test('pickSpotlight: pinned tile, then screen shares, then the last remote speak
     assert.deepEqual(pickSpotlight([me, ann, bob], { layout: 'speaker', speaker: 'gone' }), ['ann:camera']);
     // Alone, speaker view keeps you in the grid.
     assert.deepEqual(pickSpotlight([me], { layout: 'speaker' }), []);
+
+    // When screen sharing is off, whoever has both mic and camera on takes the big screen (even in grid layout).
+    const meAv: TileSlot = { ...me, micOn: true, camOn: true };
+    const annAv: TileSlot = { ...ann, micOn: true, camOn: true };
+    const bobAv: TileSlot = { ...bob, micOn: true, camOn: true };
+    const bobCamOnly: TileSlot = { ...bob, micOn: false, camOn: true };
+    const bobMicOnly: TileSlot = { ...bob, micOn: true, camOn: false };
+
+    assert.deepEqual(pickSpotlight([me, bobCamOnly, bobMicOnly]), []);
+    assert.deepEqual(pickSpotlight([me, bobAv]), ['bob:camera']);
+    assert.deepEqual(pickSpotlight([meAv, bob]), ['me:camera']);
+    assert.deepEqual(pickSpotlight([meAv, annAv, bobAv]), ['ann:camera']);
+    assert.deepEqual(pickSpotlight([meAv, annAv, bobAv], { speaker: 'bob' }), ['bob:camera']);
+    assert.deepEqual(pickSpotlight([meAv, bobAv, screen]), ['bob:screen']);
+    assert.deepEqual(pickSpotlight([meAv]), []);
 });
 
 test('shared validation', () => {

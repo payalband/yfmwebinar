@@ -95,6 +95,7 @@ export function renderView(): void {
     els.chatDmHome.hidden = Boolean(view.thread);
     els.chatDmThread.hidden = !view.thread;
     els.chatForm.hidden = isPrivate && !view.thread;
+    els.chatExport.hidden = !state.isModerator;
     if (view.thread) {
         const conv = conversation(view.thread, nameOf(view.thread));
         if (els.chatDmMessages.firstChild !== conv.list) els.chatDmMessages.replaceChildren(conv.list);
@@ -244,6 +245,7 @@ function updateComposer(): void {
 // their chat stays readable but you can't write to them anymore.
 export function updateChatRecipients(): void {
     const room = state.room;
+    els.chatExport.hidden = !state.isModerator;
     session.conversations.forEach((conv) => {
         const p = conv.key !== PUBLIC && room?.remoteParticipants.get(conv.key);
         if (p) conversation(conv.key, displayName(p));
