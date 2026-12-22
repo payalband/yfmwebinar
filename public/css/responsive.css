@@ -129,8 +129,21 @@
         padding: 0 6px;
     }
 
-    .room-info {
+    .room-header {
+        align-items: flex-start;
+        padding: 8px 12px;
         gap: 8px;
+    }
+
+    .room-info {
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+
+    .room-info strong {
+        flex: 1 1 100%;
+        min-width: 0;
+        font-size: 15px;
     }
 
     .tag-text {

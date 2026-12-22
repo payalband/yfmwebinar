@@ -189,7 +189,11 @@
     "title": "회의에서 나갈까요?",
     "message": "모두에게 회의를 종료하거나, 나만 나가고 다른 참가자는 회의를 계속하도록 할 수 있습니다.",
     "endForAll": "모두에게 회의 종료",
-    "justLeave": "나만 나가기"
+    "justLeave": "나만 나가기",
+    "exitTitle": "회의에서 나가시겠습니까?",
+    "exitMessage": "정말 회의에서 나가시겠습니까?",
+    "exitConfirm": "예",
+    "exitCancel": "아니요"
   },
   "hand": {
     "raised": "{{name}}님이 손을 들었습니다"

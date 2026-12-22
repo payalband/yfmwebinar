@@ -195,7 +195,11 @@
     "title": "Opuścić spotkanie?",
     "message": "Możesz zakończyć spotkanie dla wszystkich albo wyjść i pozwolić innym kontynuować bez Ciebie.",
     "endForAll": "Zakończ spotkanie dla wszystkich",
-    "justLeave": "Tylko wyjdź"
+    "justLeave": "Tylko wyjdź",
+    "exitTitle": "Opuścić spotkanie?",
+    "exitMessage": "Czy na pewno chcesz opuścić spotkanie?",
+    "exitConfirm": "Tak",
+    "exitCancel": "Nie"
   },
   "hand": {
     "raised": "{{name}} podnosi rękę"

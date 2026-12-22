@@ -189,7 +189,11 @@
     "title": "离开会议？",
     "message": "您可以为所有人结束会议，或仅自己离开，其他人可继续开会。",
     "endForAll": "结束会议",
-    "justLeave": "离开会议"
+    "justLeave": "离开会议",
+    "exitTitle": "退出会议？",
+    "exitMessage": "确定要退出会议吗？",
+    "exitConfirm": "是",
+    "exitCancel": "否"
   },
   "hand": {
     "raised": "{{name}} 举手了"

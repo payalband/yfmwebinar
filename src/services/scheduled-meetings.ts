@@ -86,6 +86,13 @@ export function createScheduledMeetings({
             return [...meetings].sort((a, b) => a.startAt - b.startAt);
         },
 
+        async findByRoom(room: string): Promise<ScheduledMeeting | null> {
+            const meetings = await lock(LOCK_KEY, load);
+            const matches = meetings.filter((m) => m.room === room);
+            if (!matches.length) return null;
+            return matches.reduce((latest, m) => (m.createdAt >= latest.createdAt ? m : latest));
+        },
+
         async create(input: CreateScheduledMeetingRequest): Promise<ScheduledMeeting> {
             return lock(LOCK_KEY, async () => {
                 const list = await load();

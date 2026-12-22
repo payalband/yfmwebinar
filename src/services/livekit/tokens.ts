@@ -112,6 +112,7 @@ export function createJoinIssuer({
     whiteboardEnabled = false,
     feedback = null,
     attendance = false,
+    meetingTitle = async () => null,
 }: {
     livekitUrl: string;
     issueToken: IssueToken;
@@ -120,6 +121,7 @@ export function createJoinIssuer({
     whiteboardEnabled?: boolean;
     feedback?: FeedbackSettings | null;
     attendance?: boolean;
+    meetingTitle?: (room: string) => Promise<string | null>;
 }): IssueJoin {
     return async function issueJoin({
         name,
@@ -133,13 +135,17 @@ export function createJoinIssuer({
         e2ee = false,
         picture,
     }) {
-        const issued = await issueToken({ name, room, isHost, identity, media, attendee, picture });
+        const [issued, title] = await Promise.all([
+            issueToken({ name, room, isHost, identity, media, attendee, picture }),
+            meetingTitle(room).catch(() => null),
+        ]);
         return {
             token: issued.token,
             url: livekitUrl,
             identity: issued.identity,
             name,
             room,
+            ...(title ? { title } : {}),
             isHost,
             locked,
             attendee,

@@ -214,11 +214,43 @@ function togglePin(key: string) {
     updateLayout();
 }
 
-function updateLayout() {
+export interface StageSnapshot {
+    fullscreen: string | null;
+    featured: string[];
+    side: string[];
+}
+
+function orderedTiles() {
     // Your own camera first, then everyone in the order they appeared.
-    const ordered = [...tiles.entries()]
+    return [...tiles.entries()]
         .map(([key, tile]) => ({ key, ...tile }))
         .sort((a, b) => Number(b.local && b.type === 'camera') - Number(a.local && a.type === 'camera'));
+}
+
+// What is currently shown on the stage, so the in-browser recorder follows fullscreen, pins, spotlights and views.
+export function getStageSnapshot(): StageSnapshot {
+    const ordered = orderedTiles();
+    const fsEl = document.fullscreenElement;
+    let fullscreen: string | null = null;
+    if (fsEl) {
+        for (const [key, tile] of tiles) {
+            if (tile.el === fsEl) {
+                fullscreen = key;
+                break;
+            }
+        }
+    }
+    const whiteboard = besideWhiteboard && els.stage.ownerDocument === document;
+    const featured = whiteboard
+        ? []
+        : pickSpotlight(ordered, { pinned: pinnedKey, spotlight: roomSpotKey, layout, speaker: speakerIdentity });
+    const featuredSet = new Set(featured);
+    const side = ordered.filter((t) => !featuredSet.has(t.key)).map((t) => t.key);
+    return { fullscreen, featured, side };
+}
+
+function updateLayout() {
+    const ordered = orderedTiles();
     // Not in the picture-in-picture window, which has no whiteboard.
     const whiteboard = besideWhiteboard && els.stage.ownerDocument === document;
     const featured = new Set(

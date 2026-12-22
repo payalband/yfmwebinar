@@ -191,7 +191,11 @@
     "title": "Besprechung verlassen?",
     "message": "Sie können die Besprechung für alle beenden oder sie verlassen, damit die anderen ohne Sie weitermachen können.",
     "endForAll": "Besprechung für alle beenden",
-    "justLeave": "Nur verlassen"
+    "justLeave": "Nur verlassen",
+    "exitTitle": "Besprechung verlassen?",
+    "exitMessage": "Möchten Sie die Besprechung wirklich verlassen?",
+    "exitConfirm": "Ja",
+    "exitCancel": "Nein"
   },
   "hand": {
     "raised": "{{name}} hat die Hand gehoben"

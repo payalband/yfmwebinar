@@ -127,7 +127,7 @@ register('waiting list', { onConnected: () => refreshWaiting() });
 register('recording', { onConnected: (room) => joinedRecording(room) });
 register('live', { onConnected: () => joinedLive() });
 register('captions', { onConnected: () => syncCaptions() });
-register('room view', { onConnected: (_room, { room: roomName }) => showRoom(roomName) });
+register('room view', { onConnected: (_room, { room: roomName, title }) => showRoom(roomName, title) });
 register('meeting timer', { onConnected: (room) => startMeetingTimer(room) });
 register('whiteboard sync', { onConnected: () => syncWhiteboard() });
 register('share card', {

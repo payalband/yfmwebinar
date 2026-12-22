@@ -193,7 +193,11 @@
     "title": "¿Salir de la reunión?",
     "message": "Puedes finalizar la reunión para todos, o salir y dejar que los demás continúen sin ti.",
     "endForAll": "Finalizar reunión para todos",
-    "justLeave": "Solo salir"
+    "justLeave": "Solo salir",
+    "exitTitle": "¿Salir de la reunión?",
+    "exitMessage": "¿Seguro que quieres salir de la reunión?",
+    "exitConfirm": "Sí",
+    "exitCancel": "No"
   },
   "hand": {
     "raised": "{{name}} levantó la mano"

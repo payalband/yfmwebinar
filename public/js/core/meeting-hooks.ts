@@ -6,6 +6,7 @@ import type { Room, RoomHooks } from '../infrastructure/livekit/index.ts';
 // What onConnected gets about the meeting you joined (from the join response).
 export interface JoinedMeeting {
     room: string;
+    title?: string;
     isHost: boolean;
     // End-to-end encrypted.
     e2ee: boolean;

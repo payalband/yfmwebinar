@@ -157,6 +157,7 @@ export type ActiveMeeting = Pick<
     | 'url'
     | 'token'
     | 'room'
+    | 'title'
     | 'isHost'
     | 'recording'
     | 'clientRecording'

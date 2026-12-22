@@ -191,7 +191,11 @@
     "title": "Vergadering verlaten?",
     "message": "Je kunt de vergadering voor iedereen beëindigen, of vertrekken en de anderen zonder jou laten doorgaan.",
     "endForAll": "Vergadering voor iedereen beëindigen",
-    "justLeave": "Alleen vertrekken"
+    "justLeave": "Alleen vertrekken",
+    "exitTitle": "Vergadering verlaten?",
+    "exitMessage": "Weet je zeker dat je de vergadering wilt verlaten?",
+    "exitConfirm": "Ja",
+    "exitCancel": "Nee"
   },
   "hand": {
     "raised": "{{name}} heeft een hand opgestoken"

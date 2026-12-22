@@ -13,6 +13,8 @@ import {
 import type { Participant, Room, Track, TrackPublication } from '../../infrastructure/livekit/index.ts';
 import { colorFor, displayName, initials, pictureOf, remotePeople } from '../../common/utils.ts';
 import type { Rect } from '../../common/utils.ts';
+import { getStageSnapshot } from '../tiles/index.ts';
+import type { StageSnapshot } from '../tiles/index.ts';
 import { recordingLayout } from './media.ts';
 import type { Compositor } from './browser-recording.ts';
 
@@ -81,24 +83,35 @@ export function createCompositor(
         'position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none';
     document.body.append(holder);
 
+    interface StageItem {
+        key: string;
+        p: Participant;
+        type: 'camera' | 'screen';
+        videoKey: string | null;
+    }
+
+    const stageSignature = (snap: StageSnapshot): string =>
+        `${snap.fullscreen ?? ''}|${snap.featured.join(',')}|${snap.side.join(',')}`;
+
     // By `${identity}:${source}`.
     const videos = new Map<string, { pub: TrackPublication; track: Track; el: HTMLVideoElement }>();
     const sounds = new Map<MediaStreamTrack, MediaStreamAudioSourceNode>();
-    // Who is drawn, and the key of their video in `videos`.
-    let people: { p: Participant; key: string | null }[] = [];
-    let screens: { p: Participant; key: string }[] = [];
+    let fullscreenItem: StageItem | null = null;
+    let featuredItems: StageItem[] = [];
+    let sideItems: StageItem[] = [];
     let layout = recordingLayout({ width, height, people: 0 });
+    let lastStageKey = '';
     let dirty = true;
     let frame = 0;
 
-    function addVideo(key: string, pub: TrackPublication, isScreen: boolean): void {
+    function addVideo(key: string, pub: TrackPublication, highRes: boolean): void {
         const track = pub.track;
         if (!track) return;
         const el = document.createElement('video');
         el.muted = true;
         el.playsInline = true;
         el.autoplay = true;
-        el.style.cssText = isScreen ? 'width:1280px;height:720px' : 'width:640px;height:360px';
+        el.style.cssText = highRes ? 'width:1280px;height:720px' : 'width:640px;height:360px';
         holder.append(el);
         track.attach(el);
         keepReceiving(pub);
@@ -115,30 +128,67 @@ export function createCompositor(
         stopKeepingReceiving(entry.pub, entry.track);
     }
 
-    function sync(): void {
+    function sync(snap: StageSnapshot = getStageSnapshot()): void {
         dirty = false;
+        lastStageKey = stageSignature(snap);
         const everyone: Participant[] = [room.localParticipant, ...remotePeople(room)].filter(Boolean);
         const wantedVideo = new Map<string, { pub: TrackPublication; isScreen: boolean }>();
         const wantedAudio = new Set<MediaStreamTrack>();
-        screens = [];
-        people = everyone.map((p) => {
+        const available = new Map<string, StageItem>();
+        const defaultPeople: StageItem[] = [];
+        const defaultScreens: StageItem[] = [];
+        for (const p of everyone) {
             const camera = liveCamera(p);
             const screen = liveScreenShare(p);
-            if (camera) wantedVideo.set(`${p.identity}:camera`, { pub: camera, isScreen: false });
+            const camKey = `${p.identity}:camera`;
+            const camItem: StageItem = { key: camKey, p, type: 'camera', videoKey: camera ? camKey : null };
+            available.set(camKey, camItem);
+            defaultPeople.push(camItem);
+            if (camera) wantedVideo.set(camKey, { pub: camera, isScreen: false });
             if (screen) {
-                wantedVideo.set(`${p.identity}:screen`, { pub: screen, isScreen: true });
-                screens.push({ p, key: `${p.identity}:screen` });
+                const screenKey = `${p.identity}:screen`;
+                const screenItem: StageItem = { key: screenKey, p, type: 'screen', videoKey: screenKey };
+                available.set(screenKey, screenItem);
+                defaultScreens.push(screenItem);
+                wantedVideo.set(screenKey, { pub: screen, isScreen: true });
             }
             liveAudioTracks(p).forEach((track) => wantedAudio.add(track));
-            return { p, key: camera ? `${p.identity}:camera` : null };
-        });
+        }
+
+        const pickItems = (keys: string[]): StageItem[] =>
+            keys.map((key) => available.get(key)).filter((item): item is StageItem => Boolean(item));
+
+        fullscreenItem = snap.fullscreen ? (available.get(snap.fullscreen) ?? null) : null;
+        if (fullscreenItem) {
+            featuredItems = [];
+            sideItems = [];
+            layout = recordingLayout({ width, height, people: 0, screens: 0 });
+        } else if (snap.featured.length || snap.side.length) {
+            featuredItems = pickItems(snap.featured);
+            sideItems = pickItems(snap.side);
+            layout = recordingLayout({ width, height, people: sideItems.length, screens: featuredItems.length });
+        } else {
+            featuredItems = defaultScreens;
+            sideItems = defaultPeople;
+            layout = recordingLayout({ width, height, people: sideItems.length, screens: featuredItems.length });
+        }
+
+        // Request HD from adaptive stream for the tile shown fullscreen or in the spotlight.
+        const highResKeys = new Set<string>();
+        if (fullscreenItem?.videoKey) highResKeys.add(fullscreenItem.videoKey);
+        for (const item of featuredItems) {
+            if (item.videoKey) highResKeys.add(item.videoKey);
+        }
 
         for (const [key, entry] of videos) {
             const wanted = wantedVideo.get(key);
             if (!wanted || wanted.pub.track !== entry.track) removeVideo(key);
         }
         for (const [key, { pub, isScreen }] of wantedVideo) {
-            if (!videos.has(key)) addVideo(key, pub, isScreen);
+            const highRes = isScreen || highResKeys.has(key);
+            const existing = videos.get(key);
+            if (!existing) addVideo(key, pub, highRes);
+            else existing.el.style.cssText = highRes ? 'width:1280px;height:720px' : 'width:640px;height:360px';
         }
         for (const [mst, node] of sounds) {
             if (wantedAudio.has(mst)) continue;
@@ -151,7 +201,6 @@ export function createCompositor(
             node.connect(mix);
             sounds.set(mst, node);
         }
-        layout = recordingLayout({ width, height, people: people.length, screens: screens.length });
     }
 
     // Draws `el` into `r`, filling it (cover) or whole (contain). False if it has no picture yet.
@@ -242,29 +291,38 @@ export function createCompositor(
         ctx.fillText(label, r.x + 2 * pad, r.y + r.h - pad - h / 2);
     }
 
+    function drawTile(item: StageItem, r: Rect, { border = true } = {}): void {
+        const entry = item.videoKey ? videos.get(item.videoKey) : null;
+        if (item.type === 'screen') {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(r.x, r.y, r.w, r.h);
+            if (entry) drawVideo(entry.el, r, false);
+            drawLabel(labels.screen(displayName(item.p)), r);
+            return;
+        }
+        ctx.fillStyle = TILE;
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+        if (!entry || !drawVideo(entry.el, r, true)) drawAvatar(item.p, r);
+        if (border && item.p.isSpeaking) {
+            ctx.strokeStyle = SPEAKING;
+            ctx.lineWidth = 3;
+            ctx.strokeRect(r.x + 1.5, r.y + 1.5, r.w - 3, r.h - 3);
+        }
+        drawLabel(displayName(item.p), r);
+    }
+
     function draw(): void {
         ctx.fillStyle = BACKGROUND;
         ctx.fillRect(0, 0, width, height);
+        if (fullscreenItem) {
+            drawTile(fullscreenItem, { x: 0, y: 0, w: width, h: height }, { border: false });
+            return;
+        }
         layout.screens.forEach((r, i) => {
-            const { p, key } = screens[i];
-            ctx.fillStyle = '#000';
-            ctx.fillRect(r.x, r.y, r.w, r.h);
-            const entry = videos.get(key);
-            if (entry) drawVideo(entry.el, r, false);
-            drawLabel(labels.screen(displayName(p)), r);
+            drawTile(featuredItems[i], r);
         });
         layout.people.forEach((r, i) => {
-            const { p, key } = people[i];
-            ctx.fillStyle = TILE;
-            ctx.fillRect(r.x, r.y, r.w, r.h);
-            const entry = key && videos.get(key);
-            if (!entry || !drawVideo(entry.el, r, true)) drawAvatar(p, r);
-            if (p.isSpeaking) {
-                ctx.strokeStyle = SPEAKING;
-                ctx.lineWidth = 3;
-                ctx.strokeRect(r.x + 1.5, r.y + 1.5, r.w - 3, r.h - 3);
-            }
-            drawLabel(displayName(p), r);
+            drawTile(sideItems[i], r);
         });
         if (layout.more) {
             const r = layout.more;
@@ -294,10 +352,13 @@ export function createCompositor(
         dirty = true;
     };
     const stopFollowing = onRoomMediaChanged(room, markDirty);
+    document.addEventListener('fullscreenchange', markDirty);
 
-    // Also re-checks every second, which catches what has no event (e.g. a track restarted on another device).
+    // Also re-checks every frame for stage layout changes (fullscreen, pin, spotlight, active speaker)
+    // and every second for changes without an event (e.g. a track restarted on another device).
     const stopTicker = startTicker(fps, () => {
-        if (dirty || ++frame % fps === 0) sync();
+        const snap = getStageSnapshot();
+        if (dirty || stageSignature(snap) !== lastStageKey || ++frame % fps === 0) sync(snap);
         draw();
         manualTrack?.requestFrame();
     });
@@ -312,6 +373,7 @@ export function createCompositor(
             stopped = true;
             stopTicker();
             stopFollowing();
+            document.removeEventListener('fullscreenchange', markDirty);
             [...videos.keys()].forEach(removeVideo);
             sounds.forEach((node) => node.disconnect());
             sounds.clear();

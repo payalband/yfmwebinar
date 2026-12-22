@@ -253,6 +253,7 @@ export function createServices(config: Config, overrides: ServiceOverrides = {})
             ? { minSeconds: config.feedback.minSeconds, url: config.feedback.url || null }
             : null,
         attendance: Boolean(attendance),
+        meetingTitle: async (room) => (await scheduledMeetings.findByRoom(room))?.title ?? null,
     });
     const host = createHostServices({
         state,

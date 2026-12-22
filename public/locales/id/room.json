@@ -189,7 +189,11 @@
     "title": "Keluar dari rapat?",
     "message": "Anda dapat mengakhiri rapat untuk semua orang, atau keluar dan membiarkan yang lain melanjutkan tanpa Anda.",
     "endForAll": "Akhiri rapat untuk semua",
-    "justLeave": "Keluar saja"
+    "justLeave": "Keluar saja",
+    "exitTitle": "Keluar dari rapat?",
+    "exitMessage": "Apakah Anda yakin ingin keluar dari rapat?",
+    "exitConfirm": "Ya",
+    "exitCancel": "Tidak"
   },
   "hand": {
     "raised": "{{name}} mengangkat tangan"

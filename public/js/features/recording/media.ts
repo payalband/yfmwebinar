@@ -3,15 +3,17 @@
 import { recordingExtension } from '../../../../shared/constants.ts';
 import type { Rect } from '../../common/utils.ts';
 
-// Best first. Chrome and Firefox record WebM (VP9 / VP8 with Opus); Safari only records MP4 (H.264 with AAC).
+// Best first: MP4 (H.264) for wide playback support (Chrome 126+, Edge, Safari), with WebM as fallback for browsers
+// that can't record MP4 (e.g. Firefox or older Chromium).
 export const RECORDER_MIME_TYPES = Object.freeze([
+    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+    'video/mp4;codecs=avc1,mp4a.40.2',
+    'video/mp4;codecs=avc1,opus',
+    'video/mp4',
     'video/webm;codecs=vp9,opus',
     'video/webm;codecs=vp8,opus',
     'video/webm;codecs=h264,opus',
     'video/webm',
-    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-    'video/mp4;codecs=avc1,opus',
-    'video/mp4',
 ]);
 
 // The best format MediaRecorder can produce here (and the server accepts), or '' if none.
@@ -49,7 +51,7 @@ export function canRecordInBrowser(win: RecordingApis = globalThis): boolean {
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 
-// "team-sync-2026-01-01-093000.webm", in the host's local time.
+// "team-sync-2026-01-01-093000.mp4", in the host's local time.
 export function recordingFileName(room: string, date: Date, mimeType: string): string {
     const ext = recordingExtension(mimeType) || 'webm';
     const day = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -123,6 +125,7 @@ export function recordingLayout({
 }: RecordingLayoutOptions): RecordingLayout {
     const box: Rect = { x: gap, y: gap, w: width - 2 * gap, h: height - 2 * gap };
     if (!screens) return assign(grid(box, Math.min(people, MAX_GRID), gap), people, []);
+    if (!people) return assign([], 0, grid(box, screens, gap));
     const stripW = Math.round(width * 0.2);
     const tileH = stripW / ASPECT;
     const places = Math.min(people, Math.max(1, Math.floor((box.h + gap) / (tileH + gap))));

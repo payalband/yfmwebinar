@@ -8,9 +8,11 @@ import { child, els, setPressed, targetElement } from '../../common/dom.ts';
 import { applyDocumentLanguage, localize, onLanguageChanged, setI18n, t } from '../../common/i18n.ts';
 import { state } from '../../core/state.ts';
 import { applyTheme, onThemeChanged } from '../theme/index.ts';
+import { leave } from '../meeting/index.ts';
+import { confirmDialog } from '../../common/ui/confirm.ts';
 import { requestLayout } from '../../common/ui/stage-layout.ts';
 import { toast } from '../../common/ui/toast.ts';
-import { fireAndForget } from '../../common/utils.ts';
+import { fireAndForget, remotePeople } from '../../common/utils.ts';
 
 const supported = 'documentPictureInPicture' in window;
 const PIP_SIZE = { width: 480, height: 360 };
@@ -18,6 +20,7 @@ const PIP_SIZE = { width: 480, height: 360 };
 let pipWindow: Window | null = null;
 let miniOpen = false;
 let historyArmed = false;
+let exitPromptOpen = false;
 let openedAutomatically = false;
 // Holds the stage's place in the page while the stage is in the PiP window.
 let placeholder: HTMLElement | null = null;
@@ -212,7 +215,7 @@ function setAutoPip(handler: MediaSessionActionHandler | null): void {
 }
 
 // While in a meeting, switching tabs opens picture-in-picture where the browser supports it,
-// and pressing Back on mobile minimizes the screen instead of leaving the meeting.
+// pressing Back once minimizes the screen, and pressing Back again asks before exiting the meeting.
 export function enablePip(): void {
     armBackMinimize();
     if (supported) setAutoPip(() => void openPip({ auto: true }));
@@ -220,8 +223,31 @@ export function enablePip(): void {
 
 export function disablePip(): void {
     historyArmed = false;
+    exitPromptOpen = false;
     closeMiniPip({ rearm: false });
     if (supported) setAutoPip(null);
+}
+
+async function confirmExitOnBack(): Promise<void> {
+    const room = state.room;
+    if (!room || exitPromptOpen) return;
+    exitPromptOpen = true;
+    try {
+        if (state.isHost && remotePeople(room).length) {
+            await leave();
+            return;
+        }
+        const ok = await confirmDialog({
+            title: t('room:leave.exitTitle'),
+            message: t('room:leave.exitMessage'),
+            confirmText: t('room:leave.exitConfirm'),
+            cancelText: t('room:leave.exitCancel'),
+            danger: true,
+        });
+        if (ok && state.room === room) await leave();
+    } finally {
+        exitPromptOpen = false;
+    }
 }
 
 export function initPip(): void {
@@ -242,7 +268,13 @@ export function initPip(): void {
             armBackMinimize();
             return;
         }
-        if (!miniOpen && !pipWindow) openMiniPip();
+        if (!miniOpen && !pipWindow) {
+            openMiniPip();
+            armBackMinimize();
+            return;
+        }
+        armBackMinimize();
+        void confirmExitOnBack();
     });
     if (supported) {
         // The stage (tiles) is in the picture-in-picture window's document while it's open.

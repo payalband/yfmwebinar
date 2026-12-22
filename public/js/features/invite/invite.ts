@@ -228,8 +228,7 @@ export function openInvite({
 }
 
 // For the meeting you're in.
-export const openRoomInvite = (): void =>
-    openInvite({ room: els.roomName.textContent ?? '', locked: () => state.locked });
+export const openRoomInvite = (): void => openInvite({ room: state.room?.name ?? '', locked: () => state.locked });
 
 export function closeInvite(): void {
     if (els.inviteDialog.open) els.inviteDialog.close();

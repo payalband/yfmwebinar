@@ -22,6 +22,10 @@ import type { Rect } from '../public/js/common/utils.ts';
 test('the best MediaRecorder format the browser supports is picked', () => {
     assert.equal(
         pickRecorderMimeType(() => true),
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+    );
+    assert.equal(
+        pickRecorderMimeType((type) => type.startsWith('video/webm')),
         'video/webm;codecs=vp9,opus',
     );
     assert.equal(
@@ -66,6 +70,8 @@ test('recording layout: a grid, or shared screens with everyone beside them, and
         [25, 0],
         [3, 1],
         [2, 2],
+        [0, 1],
+        [0, 2],
     ]) {
         const layout = recordingLayout({ ...size, people, screens });
         const all = [...layout.screens, ...layout.people];
@@ -77,6 +83,8 @@ test('recording layout: a grid, or shared screens with everyone beside them, and
     }
     // As large as fits, centered.
     assert.deepEqual(recordingLayout({ ...size, people: 1 }).people, [{ x: 14, y: 8, w: 1252, h: 704 }]);
+    // A featured tile with nobody in the side strip fills the whole frame.
+    assert.deepEqual(recordingLayout({ ...size, people: 0, screens: 1 }).screens, [{ x: 14, y: 8, w: 1252, h: 704 }]);
 
     const crowded = recordingLayout({ ...size, people: 30 });
     assert.equal(crowded.people.length, 24);

@@ -5,6 +5,7 @@ export {
     activeRoomSpotlight,
     clearTiles,
     extendTiles,
+    getStageSnapshot,
     initTiles,
     removeParticipant,
     setConnectionQuality,
@@ -13,4 +14,4 @@ export {
     syncRoomSpotlight,
     updateSpeakers,
 } from './tiles.ts';
-export type { Tile, TileHooks, TileType } from './tiles.ts';
+export type { StageSnapshot, Tile, TileHooks, TileType } from './tiles.ts';

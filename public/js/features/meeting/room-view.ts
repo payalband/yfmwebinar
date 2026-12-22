@@ -23,11 +23,14 @@ export function updateCount(): void {
     els.participantCount.textContent = formatNumber(remotePeople(state.room).length + 1, locale());
 }
 
-// The address bar shows the room's link; its fragment (an end-to-end encrypted meeting's key) stays.
-export function showRoom(roomName: string): void {
+// The address bar keeps the room's link (with any end-to-end encryption key); the header shows the meeting title when
+// scheduled, or the room name otherwise.
+export function showRoom(roomName: string, title?: string): void {
+    const displayTitle = title?.trim() || roomName;
     history.replaceState(null, '', `${location.pathname}?room=${encodeURIComponent(roomName)}${location.hash}`);
-    document.title = `${roomName} · ${appName()}`;
-    els.roomName.textContent = roomName;
+    document.title = `${displayTitle} · ${appName()}`;
+    els.roomName.textContent = displayTitle;
+    els.roomName.title = displayTitle;
     els.barRoom.textContent = roomName;
     els.lobby.hidden = true;
     els.room.hidden = false;

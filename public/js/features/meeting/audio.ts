@@ -23,13 +23,65 @@ const elements = new Map<Track, HTMLMediaElement>();
 const watchedMics = new WeakSet<MediaStreamTrack>();
 
 const CALL_MUTE_CONFIRM_MS = 1500;
+const AUDIO_RETRY_MS = 1000;
 let audioHeld = false;
 let micHoldTimer: ReturnType<typeof setTimeout> | null = null;
+let audioRetryTimer: ReturnType<typeof setTimeout> | null = null;
 
 function clearMicHoldTimer(): void {
     if (!micHoldTimer) return;
     clearTimeout(micHoldTimer);
     micHoldTimer = null;
+}
+
+function clearAudioRetryTimer(): void {
+    if (!audioRetryTimer) return;
+    clearTimeout(audioRetryTimer);
+    audioRetryTimer = null;
+}
+
+// Tells mobile OSes (Android Chrome, iOS Safari) that an active meeting audio session is running
+// so the tab and its WebRTC audio output aren't suspended when switching to another app.
+function updateMediaSession(playbackState: 'none' | 'paused' | 'playing'): void {
+    const mediaSession = navigator.mediaSession;
+    if (!mediaSession) return;
+    try {
+        if (playbackState === 'none') {
+            mediaSession.playbackState = 'none';
+            mediaSession.metadata = null;
+            return;
+        }
+        if (typeof MediaMetadata === 'function') {
+            const title = els.roomName.textContent?.trim() || document.title;
+            const artist =
+                document.querySelector<HTMLMetaElement>('meta[name="application-name"]')?.content?.trim() || '';
+            mediaSession.metadata = new MediaMetadata({ title, ...(artist ? { artist } : {}) });
+        }
+        mediaSession.playbackState = playbackState;
+    } catch {
+        /* Media Session API unavailable or restricted */
+    }
+}
+
+function ensureRemoteAudioPlaying(): void {
+    const room = state.room;
+    if (!room || audioHeld) return;
+    for (const el of elements.values()) {
+        el.muted = false;
+        if (el.paused && el.isConnected && el.srcObject && !el.ended) {
+            void el.play().catch(() => {});
+        }
+    }
+    if (!room.canPlaybackAudio) void startRoomAudio(room).catch(() => {});
+    syncAudioPlayback(room);
+}
+
+function scheduleAudioRetry(): void {
+    if (audioRetryTimer || audioHeld || !state.room) return;
+    audioRetryTimer = setTimeout(() => {
+        audioRetryTimer = null;
+        ensureRemoteAudioPlaying();
+    }, AUDIO_RETRY_MS);
 }
 
 function updateAudioButton(): void {
@@ -55,8 +107,10 @@ function pauseElements(paused: boolean): void {
 export function holdAudioForCall(): void {
     const room = state.room;
     if (!room || audioHeld) return;
+    clearAudioRetryTimer();
     audioHeld = true;
     pauseElements(true);
+    updateMediaSession('paused');
     if (isMicrophoneOn(room)) {
         void setMicrophone(room, false).catch(() => {});
     }
@@ -68,8 +122,10 @@ export async function resumeMeetingAudio({ silent = false } = {}): Promise<void>
     const room = state.room;
     if (!room) return;
     clearMicHoldTimer();
+    clearAudioRetryTimer();
     audioHeld = false;
     pauseElements(false);
+    updateMediaSession('playing');
     try {
         await startRoomAudio(room);
     } finally {
@@ -86,12 +142,13 @@ export function watchLocalMicForCall(room: Room | null | undefined): void {
     watchedMics.add(mst);
 
     mst.addEventListener('mute', () => {
-        if (state.room !== room || audioHeld || !isMicrophoneOn(room)) return;
+        // Mobile OSes routinely mute the browser mic when the tab is minimized; never kill meeting audio for that.
+        if (state.room !== room || audioHeld || !isMicrophoneOn(room) || document.hidden) return;
         clearMicHoldTimer();
         // Wait briefly so normal Android/iOS audio-route switches don't trigger a false call hold.
         micHoldTimer = setTimeout(() => {
             micHoldTimer = null;
-            if (state.room === room && !audioHeld && isMicrophoneOn(room) && mst.muted) {
+            if (state.room === room && !audioHeld && !document.hidden && isMicrophoneOn(room) && mst.muted) {
                 holdAudioForCall();
             }
         }, CALL_MUTE_CONFIRM_MS);
@@ -110,12 +167,19 @@ export function watchLocalMicForCall(room: Room | null | undefined): void {
 export function playRemoteAudio(track: Track): void {
     if (!isAudioTrack(track)) return;
     const el = track.attach();
+    el.autoplay = true;
+    el.setAttribute('playsinline', '');
     if (audioHeld) {
         el.muted = true;
         el.pause();
     } else {
         el.muted = false;
     }
+    // Recover if a mobile OS pauses an active meeting track after a notification or brief audio-focus loss.
+    el.addEventListener('pause', () => {
+        if (audioHeld || !state.room || !el.isConnected || !el.srcObject || el.ended) return;
+        scheduleAudioRetry();
+    });
     elements.get(track)?.remove();
     elements.set(track, el);
     els.audioSink.append(el);
@@ -132,23 +196,45 @@ export function stopRemoteAudio(track: Track): void {
 
 export function syncAudioPlayback(room: Room): void {
     if (audioHeld) return;
+    updateMediaSession('playing');
     els.startAudio.hidden = room.canPlaybackAudio;
 }
 
 export function clearRemoteAudio(): void {
     clearMicHoldTimer();
+    clearAudioRetryTimer();
     audioHeld = false;
     elements.clear();
     els.audioSink.replaceChildren();
+    updateMediaSession('none');
     setI18n(els.startAudio, 'room:startAudio');
     els.startAudio.hidden = true;
 }
 
 export function initRoomAudio(): void {
+    try {
+        navigator.mediaSession?.setActionHandler('play', () => {
+            if (!state.room) return;
+            if (audioHeld) void resumeMeetingAudio({ silent: true });
+            else ensureRemoteAudioPlaying();
+        });
+    } catch {
+        /* Media Session API unavailable or restricted */
+    }
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && audioHeld && state.room) {
-            void resumeMeetingAudio({ silent: true });
+        if (!state.room) return;
+        if (document.hidden) {
+            clearMicHoldTimer();
+            return;
         }
+        if (audioHeld) void resumeMeetingAudio({ silent: true });
+        else ensureRemoteAudioPlaying();
+    });
+    window.addEventListener('focus', () => {
+        if (state.room && !audioHeld) ensureRemoteAudioPlaying();
+    });
+    window.addEventListener('pageshow', () => {
+        if (state.room && !audioHeld) ensureRemoteAudioPlaying();
     });
     els.startAudio.addEventListener(
         'click',

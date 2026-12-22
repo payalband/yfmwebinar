@@ -380,7 +380,7 @@ function load(): Promise<void> {
             canDraw: allowed(),
             theme: currentTheme(),
             langCode: excalidrawLanguage(locale()),
-            name: t('room:whiteboard.fileName', { room: els.roomName.textContent ?? '' }),
+            name: t('room:whiteboard.fileName', { room: state.room?.name || els.roomName.textContent || '' }),
         });
     })().catch((err: unknown) => {
         // Tried again the next time the room's settings change.

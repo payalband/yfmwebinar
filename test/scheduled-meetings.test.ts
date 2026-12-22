@@ -90,6 +90,15 @@ test('scheduled meetings API requires signed-in admin and supports create, list,
     const remaining = await (await server.request('GET', '/api/scheduled-meetings', undefined, { cookie })).json();
     assert.equal(remaining.meetings.length, 1);
     assert.equal(remaining.meetings[0].room, 'room-a');
+
+    // Joining a scheduled room includes its title; joining an unscheduled room omits it.
+    const scheduledJoin = await server.request('POST', '/api/token', { name: 'Host', room: 'room-a' }, { cookie });
+    assert.equal(scheduledJoin.status, 200);
+    assert.equal((await scheduledJoin.json()).title, 'Sooner Sync');
+
+    const adhocJoin = await server.request('POST', '/api/token', { name: 'Host', room: 'room-adhoc' }, { cookie });
+    assert.equal(adhocJoin.status, 200);
+    assert.equal((await adhocJoin.json()).title, undefined);
 });
 
 test('scheduled meetings persist to disk across service instances', async (t) => {
@@ -112,6 +121,8 @@ test('scheduled meetings persist to disk across service instances', async (t) =>
     assert.equal(list.length, 1);
     assert.equal(list[0].id, created.id);
     assert.equal(list[0].room, 'standup-1');
+    assert.equal((await second.findByRoom('standup-1'))?.title, 'Standup');
+    assert.equal(await second.findByRoom('missing-room'), null);
 
     assert.equal(await second.remove(created.id), true);
     const third = createScheduledMeetings({ filePath });

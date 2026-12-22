@@ -193,7 +193,11 @@
     "title": "Quitter la réunion ?",
     "message": "Vous pouvez mettre fin à la réunion pour tous, ou partir et laisser les autres continuer sans vous.",
     "endForAll": "Mettre fin à la réunion pour tous",
-    "justLeave": "Quitter seulement"
+    "justLeave": "Quitter seulement",
+    "exitTitle": "Quitter la réunion ?",
+    "exitMessage": "Voulez-vous vraiment quitter la réunion ?",
+    "exitConfirm": "Oui",
+    "exitCancel": "Non"
   },
   "hand": {
     "raised": "{{name}} a levé la main"

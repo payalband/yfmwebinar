@@ -191,7 +191,11 @@
     "title": "Toplantıdan ayrılmak istiyor musunuz?",
     "message": "Toplantıyı herkes için sonlandırabilir veya ayrılıp diğerlerinin sizsiz devam etmesine izin verebilirsiniz.",
     "endForAll": "Toplantıyı herkes için sonlandır",
-    "justLeave": "Yalnızca ayrıl"
+    "justLeave": "Yalnızca ayrıl",
+    "exitTitle": "Toplantıdan çıkılsın mı?",
+    "exitMessage": "Toplantıdan çıkmak istediğinizden emin misiniz?",
+    "exitConfirm": "Evet",
+    "exitCancel": "Hayır"
   },
   "hand": {
     "raised": "{{name}} el kaldırdı"

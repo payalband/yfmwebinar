@@ -189,7 +189,11 @@
     "title": "会議から退出しますか？",
     "message": "全員の会議を終了するか、自分だけ退出して他の参加者に会議を続けてもらうことができます。",
     "endForAll": "全員の会議を終了",
-    "justLeave": "退出のみ"
+    "justLeave": "退出のみ",
+    "exitTitle": "会議を退出しますか？",
+    "exitMessage": "本当に会議を退出してもよろしいですか？",
+    "exitConfirm": "はい",
+    "exitCancel": "いいえ"
   },
   "hand": {
     "raised": "{{name}} さんが手を挙げました"

@@ -34,6 +34,8 @@ export interface JoinInfo {
     identity: string;
     name: string;
     room: string;
+    // The scheduled meeting's display title, when the room matches a saved schedule.
+    title?: string;
     isHost: boolean;
     locked: boolean;
     attendee: boolean;

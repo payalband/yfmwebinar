@@ -207,6 +207,7 @@ export async function connect(info: ConnectInfo, { isRejoin = false } = {}): Pro
         url,
         token,
         room: roomName,
+        title,
         isHost,
         recording,
         clientRecording,
@@ -248,7 +249,7 @@ export async function connect(info: ConnectInfo, { isRejoin = false } = {}): Pro
             attendance: Boolean(attendance),
         },
     });
-    meetingHooks.run('onConnected', room, { room: roomName, isHost, e2ee: Boolean(e2eeKey), feedback });
+    meetingHooks.run('onConnected', room, { room: roomName, title, isHost, e2ee: Boolean(e2eeKey), feedback });
 
     await publishInitialMedia(room);
     watchLocalMicForCall(room);
@@ -377,7 +378,7 @@ function endMeeting(room: Room): Promise<void> {
 }
 
 // A host leaving a meeting with others in it chooses whether to end it for everyone.
-async function leave(): Promise<void> {
+export async function leave(): Promise<void> {
     const room = state.room;
     if (!room) {
         if (autoRejoining || rejoinTimer) finishManualLeave();

@@ -191,7 +191,11 @@
     "title": "Leave meeting?",
     "message": "You can end the meeting for everyone, or leave and let the others continue without you.",
     "endForAll": "End meeting for all",
-    "justLeave": "Just leave"
+    "justLeave": "Just leave",
+    "exitTitle": "Exit meeting?",
+    "exitMessage": "Are you sure you want to exit the meeting?",
+    "exitConfirm": "Yes",
+    "exitCancel": "No"
   },
   "hand": {
     "raised": "{{name}} raised their hand"

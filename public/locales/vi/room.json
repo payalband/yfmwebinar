@@ -189,7 +189,11 @@
     "title": "Rời cuộc họp?",
     "message": "Bạn có thể kết thúc cuộc họp cho mọi người, hoặc rời đi và để những người khác tiếp tục.",
     "endForAll": "Kết thúc cuộc họp cho tất cả",
-    "justLeave": "Chỉ rời đi"
+    "justLeave": "Chỉ rời đi",
+    "exitTitle": "Thoát cuộc họp?",
+    "exitMessage": "Bạn có chắc chắn muốn thoát khỏi cuộc họp không?",
+    "exitConfirm": "Có",
+    "exitCancel": "Không"
   },
   "hand": {
     "raised": "{{name}} đã giơ tay"
