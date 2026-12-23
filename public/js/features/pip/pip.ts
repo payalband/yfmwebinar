@@ -20,6 +20,7 @@ const PIP_SIZE = { width: 480, height: 360 };
 let pipWindow: Window | null = null;
 let miniOpen = false;
 let historyArmed = false;
+let gestureArmed = false;
 let exitPromptOpen = false;
 let openedAutomatically = false;
 // Holds the stage's place in the page while the stage is in the PiP window.
@@ -31,14 +32,26 @@ let windowListeners: AbortController | null = null;
 
 export const isPipOpen = (): boolean => Boolean(pipWindow) || miniOpen;
 
-function armBackMinimize(): void {
-    if (historyArmed || !state.room) return;
+function pushBackGuard(fromGesture: boolean): void {
     try {
         history.pushState({ mirotalkMini: true }, '');
         historyArmed = true;
+        gestureArmed = fromGesture;
     } catch {
         /* sandboxed iframe without history */
     }
+}
+
+function armBackMinimize(): void {
+    if (historyArmed || !state.room) return;
+    pushBackGuard(Boolean(navigator.userActivation?.isActive));
+}
+
+// Android Chrome skips history entries pushed without a real user gesture (History Manipulation Intervention).
+// Re-arm once on the next tap, click, or keypress so Back reliably minimizes first and asks before leaving.
+function armBackOnGesture(): void {
+    if (!state.room || gestureArmed) return;
+    pushBackGuard(true);
 }
 
 export function openMiniPip(): void {
@@ -223,6 +236,7 @@ export function enablePip(): void {
 
 export function disablePip(): void {
     historyArmed = false;
+    gestureArmed = false;
     exitPromptOpen = false;
     closeMiniPip({ rearm: false });
     if (supported) setAutoPip(null);
@@ -260,8 +274,12 @@ export function initPip(): void {
         if (targetElement(e)?.closest('button')) return;
         closeMiniPip();
     });
+    for (const type of ['pointerup', 'click', 'keydown'] as const) {
+        document.addEventListener(type, armBackOnGesture, { capture: true, passive: true });
+    }
     window.addEventListener('popstate', () => {
         historyArmed = false;
+        gestureArmed = false;
         if (!state.room) return;
         if (document.fullscreenElement) {
             void document.exitFullscreen().catch(() => {});

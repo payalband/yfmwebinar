@@ -22,8 +22,8 @@ rtc:
 
 room:
     empty_timeout: 300
-    # Keep a room open longer after the last participant drops/refreshes so they can rejoin seamlessly.
-    departure_timeout: 120
+    # Keep a room open longer after the last participant drops/refreshes (or a mobile OS freezes the tab) so they can rejoin seamlessly.
+    departure_timeout: 300
     max_participants: 100
 
 # Room, participant and recording events for the app, which forwards them to WEBHOOK_URLS (see README "Webhooks")
