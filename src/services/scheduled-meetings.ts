@@ -26,7 +26,8 @@ function isScheduledMeeting(value: unknown): value is ScheduledMeeting {
         typeof m.durationMinutes === 'number' &&
         typeof m.timeZone === 'string' &&
         typeof m.locked === 'boolean' &&
-        typeof m.createdAt === 'number'
+        typeof m.createdAt === 'number' &&
+        (m.endedAt === undefined || typeof m.endedAt === 'number')
     );
 }
 
@@ -109,6 +110,20 @@ export function createScheduledMeetings({
                 list.push(meeting);
                 await save(list);
                 return meeting;
+            });
+        },
+
+        async markEnded(room: string): Promise<void> {
+            await lock(LOCK_KEY, async () => {
+                const list = await load();
+                const endedAt = now();
+                let changed = false;
+                const next = list.map((m) => {
+                    if (m.room !== room || m.endedAt !== undefined) return m;
+                    changed = true;
+                    return { ...m, endedAt };
+                });
+                if (changed) await save(next);
             });
         },
 

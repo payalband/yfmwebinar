@@ -9,9 +9,11 @@ import { authConfig, fakeRoomService, startServer } from './helpers.ts';
 import type { TestServer } from './helpers.ts';
 
 let server: TestServer;
+let roomService: ReturnType<typeof fakeRoomService>;
 
 before(async () => {
-    server = await startServer(authConfig(), { roomService: fakeRoomService() });
+    roomService = fakeRoomService();
+    server = await startServer(authConfig(), { roomService });
 });
 
 after(() => server.close());
@@ -91,14 +93,60 @@ test('scheduled meetings API requires signed-in admin and supports create, list,
     assert.equal(remaining.meetings.length, 1);
     assert.equal(remaining.meetings[0].room, 'room-a');
 
-    // Joining a scheduled room includes its title; joining an unscheduled room omits it.
-    const scheduledJoin = await server.request('POST', '/api/token', { name: 'Host', room: 'room-a' }, { cookie });
+    // Before its scheduled start time, neither hosts nor guests can start or join a scheduled room.
+    const statusBefore = await (await server.request('GET', '/api/rooms/room-a')).json();
+    assert.deepEqual(statusBefore, { started: false });
+
+    const guestEarly = await server.request('POST', '/api/token', { name: 'Guest', room: 'room-a' });
+    assert.equal(guestEarly.status, 403);
+    assert.equal((await guestEarly.json()).code, 'MEETING_NOT_STARTED_YET');
+
+    const hostEarly = await server.request('POST', '/api/token', { name: 'Host', room: 'room-a' }, { cookie });
+    assert.equal(hostEarly.status, 403);
+    const earlyBody = await hostEarly.json();
+    assert.equal(earlyBody.code, 'MEETING_NOT_STARTED_YET');
+    assert.match(earlyBody.error, /scheduled start time/i);
+
+    // Once the scheduled start time has arrived, joining works and includes its title.
+    const liveRes = await server.request(
+        'POST',
+        '/api/scheduled-meetings',
+        { room: 'room-live', title: 'Live Sync', startAt: Date.now() - 1000 },
+        { cookie },
+    );
+    assert.equal(liveRes.status, 201);
+
+    const scheduledJoin = await server.request('POST', '/api/token', { name: 'Host', room: 'room-live' }, { cookie });
     assert.equal(scheduledJoin.status, 200);
-    assert.equal((await scheduledJoin.json()).title, 'Sooner Sync');
+    const liveJoin = await scheduledJoin.json();
+    assert.equal(liveJoin.title, 'Live Sync');
+
+    // After the host ends the meeting for everyone, nobody (host or guest) can join or restart it.
+    roomService.join('room-live', liveJoin.identity, [], { role: 'host' }, 'Host');
+    const endLive = await server.request('POST', '/api/host/end', {}, { token: liveJoin.token });
+    assert.equal(endLive.status, 200);
+    assert.deepEqual(await (await server.request('GET', '/api/rooms/room-live')).json(), {
+        started: false,
+        ended: true,
+    });
+    const hostAfterEnd = await server.request('POST', '/api/token', { name: 'Host', room: 'room-live' }, { cookie });
+    assert.equal(hostAfterEnd.status, 403);
+    assert.equal((await hostAfterEnd.json()).code, 'MEETING_ENDED');
+    const guestAfterEnd = await server.request('POST', '/api/token', { name: 'Guest', room: 'room-live' });
+    assert.equal(guestAfterEnd.status, 403);
+    assert.equal((await guestAfterEnd.json()).code, 'MEETING_ENDED');
 
     const adhocJoin = await server.request('POST', '/api/token', { name: 'Host', room: 'room-adhoc' }, { cookie });
     assert.equal(adhocJoin.status, 200);
-    assert.equal((await adhocJoin.json()).title, undefined);
+    const adhocBody = await adhocJoin.json();
+    assert.equal(adhocBody.title, undefined);
+
+    roomService.join('room-adhoc', adhocBody.identity, [], { role: 'host' }, 'Host');
+    const endAdhoc = await server.request('POST', '/api/host/end', {}, { token: adhocBody.token });
+    assert.equal(endAdhoc.status, 200);
+    const adhocRejoin = await server.request('POST', '/api/token', { name: 'Guest', room: 'room-adhoc' });
+    assert.equal(adhocRejoin.status, 403);
+    assert.equal((await adhocRejoin.json()).code, 'MEETING_ENDED');
 });
 
 test('scheduled meetings persist to disk across service instances', async (t) => {

@@ -151,8 +151,10 @@ export function unregisterChatStreams(room: Room, handlers: readonly ChatStreamH
 }
 
 // `to` is the recipient's identity for a private message, or null for everyone.
+// Skips per-message deflate-raw compression so chat messages bypass the async CompressionStream / DecompressionStream
+// pipeline and go straight out as a single inline packet on Data Streams v2 clients.
 export function sendChatText(room: Room, text: string, to: string | null | undefined) {
-    return sendText(room, text, chatTextOptions(to));
+    return sendText(room, text, { ...chatTextOptions(to), compress: false });
 }
 
 export function sendChatFile(

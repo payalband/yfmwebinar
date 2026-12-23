@@ -73,5 +73,6 @@
   "recordingStorageFull": "El disco del servidor está casi lleno, por lo que ahora no se puede subir la grabación.",
   "recordingUploadsBusy": "Se están subiendo demasiadas grabaciones en este momento. Inténtalo de nuevo en unos minutos.",
   "recordingEmpty": "La grabación está vacía.",
-  "recordingUploadFinished": "Esta subida de grabación ya ha terminado."
+  "recordingUploadFinished": "Esta subida de grabación ya ha terminado.",
+  "meetingNotStartedYet": "Esta reunión no se puede iniciar ni unirse antes de su hora programada ({{time}})."
 }

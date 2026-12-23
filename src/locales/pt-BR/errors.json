@@ -73,5 +73,6 @@
   "recordingStorageFull": "O disco do servidor está quase cheio, então a gravação não pode ser enviada agora.",
   "recordingUploadsBusy": "Há gravações demais sendo enviadas agora. Tente novamente em alguns minutos.",
   "recordingEmpty": "A gravação está vazia.",
-  "recordingUploadFinished": "Este envio de gravação já foi concluído."
+  "recordingUploadFinished": "Este envio de gravação já foi concluído.",
+  "meetingNotStartedYet": "Esta reunião não pode ser iniciada nem acessada antes do horário agendado ({{time}})."
 }

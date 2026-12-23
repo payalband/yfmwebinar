@@ -73,5 +73,6 @@
   "recordingStorageFull": "Sunucunun diski neredeyse dolu, bu yüzden kayıt şu anda yüklenemiyor.",
   "recordingUploadsBusy": "Şu anda çok fazla kayıt yükleniyor. Lütfen birkaç dakika sonra tekrar deneyin.",
   "recordingEmpty": "Kayıt boş.",
-  "recordingUploadFinished": "Bu kayıt yüklemesi zaten tamamlandı."
+  "recordingUploadFinished": "Bu kayıt yüklemesi zaten tamamlandı.",
+  "meetingNotStartedYet": "Bu toplantı planlanan başlangıç saatinden ({{time}}) önce başlatılamaz veya toplantıya katılınamaz."
 }

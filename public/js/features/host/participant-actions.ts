@@ -13,7 +13,7 @@ import { t } from '../../common/i18n.ts';
 import { state } from '../../core/state.ts';
 import { confirmDialog } from '../../common/ui/confirm.ts';
 import { toast } from '../../common/ui/toast.ts';
-import { displayName, remotePeople, roleOf } from '../../common/utils.ts';
+import { displayName, isAttendee, remotePeople, roleOf } from '../../common/utils.ts';
 import type { ParticipantLike } from '../../common/utils.ts';
 import { runButtonAction } from './actions.ts';
 import { canRemoveRole, rejoinAfterRemoval } from './policy.ts';
@@ -201,6 +201,74 @@ async function turnOffForAll<A extends 'mute-all' | 'camera-off-all'>({
 
 export const muteAll = (): Promise<void> => turnOffForAll(BULK_MEDIA.mute);
 export const cameraOffAll = (): Promise<void> => turnOffForAll(BULK_MEDIA.camera);
+
+interface BulkMediaOn<A extends 'unmute-all' | 'camera-on-all'> {
+    button: () => HTMLButtonElement;
+    action: A;
+    isRestricted: () => boolean;
+    isOff: (p: RemoteParticipant) => boolean;
+    allOn: string;
+    confirm: string;
+    askedCount: string;
+}
+
+// Unmute all and Start all video: after confirming, the server lifts any room-wide restriction and asks everyone
+// (except webinar attendees) whose microphone / camera is off to turn it on.
+const BULK_MEDIA_ON: { unmute: BulkMediaOn<'unmute-all'>; camera: BulkMediaOn<'camera-on-all'> } = {
+    unmute: {
+        button: () => els.btnUnmuteAll,
+        action: 'unmute-all',
+        isRestricted: () => state.moderation.micHostsOnly,
+        isOff: (p) => !p.isMicrophoneEnabled,
+        allOn: 'allUnmuted',
+        confirm: 'unmuteAll',
+        askedCount: 'unmuteAskedCount',
+    },
+    camera: {
+        button: () => els.btnCameraOnAll,
+        action: 'camera-on-all',
+        isRestricted: () => state.moderation.cameraHostsOnly,
+        isOff: (p) => !p.isCameraEnabled,
+        allOn: 'allCamerasOn',
+        confirm: 'cameraOnAll',
+        askedCount: 'cameraOnAskedCount',
+    },
+};
+
+async function askOnForAll<A extends 'unmute-all' | 'camera-on-all'>({
+    button,
+    action,
+    isRestricted,
+    isOff,
+    allOn,
+    confirm,
+    askedCount,
+}: BulkMediaOn<A>): Promise<void> {
+    const others = remotePeople(state.room);
+    if (!others.length) return toast(t('people:actions.noOneElse'));
+    const targets = others.filter((p) => !isAttendee(p));
+    if (!targets.length || (!targets.some(isOff) && !isRestricted())) {
+        return toast(t(`people:actions.${allOn}`));
+    }
+
+    const ok = await confirmDialog({
+        title: t(`people:actions.${confirm}Title`),
+        message: t(`people:actions.${confirm}Message`),
+        confirmText: t(`people:actions.${confirm}`),
+    });
+    if (!ok || !state.room) return;
+
+    return runButtonAction(
+        button(),
+        action,
+        () => hostAction(state.token, action, {}),
+        ({ asked }) =>
+            toast(asked ? t(`people:actions.${askedCount}`, { count: asked }) : t(`people:actions.${allOn}`)),
+    );
+}
+
+export const unmuteAll = (): Promise<void> => askOnForAll(BULK_MEDIA_ON.unmute);
+export const cameraOnAll = (): Promise<void> => askOnForAll(BULK_MEDIA_ON.camera);
 
 // People the server's kick-all removes for you: co-hosts can't remove the host or other co-hosts.
 const removablePeople = (): RemoteParticipant[] => remotePeople(state.room).filter(canRemove);

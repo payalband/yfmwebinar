@@ -229,6 +229,72 @@ test('host and co-host can ask a participant to unmute or turn on camera (auto-g
     assert.equal(participantOf(roomService, room, guest.identity).attributes?.perms, 'mc');
 });
 
+test('host and co-hosts can ask everyone to unmute or turn on camera (lifting room restrictions)', async (t) => {
+    const roomService = fakeRoomService();
+    const own = await startServer(config, { roomService });
+    t.after(() => own.close());
+    const room = 'media-on-all';
+    const host = await (
+        await own.post('/api/token', {
+            name: 'Host',
+            room,
+            moderation: { micHostsOnly: true, cameraHostsOnly: true },
+        })
+    ).json();
+    const cohost = await (await own.post('/api/token', { name: 'Cohost', room })).json();
+    const off = await (await own.post('/api/token', { name: 'Off', room })).json();
+    const on = await (await own.post('/api/token', { name: 'On', room })).json();
+    const attendee = await (await own.post('/api/token', { name: 'Attendee', room })).json();
+    roomService.connect(host);
+    roomService.connect(cohost);
+    roomService.join(room, off.identity, [
+        { sid: 'TR_off_mic', source: TrackSource.MICROPHONE, muted: true },
+        { sid: 'TR_off_cam', source: TrackSource.CAMERA, muted: true },
+    ]);
+    roomService.join(room, on.identity, [
+        { sid: 'TR_on_mic', source: TrackSource.MICROPHONE, muted: false },
+        { sid: 'TR_on_cam', source: TrackSource.CAMERA, muted: false },
+    ]);
+    roomService.join(room, attendee.identity, []);
+    participantOf(roomService, room, attendee.identity).attributes.attendee = '1';
+    roomOf(roomService, room).participants.set('agent', { identity: 'agent', kind: 4, tracks: [], attributes: {} });
+    assert.equal(
+        (await own.post('/api/host/cohost', { identity: cohost.identity, enabled: true }, host.token)).status,
+        200,
+    );
+    roomService.calls.length = 0;
+
+    assert.equal((await own.post('/api/host/unmute-all', {}, off.token)).status, 403);
+    assert.equal((await own.post('/api/host/camera-on-all', {}, off.token)).status, 403);
+
+    const unmuteRes = await own.post('/api/host/unmute-all', {}, host.token);
+    assert.equal(unmuteRes.status, 200);
+    assert.equal((await unmuteRes.json()).asked, 2);
+    const unmuted = roomService.calls.filter(([type]) => type === 'data');
+    assert.deepEqual(unmuted.map(([, , id]) => id).sort(), [cohost.identity, off.identity].sort());
+    for (const call of unmuted) {
+        assert.equal(at(JSON.parse(String(call[3])), 'type'), HOST_MESSAGES.UNMUTE_REQUEST);
+    }
+    assert.equal(JSON.parse(roomService.rooms.get(room)?.metadata || '{}').mod?.micHostsOnly, undefined);
+    assert.deepEqual(
+        participantOf(roomService, room, off.identity).permission?.canPublishSources?.includes(TrackSource.MICROPHONE),
+        true,
+    );
+    assert.equal(participantOf(roomService, room, attendee.identity).permission?.canPublishSources?.length ?? 0, 0);
+
+    roomService.calls.length = 0;
+    const camRes = await own.post('/api/host/camera-on-all', {}, cohost.token);
+    assert.equal(camRes.status, 200);
+    assert.equal((await camRes.json()).asked, 2);
+    const cams = roomService.calls.filter(([type]) => type === 'data');
+    assert.deepEqual(cams.map(([, , id]) => id).sort(), [host.identity, off.identity].sort());
+    for (const call of cams) {
+        assert.equal(at(JSON.parse(String(call[3])), 'type'), HOST_MESSAGES.CAMERA_ON_REQUEST);
+    }
+    assert.equal(JSON.parse(roomService.rooms.get(room)?.metadata || '{}').mod?.cameraHostsOnly, undefined);
+    assert.equal(participantOf(roomService, room, off.identity).permission?.canPublishSources?.length ?? 0, 0);
+});
+
 test('host can remove everyone; co-hosts keep the host and other co-hosts', async (t) => {
     // Its own server: this file's other tests already use most of the shared one's rate limit.
     const roomService = fakeRoomService();

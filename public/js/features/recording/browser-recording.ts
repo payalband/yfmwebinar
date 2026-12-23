@@ -10,6 +10,7 @@ import { RECORDING_POLICY } from './policy.ts';
 import type { RecordingInfo, RecordingStore } from './store.ts';
 import type { UploadTarget, Uploader } from './uploader.ts';
 import type { ClientRecordingMode } from '../../../../shared/constants.ts';
+import { recordingExtension } from '../../../../shared/constants.ts';
 
 export type RecordingState = 'recording' | 'stopping' | 'stopped' | 'removed';
 
@@ -354,10 +355,14 @@ export async function startBrowserRecording<R, S>({
         item = live;
         activeRecorder.addEventListener('dataavailable', onPiece);
         activeRecorder.addEventListener('error', (event) => {
+            console.error('MediaRecorder error', event.error);
             live.error = (event.error instanceof Error && event.error.message) || 'MediaRecorder error';
             void live.stop();
         });
-        activeRecorder.start(timesliceMs);
+        // Passing a timeslice to MP4 MediaRecorder emits fragmented fMP4 chunks that many players truncate to
+        // the first ~2-3s fragment. Without live streaming uploads, record one complete MP4 file on stop().
+        if (recordingExtension(mimeType) === 'mp4' && mode !== 'stream') activeRecorder.start();
+        else activeRecorder.start(timesliceMs);
     } catch (err) {
         compositor?.stop();
         await store?.remove().catch(() => {});

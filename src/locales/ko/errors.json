@@ -73,5 +73,6 @@
   "recordingStorageFull": "서버 디스크가 거의 가득 차서 지금은 녹화를 업로드할 수 없습니다.",
   "recordingUploadsBusy": "현재 업로드 중인 녹화가 너무 많습니다. 몇 분 후 다시 시도하세요.",
   "recordingEmpty": "녹화가 비어 있습니다.",
-  "recordingUploadFinished": "이 녹화 업로드는 이미 완료되었습니다."
+  "recordingUploadFinished": "이 녹화 업로드는 이미 완료되었습니다.",
+  "meetingNotStartedYet": "이 회의는 예정된 시작 시간({{time}}) 이전에 시작하거나 참여할 수 없습니다."
 }

@@ -27,6 +27,91 @@ const AUDIO_RETRY_MS = 1000;
 let audioHeld = false;
 let micHoldTimer: ReturnType<typeof setTimeout> | null = null;
 let audioRetryTimer: ReturnType<typeof setTimeout> | null = null;
+let keepAliveEl: HTMLAudioElement | null = null;
+let keepAliveUrl: string | null = null;
+let lastMediaTitle = '';
+
+type AudioSessionType = 'auto' | 'playback' | 'transient' | 'transient-solo' | 'ambient' | 'play-and-record';
+
+// Audio Session API (iOS Safari 16.4+) is not yet included in TypeScript's lib.dom definitions.
+const audioSessionOf = (): { type: AudioSessionType } | undefined =>
+    (navigator as Navigator & { audioSession?: { type: AudioSessionType } }).audioSession;
+
+function setAudioSessionType(type: AudioSessionType): void {
+    const session = audioSessionOf();
+    if (!session || session.type === type) return;
+    try {
+        session.type = type;
+    } catch {
+        /* Audio Session API unavailable or restricted */
+    }
+}
+
+// Builds a tiny 1-second silent PCM WAV blob so mobile browsers (Android Chrome, iOS Safari) treat the
+// minimized meeting tab as active background media even during pauses between speakers.
+function createSilentWavUrl(): string {
+    const sampleRate = 8000;
+    const samples = sampleRate;
+    const buffer = new ArrayBuffer(44 + samples);
+    const view = new DataView(buffer);
+    const write = (offset: number, text: string) => {
+        for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+    };
+    write(0, 'RIFF');
+    view.setUint32(4, 36 + samples, true);
+    write(8, 'WAVE');
+    write(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate, true);
+    view.setUint16(32, 1, true);
+    view.setUint16(34, 8, true);
+    write(36, 'data');
+    view.setUint32(40, samples, true);
+    // Unsigned 8-bit PCM silence is 128 (midpoint).
+    new Uint8Array(buffer, 44).fill(128);
+    return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+}
+
+function startKeepAlive(): void {
+    const room = state.room;
+    if (!room || audioHeld) return;
+    if (!keepAliveEl) {
+        keepAliveUrl ??= createSilentWavUrl();
+        const el = document.createElement('audio');
+        el.src = keepAliveUrl;
+        el.loop = true;
+        el.preload = 'auto';
+        el.setAttribute('playsinline', '');
+        el.setAttribute('aria-hidden', 'true');
+        el.addEventListener('pause', () => {
+            if (audioHeld || !state.room || keepAliveEl !== el || !el.isConnected) return;
+            void el.play().catch(() => scheduleAudioRetry());
+        });
+        keepAliveEl = el;
+    }
+    if (!keepAliveEl.isConnected) els.audioSink.append(keepAliveEl);
+    if (keepAliveEl.paused) void keepAliveEl.play().catch(() => {});
+    setAudioSessionType(isMicrophoneOn(room) ? 'play-and-record' : 'playback');
+}
+
+function stopKeepAlive({ destroy = false } = {}): void {
+    if (keepAliveEl) {
+        keepAliveEl.pause();
+        if (destroy) {
+            keepAliveEl.removeAttribute('src');
+            keepAliveEl.load();
+            keepAliveEl.remove();
+            keepAliveEl = null;
+        }
+    }
+    if (destroy && keepAliveUrl) {
+        URL.revokeObjectURL(keepAliveUrl);
+        keepAliveUrl = null;
+    }
+}
 
 function clearMicHoldTimer(): void {
     if (!micHoldTimer) return;
@@ -49,13 +134,17 @@ function updateMediaSession(playbackState: 'none' | 'paused' | 'playing'): void 
         if (playbackState === 'none') {
             mediaSession.playbackState = 'none';
             mediaSession.metadata = null;
+            lastMediaTitle = '';
             return;
         }
         if (typeof MediaMetadata === 'function') {
             const title = els.roomName.textContent?.trim() || document.title;
-            const artist =
-                document.querySelector<HTMLMetaElement>('meta[name="application-name"]')?.content?.trim() || '';
-            mediaSession.metadata = new MediaMetadata({ title, ...(artist ? { artist } : {}) });
+            if (title !== lastMediaTitle || !mediaSession.metadata) {
+                const artist =
+                    document.querySelector<HTMLMetaElement>('meta[name="application-name"]')?.content?.trim() || '';
+                mediaSession.metadata = new MediaMetadata({ title, ...(artist ? { artist } : {}) });
+                lastMediaTitle = title;
+            }
         }
         mediaSession.playbackState = playbackState;
     } catch {
@@ -66,6 +155,7 @@ function updateMediaSession(playbackState: 'none' | 'paused' | 'playing'): void 
 function ensureRemoteAudioPlaying(): void {
     const room = state.room;
     if (!room || audioHeld) return;
+    startKeepAlive();
     for (const el of elements.values()) {
         el.muted = false;
         if (el.paused && el.isConnected && el.srcObject && !el.ended) {
@@ -109,6 +199,7 @@ export function holdAudioForCall(): void {
     if (!room || audioHeld) return;
     clearAudioRetryTimer();
     audioHeld = true;
+    stopKeepAlive();
     pauseElements(true);
     updateMediaSession('paused');
     if (isMicrophoneOn(room)) {
@@ -124,6 +215,7 @@ export async function resumeMeetingAudio({ silent = false } = {}): Promise<void>
     clearMicHoldTimer();
     clearAudioRetryTimer();
     audioHeld = false;
+    startKeepAlive();
     pauseElements(false);
     updateMediaSession('playing');
     try {
@@ -175,10 +267,11 @@ export function playRemoteAudio(track: Track): void {
     } else {
         el.muted = false;
     }
-    // Recover if a mobile OS pauses an active meeting track after a notification or brief audio-focus loss.
+    // Recover immediately if the OS pauses an active meeting track when minimizing or losing audio focus,
+    // before background timers get throttled.
     el.addEventListener('pause', () => {
         if (audioHeld || !state.room || !el.isConnected || !el.srcObject || el.ended) return;
-        scheduleAudioRetry();
+        void el.play().catch(() => scheduleAudioRetry());
     });
     elements.get(track)?.remove();
     elements.set(track, el);
@@ -196,6 +289,7 @@ export function stopRemoteAudio(track: Track): void {
 
 export function syncAudioPlayback(room: Room): void {
     if (audioHeld) return;
+    startKeepAlive();
     updateMediaSession('playing');
     els.startAudio.hidden = room.canPlaybackAudio;
 }
@@ -204,8 +298,10 @@ export function clearRemoteAudio(): void {
     clearMicHoldTimer();
     clearAudioRetryTimer();
     audioHeld = false;
+    stopKeepAlive({ destroy: true });
     elements.clear();
     els.audioSink.replaceChildren();
+    setAudioSessionType('auto');
     updateMediaSession('none');
     setI18n(els.startAudio, 'room:startAudio');
     els.startAudio.hidden = true;
@@ -225,10 +321,14 @@ export function initRoomAudio(): void {
         if (!state.room) return;
         if (document.hidden) {
             clearMicHoldTimer();
+            if (!audioHeld) ensureRemoteAudioPlaying();
             return;
         }
         if (audioHeld) void resumeMeetingAudio({ silent: true });
         else ensureRemoteAudioPlaying();
+    });
+    window.addEventListener('blur', () => {
+        if (state.room && !audioHeld) ensureRemoteAudioPlaying();
     });
     window.addEventListener('focus', () => {
         if (state.room && !audioHeld) ensureRemoteAudioPlaying();
@@ -244,7 +344,10 @@ export function initRoomAudio(): void {
                 return;
             }
             try {
-                if (state.room) await startRoomAudio(state.room);
+                if (state.room) {
+                    await startRoomAudio(state.room);
+                    startKeepAlive();
+                }
             } finally {
                 updateAudioButton();
             }

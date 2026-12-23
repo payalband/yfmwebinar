@@ -15,13 +15,16 @@ export function createMeetingControls({
     gateway,
     roomSettings,
     waitingRoom,
+    onEnd,
 }: {
     gateway: RoomGateway;
     roomSettings: RoomSettings;
     waitingRoom: Pick<WaitingRoom, 'close'>;
+    onEnd?: (room: string) => Promise<void>;
 }) {
-    // Disconnects everyone; people in the waiting room are told the meeting ended.
+    // Marks the meeting ended before closing the room so nobody can rejoin or recreate it.
     async function end(room: string): Promise<void> {
+        await onEnd?.(room);
         await gateway.deleteRoom(room);
         await waitingRoom.close(room);
     }

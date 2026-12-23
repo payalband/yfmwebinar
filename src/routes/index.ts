@@ -133,6 +133,8 @@ export function mountApi(app: Express, { config, services }: { config: Config; s
             issueJoin,
             waitingRoom,
             hostAuth,
+            scheduledMeetings: services.scheduledMeetings,
+            isRoomEnded: services.isRoomEnded,
             limiter: createLimiter('token'),
             statusLimiter: createLimiter('room-status', { limit: config.rateLimit.max * 4 }),
         }),

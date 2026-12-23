@@ -72,8 +72,8 @@ export const setDevice = (kind: MediaDeviceKind, deviceId: string): void => writ
 
 export const getBackground = (): string => read(key('effect', 'background')) || 'none';
 export const setBackground = (id: string): void => write(key('effect', 'background'), id === 'none' ? '' : id);
-export const getDenoise = (): boolean => read(key('effect', 'denoise')) === 'true';
-export const setDenoise = (on: boolean): void => write(key('effect', 'denoise'), on ? 'true' : '');
+export const getDenoise = (): boolean => read(key('effect', 'denoise')) !== 'false';
+export const setDenoise = (on: boolean): void => write(key('effect', 'denoise'), on ? '' : 'false');
 
 export const getLayout = (): Layout => (read(key('layout')) === 'speaker' ? 'speaker' : 'grid');
 export const setLayout = (layout: Layout): void => write(key('layout'), layout === 'speaker' ? 'speaker' : '');

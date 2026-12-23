@@ -73,5 +73,6 @@
   "recordingStorageFull": "Der Speicher des Servers ist fast voll, daher kann die Aufnahme gerade nicht hochgeladen werden.",
   "recordingUploadsBusy": "Gerade werden zu viele Aufnahmen hochgeladen. Bitte versuche es in ein paar Minuten erneut.",
   "recordingEmpty": "Die Aufnahme ist leer.",
-  "recordingUploadFinished": "Dieser Aufnahme-Upload ist bereits abgeschlossen."
+  "recordingUploadFinished": "Dieser Aufnahme-Upload ist bereits abgeschlossen.",
+  "meetingNotStartedYet": "Diese Besprechung kann vor der geplanten Startzeit ({{time}}) nicht gestartet oder betreten werden."
 }

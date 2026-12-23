@@ -73,5 +73,6 @@
   "recordingStorageFull": "De schijf van de server is bijna vol, dus de opname kan nu niet worden geüpload.",
   "recordingUploadsBusy": "Er worden nu te veel opnames geüpload. Probeer het over een paar minuten opnieuw.",
   "recordingEmpty": "De opname is leeg.",
-  "recordingUploadFinished": "Deze opname-upload is al voltooid."
+  "recordingUploadFinished": "Deze opname-upload is al voltooid.",
+  "meetingNotStartedYet": "Deze vergadering kan niet worden gestart of bijgewoond vóór de geplande starttijd ({{time}})."
 }

@@ -73,5 +73,6 @@
   "recordingStorageFull": "服务器磁盘空间即将用尽，暂时无法上传录制。",
   "recordingUploadsBusy": "当前正在上传的录制过多。请几分钟后重试。",
   "recordingEmpty": "录制为空。",
-  "recordingUploadFinished": "此录制上传已完成。"
+  "recordingUploadFinished": "此录制上传已完成。",
+  "meetingNotStartedYet": "此会议在预定开始时间（{{time}}）之前无法开始或加入。"
 }

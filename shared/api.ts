@@ -71,6 +71,7 @@ export type TokenResponse = JoinInfo | WaitingInfo;
 // GET /api/rooms/:room.
 export interface RoomStatus {
     started: boolean;
+    ended?: boolean;
 }
 
 // GET /api/widget?room=..., asked by the support widget (public/widget.ts) from the site it's on. `embed`: that
@@ -222,7 +223,9 @@ export interface HostActions {
     'camera-off': { body: Target; response: Ok<{ stopped: number }> };
     'camera-on': { body: Target; response: Ok };
     'mute-all': { body: object; response: Ok<{ muted: number }> };
+    'unmute-all': { body: object; response: Ok<{ asked: number }> };
     'camera-off-all': { body: object; response: Ok<{ stopped: number }> };
+    'camera-on-all': { body: object; response: Ok<{ asked: number }> };
     permissions: {
         body: Target & { mic?: boolean; camera?: boolean; screen?: boolean };
         response: Ok<{ mic: boolean; camera: boolean; screen: boolean }>;
@@ -265,6 +268,7 @@ export interface ScheduledMeeting {
     timeZone: string;
     locked: boolean;
     createdAt: number;
+    endedAt?: number;
 }
 
 export interface ScheduledMeetingList {

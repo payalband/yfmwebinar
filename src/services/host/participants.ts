@@ -9,7 +9,7 @@ import {
 } from '../../../shared/room-meta.ts';
 import type { MediaPerms } from '../../../shared/room-meta.ts';
 import { HttpError } from '../../errors.ts';
-import { isServiceParticipant } from '../livekit/gateway.ts';
+import { hasLiveTrack, isServiceParticipant } from '../livekit/gateway.ts';
 import { forEachPresent, ignoreNotFound, isAttendee, notifier, roleOf } from './helpers.ts';
 import type { PlainHostMessageType } from './helpers.ts';
 import type { RoomGateway } from '../livekit/gateway.ts';
@@ -109,6 +109,40 @@ export function createParticipantControls({
         return stopped.length;
     }
 
+    // Lifts a room-wide restriction on `kind`, syncs non-moderator publish rights, and asks every other active
+    // participant (excluding service participants and webinar attendees) whose `kind` is off to turn it on.
+    // Browsers don't let the server silently unmute someone's microphone or camera hardware.
+    async function requestMediaOnAll(
+        room: string,
+        except: string,
+        kind: 'mic' | 'camera',
+        message: PlainHostMessageType,
+    ): Promise<number> {
+        const modKey = kind === 'mic' ? 'micHostsOnly' : 'cameraHostsOnly';
+        const { previous, settings } = await roomSettings.setModeration(room, { [modKey]: false });
+        const people = (await gateway.listParticipants(room)).filter((p) => !isServiceParticipant(p) && !isAttendee(p));
+        if (previous[modKey]) {
+            const mod = moderationOf({ mod: storedModeration(settings) });
+            await Promise.all(
+                people
+                    .filter((p) => !isModerator(roleOf(p)))
+                    .map((p) => {
+                        const media = effectiveMedia(mod, '', parseMediaPerms(p.attributes?.[PERMS_ATTRIBUTE]));
+                        return gateway.setMediaPermissions(room, p.identity, media).catch(ignoreNotFound);
+                    }),
+            );
+        }
+        const targets = people.filter((p) => p.identity !== except && !hasLiveTrack(p, kind)).map((p) => p.identity);
+        await notifyAll(room, targets, message);
+        return targets.length;
+    }
+
+    const requestUnmuteAll = (room: string, except: string): Promise<number> =>
+        requestMediaOnAll(room, except, 'mic', HOST_MESSAGES.UNMUTE_REQUEST);
+
+    const requestCameraOnAll = (room: string, except: string): Promise<number> =>
+        requestMediaOnAll(room, except, 'camera', HOST_MESSAGES.CAMERA_ON_REQUEST);
+
     // Returns whether the hand was raised.
     async function lowerHand(room: string, identity: string): Promise<boolean> {
         const participant = await gateway.getParticipant(room, identity);
@@ -165,7 +199,9 @@ export function createParticipantControls({
         turnOffCamera,
         requestCameraOn,
         muteAll,
+        requestUnmuteAll,
         turnOffAllCameras,
+        requestCameraOnAll,
         lowerHand,
         setPermissions,
         remove,

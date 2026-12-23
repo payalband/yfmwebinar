@@ -4,8 +4,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAT_TOPIC, DM_FILE_TOPIC, DM_TOPIC, FILE_MAX_BYTES, FILE_TOPIC } from '../shared/constants.ts';
 import { moderationOf } from '../shared/room-meta.ts';
-import { MAX_MESSAGE, createChatReceiver } from '../public/js/features/chat/transport.ts';
+import { MAX_MESSAGE, createChatReceiver, sendChatText } from '../public/js/features/chat/transport.ts';
 import type { ChatSession, ReceivedFile, ReceivedMessage } from '../public/js/features/chat/transport.ts';
+import type { Room } from '../public/js/infrastructure/livekit/index.ts';
 import type { ParticipantLike } from '../public/js/common/utils.ts';
 import type { Moderation } from '../shared/room-meta.ts';
 import type { ConversationState, LastItem } from '../public/js/features/chat/model.ts';
@@ -226,5 +227,23 @@ test('the private chats list has everyone you may write to and everyone you alre
     assert.deepEqual(items, [
         { identity: 'ana', name: 'Ana', here: true, lastTs: 0 },
         { identity: 'cy', name: 'Cy', here: false, lastTs: 9 },
+    ]);
+});
+
+test('sendChatText skips compression for low-latency delivery', async () => {
+    const sent: [string, unknown][] = [];
+    const room = {
+        localParticipant: {
+            sendText: (text: string, options: unknown) => {
+                sent.push([text, options]);
+                return Promise.resolve();
+            },
+        },
+    } as unknown as Room; // minimal fake for sendChatText
+    await sendChatText(room, 'hello', null);
+    await sendChatText(room, 'psst', 'bob');
+    assert.deepEqual(sent, [
+        ['hello', { topic: CHAT_TOPIC, compress: false }],
+        ['psst', { topic: DM_TOPIC, destinationIdentities: ['bob'], compress: false }],
     ]);
 });

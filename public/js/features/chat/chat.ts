@@ -2,7 +2,7 @@
 // The chat: messages and files to everyone or in private, join / leave rows and Download chat. The rules are in
 // model.ts, the LiveKit side in transport.ts, the conversations in conversations.ts, the panel in view.ts and the
 // DOM pieces in render.ts.
-import { FILE_MAX_BYTES } from '../../../../shared/constants.ts';
+import { FILE_MAX_BYTES, isModerator } from '../../../../shared/constants.ts';
 import {
     createChatReceiver,
     registerChatStreams,
@@ -40,6 +40,7 @@ import {
     formatTime,
     isEmojiOnly,
     isPreviewableImage,
+    roleOf,
     safeFileName,
     truncate,
 } from '../../common/utils.ts';
@@ -103,13 +104,14 @@ function track(conv: Conversation, msg: ChatMessage, previewText: string, isFile
 const conversationOf = (msg: ChatMessage): Conversation =>
     msg.partner ? conversation(msg.partner.identity, msg.partner.name) : conversation(PUBLIC);
 
-function addChatMessage(msg: TextMessage): void {
+function addChatMessage(msg: TextMessage, { recordHistory = true }: { recordHistory?: boolean } = {}): HTMLDivElement {
     const conv = conversationOf(msg);
     const bubble = createBubble(`msg-text${isEmojiOnly(msg.text) ? ' msg-emoji' : ''}`, msg.ts);
     linkify(bubble, msg.text);
     appendBubble(conv, bubble, msg);
     track(conv, msg, msg.text);
-    session.history.push({ ...historyParties(msg), ts: msg.ts, text: msg.text });
+    if (recordHistory) session.history.push({ ...historyParties(msg), ts: msg.ts, text: msg.text });
+    return bubble;
 }
 
 // A file bubble with a download link (and a preview for images). Returns a handle to show sending progress.
@@ -182,8 +184,11 @@ export function addPresenceEvent({ identity, name, kind }: PresenceEvent): void 
 
 // ---------- Receiving ----------
 
+// Non-moderators still receive messages and files sent by hosts and co-hosts; moderators receive everything.
+const canSeeIncoming = (identity: string): boolean =>
+    state.isModerator || isModerator(roleOf(state.room?.getParticipantByIdentity(identity)));
+
 function notify(summary: string, key: string, icon: string): void {
-    if (!state.isModerator) return;
     const seen = key === visibleKey();
     if (!seen) toast(summary, 'info', undefined, icon);
     // Like Meet: chime only when the message could otherwise be missed.
@@ -194,7 +199,7 @@ const partnerIf = (isPrivate: boolean, from: ChatParty): ChatParty | null =>
     isPrivate ? { identity: from.identity, name: from.name } : null;
 
 function onMessage({ identity, name, text, ts, isPrivate }: ReceivedMessage): void {
-    if (!state.isModerator) return;
+    if (!canSeeIncoming(identity)) return;
     addChatMessage({ identity, name, text, ts, mine: false, partner: partnerIf(isPrivate, { identity, name }) });
     const context = isPrivate ? 'private' : '';
     notify(
@@ -205,7 +210,7 @@ function onMessage({ identity, name, text, ts, isPrivate }: ReceivedMessage): vo
 }
 
 function onFile({ identity, name, file, blob, ts, isPrivate }: ReceivedFile): void {
-    if (!state.isModerator) return;
+    if (!canSeeIncoming(identity)) return;
     addFileMessage({ identity, name, file, ts, mine: false, partner: partnerIf(isPrivate, { identity, name }) }, blob);
     const context = isPrivate ? 'private' : '';
     notify(
@@ -222,17 +227,30 @@ const streamHandlers = createChatReceiver({ session: state, onMessage, onFile })
 async function sendChat(e: Event): Promise<void> {
     e.preventDefault();
     const text = els.chatInput.value.trim();
-    if (!text || !state.room || els.chatInput.disabled) return;
+    const room = state.room;
+    if (!text || !room || els.chatInput.disabled) return;
     const to = recipient();
+    const msg: TextMessage = {
+        identity: room.localParticipant.identity,
+        name: '',
+        text,
+        ts: Date.now(),
+        mine: true,
+        partner: to,
+    };
+    const history = session.history;
     els.chatInput.value = '';
     setEmojiPickerOpen(false);
+    // Show the message immediately instead of waiting for the network (matches sendFile).
+    const bubble = addChatMessage(msg, { recordHistory: false });
     try {
-        await sendChatText(state.room, text, to?.identity);
-        const { identity } = state.room.localParticipant;
-        addChatMessage({ identity, name: '', text, ts: Date.now(), mine: true, partner: to });
+        await sendChatText(room, text, to?.identity);
+        history.push({ ...historyParties(msg), ts: msg.ts, text: msg.text });
     } catch (err) {
-        els.chatInput.value = text;
-        toast(t('chat:notSent', { message: (err instanceof Error && err.message) || String(err) }), 'error');
+        bubble.classList.add('failed');
+        if (state.room === room) {
+            toast(t('chat:notSent', { message: (err instanceof Error && err.message) || String(err) }), 'error');
+        }
     }
 }
 

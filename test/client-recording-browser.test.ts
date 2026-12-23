@@ -22,7 +22,7 @@ import type { Rect } from '../public/js/common/utils.ts';
 test('the best MediaRecorder format the browser supports is picked', () => {
     assert.equal(
         pickRecorderMimeType(() => true),
-        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=avc1.42E01F,mp4a.40.2',
     );
     assert.equal(
         pickRecorderMimeType((type) => type.startsWith('video/webm')),
@@ -30,7 +30,7 @@ test('the best MediaRecorder format the browser supports is picked', () => {
     );
     assert.equal(
         pickRecorderMimeType((type) => type.startsWith('video/mp4')),
-        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=avc1.42E01F,mp4a.40.2',
     );
     assert.equal(
         pickRecorderMimeType((type) => type === 'video/webm;codecs=vp8,opus'),
@@ -338,6 +338,35 @@ test('kept on this device: recorded into the store, downloaded, then deleted', a
     await rec.remove();
     assert.equal(rec.state, 'removed');
     assert.ok(!rec.hasLocalCopy);
+});
+
+test('MP4 recordings omit timeslice outside stream mode so players get one contiguous file', async () => {
+    const localFakes = fakes();
+    const localRec = await startBrowserRecording({
+        ...localFakes.deps,
+        mode: 'local',
+        mimeType: 'video/mp4;codecs=avc1.42E01F,mp4a.40.2',
+    });
+    assert.equal(recorder().timeslice, undefined);
+    await localRec.stop();
+
+    const afterFakes = fakes();
+    const afterRec = await startBrowserRecording({
+        ...afterFakes.deps,
+        mode: 'after',
+        mimeType: 'video/mp4;codecs=avc1.42E01F,mp4a.40.2',
+    });
+    assert.equal(recorder().timeslice, undefined);
+    await afterRec.stop();
+
+    const streamFakes = fakes({ upload });
+    const streamRec = await startBrowserRecording({
+        ...streamFakes.deps,
+        mode: 'stream',
+        mimeType: 'video/mp4;codecs=avc1.42E01F,mp4a.40.2',
+    });
+    assert.equal(recorder().timeslice, 2000);
+    await streamRec.stop();
 });
 
 test('uploaded while recording: every piece goes to the server, which saves the file on stop', async () => {

@@ -152,6 +152,7 @@ function createHostServices({
     streamer,
     uploads,
     issueJoin,
+    onEnd,
 }: {
     state: SharedState;
     gateway: RoomGateway;
@@ -162,11 +163,12 @@ function createHostServices({
     streamer: Streamer | null;
     uploads: RecordingUploads | null;
     issueJoin: IssueJoin;
+    onEnd?: (room: string) => Promise<void>;
 }) {
     return {
         participants: createParticipantControls({ gateway, roomAccess, roomSettings }),
         roles: createRoleControls({ gateway, roomAccess, roomSettings }),
-        meeting: createMeetingControls({ gateway, roomSettings, waitingRoom }),
+        meeting: createMeetingControls({ gateway, roomSettings, waitingRoom, onEnd }),
         webinar: createWebinarControls({ gateway, roomAccess, roomSettings }),
         recording: createRecordingControls({
             gateway,
@@ -255,6 +257,13 @@ export function createServices(config: Config, overrides: ServiceOverrides = {})
         attendance: Boolean(attendance),
         meetingTitle: async (room) => (await scheduledMeetings.findByRoom(room))?.title ?? null,
     });
+    const endedRoomKey = (room: string) => `ended-room:${room}`;
+    const markRoomEnded = async (room: string): Promise<void> => {
+        await state.kv.set(endedRoomKey(room), String(Date.now()));
+        await scheduledMeetings.markEnded(room);
+    };
+    const isRoomEnded = async (room: string): Promise<boolean> =>
+        Boolean(await state.kv.get(endedRoomKey(room))) || Boolean((await scheduledMeetings.findByRoom(room))?.endedAt);
     const host = createHostServices({
         state,
         gateway,
@@ -265,6 +274,7 @@ export function createServices(config: Config, overrides: ServiceOverrides = {})
         streamer,
         uploads,
         issueJoin,
+        onEnd: markRoomEnded,
     });
 
     const probe = createLivekitProbe({
@@ -302,6 +312,7 @@ export function createServices(config: Config, overrides: ServiceOverrides = {})
         sso,
         hostAuth,
         scheduledMeetings,
+        isRoomEnded,
         waitingRoom,
         roomAccess,
         issueJoin,

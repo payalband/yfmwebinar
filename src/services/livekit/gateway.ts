@@ -75,8 +75,13 @@ export const PARTICIPANT_KINDS: Readonly<Record<'STANDARD' | 'INGRESS' | 'EGRESS
 export const isServiceParticipant = (p: Pick<ParticipantInfo, 'kind'>): boolean =>
     p.kind === PARTICIPANT_KINDS.EGRESS || p.kind === PARTICIPANT_KINDS.AGENT;
 
-const liveTracks = (participant: ParticipantInfo, source: TrackSource): TrackInfo[] =>
+const liveTracks = (participant: Pick<ParticipantInfo, 'tracks'>, source: TrackSource): TrackInfo[] =>
     (participant.tracks || []).filter((t) => t.source === source && !t.muted);
+
+const MEDIA_SOURCE = { mic: TrackSource.MICROPHONE, camera: TrackSource.CAMERA } as const;
+
+export const hasLiveTrack = (participant: Pick<ParticipantInfo, 'tracks'>, kind: 'mic' | 'camera'): boolean =>
+    liveTracks(participant, MEDIA_SOURCE[kind]).length > 0;
 
 // Thin wrapper over LiveKit's RoomServiceClient that maps SDK failures to HttpErrors.
 export function createRoomGateway(

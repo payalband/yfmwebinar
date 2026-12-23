@@ -73,5 +73,6 @@
   "recordingStorageFull": "Ổ đĩa của máy chủ gần đầy nên hiện không thể tải lên bản ghi.",
   "recordingUploadsBusy": "Hiện có quá nhiều bản ghi đang được tải lên. Vui lòng thử lại sau vài phút.",
   "recordingEmpty": "Bản ghi trống.",
-  "recordingUploadFinished": "Lượt tải lên bản ghi này đã hoàn tất."
+  "recordingUploadFinished": "Lượt tải lên bản ghi này đã hoàn tất.",
+  "meetingNotStartedYet": "Cuộc họp này không thể bắt đầu hoặc tham gia trước thời gian đã lên lịch ({{time}})."
 }

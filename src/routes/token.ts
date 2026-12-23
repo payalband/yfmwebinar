@@ -1,29 +1,50 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Router } from 'express';
+import { ERROR_CODES } from '../../shared/constants.ts';
 import { HttpError } from '../errors.ts';
 import { noStore } from '../util.ts';
 import { isValidRoom, parseTokenRequest } from '../validation.ts';
-import type { RequestHandler } from 'express';
+import type { Request, RequestHandler } from 'express';
 import type { HostAuth } from '../services/host-auth.ts';
 import type { IssueJoin } from '../services/livekit/tokens.ts';
 import type { RoomAccess } from '../services/room-access.ts';
+import type { ScheduledMeetings } from '../services/scheduled-meetings.ts';
 import type { WaitingRoom } from '../services/waiting-room.ts';
 import type { RoomStatus, TokenResponse } from '../../shared/api.ts';
+
+function formatScheduledStart(req: Request, startAt: number, timeZone: string): string {
+    const lang = req.language || 'en';
+    try {
+        return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(
+            new Date(startAt),
+        );
+    } catch {
+        return new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(
+            new Date(startAt),
+        );
+    }
+}
 
 export function createTokenRouter({
     roomAccess,
     issueJoin,
     waitingRoom,
     hostAuth,
+    scheduledMeetings,
+    isRoomEnded,
     limiter,
     statusLimiter,
+    now = Date.now,
 }: {
     roomAccess: RoomAccess;
     issueJoin: IssueJoin;
     waitingRoom: WaitingRoom;
     hostAuth: HostAuth;
+    scheduledMeetings?: Pick<ScheduledMeetings, 'findByRoom'>;
+    isRoomEnded?: (room: string) => Promise<boolean>;
     limiter: RequestHandler;
     statusLimiter: RequestHandler;
+    now?: () => number;
 }) {
     const router = Router();
 
@@ -39,6 +60,16 @@ export function createTokenRouter({
             moderation,
             e2ee,
         } = parseTokenRequest(req.body);
+        if (await isRoomEnded?.(room)) {
+            throw new HttpError(403, 'meetingEnded', { code: ERROR_CODES.MEETING_ENDED });
+        }
+        const scheduled = await scheduledMeetings?.findByRoom(room);
+        if (scheduled && now() < scheduled.startAt) {
+            throw new HttpError(403, 'meetingNotStartedYet', {
+                code: ERROR_CODES.MEETING_NOT_STARTED_YET,
+                values: { time: formatScheduledStart(req, scheduled.startAt, scheduled.timeZone) },
+            });
+        }
         const host = hostAuth.signedIn(req);
         const canStart = !hostAuth.enabled || Boolean(host);
         const access = await roomAccess.admit(room, {
@@ -82,6 +113,17 @@ export function createTokenRouter({
     // Polled by guests waiting for the host to start the meeting.
     router.get('/rooms/:room', statusLimiter, noStore, async (req, res) => {
         if (!isValidRoom(req.params.room)) throw new HttpError(400, 'invalidRoomName');
+        if (await isRoomEnded?.(req.params.room)) {
+            const status: RoomStatus = { started: false, ended: true };
+            res.json(status);
+            return;
+        }
+        const scheduled = await scheduledMeetings?.findByRoom(req.params.room);
+        if (scheduled && now() < scheduled.startAt) {
+            const status: RoomStatus = { started: false };
+            res.json(status);
+            return;
+        }
         const status: RoomStatus = { started: await roomAccess.isStarted(req.params.room) };
         res.json(status);
     });

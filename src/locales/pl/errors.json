@@ -73,5 +73,6 @@
   "recordingStorageFull": "Dysk serwera jest prawie pełny, więc nagrania nie można teraz przesłać.",
   "recordingUploadsBusy": "Obecnie przesyłanych jest zbyt wiele nagrań. Spróbuj ponownie za kilka minut.",
   "recordingEmpty": "Nagranie jest puste.",
-  "recordingUploadFinished": "To przesyłanie nagrania zostało już zakończone."
+  "recordingUploadFinished": "To przesyłanie nagrania zostało już zakończone.",
+  "meetingNotStartedYet": "To spotkanie nie może się rozpocząć ani nie można do niego dołączyć przed zaplanowaną godziną ({{time}})."
 }

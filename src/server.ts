@@ -30,9 +30,11 @@ try {
 const app = createApp(config, { state });
 
 const server = app.listen(config.port, config.host, () => {
+    const urlHost = ['0.0.0.0', '::'].includes(config.host) ? 'localhost' : config.host;
+    const formattedUrlHost = urlHost.includes(':') ? `[${urlHost}]` : urlHost;
     log.info('Server listening', {
         env: config.nodeEnv,
-        url: `http://${config.host}:${config.port}`,
+        url: `http://${formattedUrlHost}:${config.port}`,
         livekit: config.livekit.url,
         scaling: config.scaling.mode,
         ...(config.scaling.distributed ? { instance: config.scaling.instanceId } : {}),

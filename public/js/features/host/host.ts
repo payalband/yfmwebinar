@@ -21,7 +21,7 @@ import { clearWaitingList, refreshWaiting, resetWaitingRoom } from '../waiting-r
 import { onHostMessage } from '../../core/messages.ts';
 import { closePeopleMoreMenu, initHostControls } from './controls.ts';
 import { closeLockDialog, initLock, setLocked } from './lock.ts';
-import { cameraOffAll, muteAll } from './participant-actions.ts';
+import { cameraOffAll, cameraOnAll, muteAll, unmuteAll } from './participant-actions.ts';
 import { clearPermissionRequests, initPermissionRequests, syncPermissionRequests } from './requests.ts';
 
 export { setLocked };
@@ -45,7 +45,9 @@ export function setRole(role: string): void {
     );
     els.hostBadge.classList.toggle('cohost', !host);
     els.btnMuteAll.hidden = !moderator;
+    els.btnUnmuteAll.hidden = !moderator;
     els.btnCameraOffAll.hidden = !moderator;
+    els.btnCameraOnAll.hidden = !moderator;
     els.btnPeopleMore.hidden = !moderator;
     els.btnLock.hidden = !moderator;
     // Any other role attribute is no role in the app.
@@ -137,5 +139,7 @@ export function initHostUi(): void {
     initPermissionRequests();
     initLock();
     els.btnMuteAll.addEventListener('click', fireAndForget(muteAll));
+    els.btnUnmuteAll.addEventListener('click', fireAndForget(unmuteAll));
     els.btnCameraOffAll.addEventListener('click', fireAndForget(cameraOffAll));
+    els.btnCameraOnAll.addEventListener('click', fireAndForget(cameraOnAll));
 }

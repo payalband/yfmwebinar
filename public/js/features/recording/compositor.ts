@@ -187,8 +187,9 @@ export function createCompositor(
         for (const [key, { pub, isScreen }] of wantedVideo) {
             const highRes = isScreen || highResKeys.has(key);
             const existing = videos.get(key);
+            const css = highRes ? 'width:1280px;height:720px' : 'width:640px;height:360px';
             if (!existing) addVideo(key, pub, highRes);
-            else existing.el.style.cssText = highRes ? 'width:1280px;height:720px' : 'width:640px;height:360px';
+            else if (existing.el.style.cssText !== css) existing.el.style.cssText = css;
         }
         for (const [mst, node] of sounds) {
             if (wantedAudio.has(mst)) continue;

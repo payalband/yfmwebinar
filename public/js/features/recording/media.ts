@@ -3,10 +3,10 @@
 import { recordingExtension } from '../../../../shared/constants.ts';
 import type { Rect } from '../../common/utils.ts';
 
-// Best first: MP4 (H.264) for wide playback support (Chrome 126+, Edge, Safari), with WebM as fallback for browsers
-// that can't record MP4 (e.g. Firefox or older Chromium).
+// Best first: MP4 (H.264 Level 3.1+, which covers the 1280x720@30fps canvas) for wide playback support
+// (Chrome 126+, Edge, Safari), with WebM as fallback for browsers that can't record MP4 (e.g. Firefox or older Chromium).
 export const RECORDER_MIME_TYPES = Object.freeze([
-    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+    'video/mp4;codecs=avc1.42E01F,mp4a.40.2',
     'video/mp4;codecs=avc1,mp4a.40.2',
     'video/mp4;codecs=avc1,opus',
     'video/mp4',

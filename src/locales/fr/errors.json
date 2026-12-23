@@ -73,5 +73,6 @@
   "recordingStorageFull": "Le disque du serveur est presque plein : l'enregistrement ne peut pas être envoyé pour le moment.",
   "recordingUploadsBusy": "Trop d'enregistrements sont en cours d'envoi. Veuillez réessayer dans quelques minutes.",
   "recordingEmpty": "L'enregistrement est vide.",
-  "recordingUploadFinished": "Cet envoi d'enregistrement est déjà terminé."
+  "recordingUploadFinished": "Cet envoi d'enregistrement est déjà terminé.",
+  "meetingNotStartedYet": "Cette réunion ne peut pas être démarrée ni rejointe avant l’heure prévue ({{time}})."
 }

@@ -73,5 +73,6 @@
   "recordingStorageFull": "The server's disk is almost full, so the recording can't be uploaded right now.",
   "recordingUploadsBusy": "Too many recordings are being uploaded right now. Please try again in a few minutes.",
   "recordingEmpty": "The recording is empty.",
-  "recordingUploadFinished": "This recording upload is already finished."
+  "recordingUploadFinished": "This recording upload is already finished.",
+  "meetingNotStartedYet": "This meeting cannot be started or joined before its scheduled start time ({{time}})."
 }

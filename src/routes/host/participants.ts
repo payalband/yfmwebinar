@@ -52,9 +52,19 @@ export function createParticipantsRouter({
         res.json({ ok: true, muted: await participants.muteAll(room, identity) });
     });
 
+    router.post('/unmute-all', ...moderatorOnly, async (req, res) => {
+        const { room, identity } = res.locals.host;
+        res.json({ ok: true, asked: await participants.requestUnmuteAll(room, identity) });
+    });
+
     router.post('/camera-off-all', ...moderatorOnly, async (req, res) => {
         const { room, identity } = res.locals.host;
         res.json({ ok: true, stopped: await participants.turnOffAllCameras(room, identity) });
+    });
+
+    router.post('/camera-on-all', ...moderatorOnly, async (req, res) => {
+        const { room, identity } = res.locals.host;
+        res.json({ ok: true, asked: await participants.requestCameraOnAll(room, identity) });
     });
 
     router.post('/kick', ...moderatorOnly, async (req, res) => {

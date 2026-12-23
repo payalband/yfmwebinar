@@ -19,7 +19,7 @@ import {
     setScreenShare,
 } from '../../infrastructure/livekit/index.ts';
 import type { LocalTrack, Room, RoomOptions } from '../../infrastructure/livekit/index.ts';
-import { hostAction } from '../../infrastructure/api.ts';
+import { getRoomStatus, hostAction } from '../../infrastructure/api.ts';
 import * as storage from '../../infrastructure/storage.ts';
 import type { ActiveMeeting } from '../../infrastructure/storage.ts';
 import { ALL_KINDS, canSelectSpeaker, deviceOption } from '../media/index.ts';
@@ -437,6 +437,12 @@ export const hasActiveMeetingToResume = (): boolean => getResumableMeeting() !==
 export async function resumeMeetingAfterRefresh(): Promise<boolean> {
     const saved = getResumableMeeting();
     if (!saved) return false;
+    // Never reconnect with a stale token after the host ended the meeting for everyone.
+    const status = await getRoomStatus(saved.room).catch(() => null);
+    if (status?.ended) {
+        storage.clearActiveMeeting();
+        return false;
+    }
     autoRejoining = true;
     keepReconnectingView();
     try {

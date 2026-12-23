@@ -73,5 +73,6 @@
   "recordingStorageFull": "Il disco del server è quasi pieno, quindi al momento la registrazione non può essere caricata.",
   "recordingUploadsBusy": "Troppe registrazioni sono in fase di caricamento. Riprova tra qualche minuto.",
   "recordingEmpty": "La registrazione è vuota.",
-  "recordingUploadFinished": "Questo caricamento di registrazione è già terminato."
+  "recordingUploadFinished": "Questo caricamento di registrazione è già terminato.",
+  "meetingNotStartedYet": "Questa riunione non può essere avviata né è possibile partecipare prima dell’orario previsto ({{time}})."
 }

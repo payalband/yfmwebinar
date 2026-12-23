@@ -73,5 +73,6 @@
   "recordingStorageFull": "Disk server hampir penuh, jadi rekaman tidak dapat diunggah saat ini.",
   "recordingUploadsBusy": "Terlalu banyak rekaman yang sedang diunggah. Silakan coba lagi dalam beberapa menit.",
   "recordingEmpty": "Rekaman kosong.",
-  "recordingUploadFinished": "Unggahan rekaman ini sudah selesai."
+  "recordingUploadFinished": "Unggahan rekaman ini sudah selesai.",
+  "meetingNotStartedYet": "Rapat ini tidak dapat dimulai atau diikuti sebelum waktu mulai yang dijadwalkan ({{time}})."
 }
