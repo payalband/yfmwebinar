@@ -35,9 +35,9 @@ async function joinTwo(browser: Browser, room: string) {
     return { host, guest };
 }
 
-test('video from others can be lowered or turned off, is remembered, and comes back', async ({ browser }) => {
+test('video from others can be lowered, never stays off from saved storage, and stays visible', async ({ browser }) => {
     const room = uniqueRoom('data-saver');
-    const { host, guest } = await joinTwo(browser, room);
+    const { guest } = await joinTwo(browser, room);
     const hostTile = cameraTile(guest, 'Host');
     const note = hostTile.locator('.data-saver-note');
 
@@ -46,25 +46,18 @@ test('video from others can be lowered or turned off, is remembered, and comes b
     await expect.poll(() => remoteCamera(guest)).toEqual({ desired: true, quality: 0 });
     await expect(hostTile).toHaveClass(/has-video/);
 
-    await guest.selectOption('#data-saver-video', 'off');
-    await expect(hostTile).not.toHaveClass(/has-video/);
-    await expect(note).toHaveText('Video paused to save data');
-    await expect.poll(() => remoteCamera(guest)).toMatchObject({ desired: false });
-    // Only the guest stops receiving: the host still gets the guest's camera.
-    await expect.poll(() => isPlaying(cameraTile(host, 'Guest').locator('video'))).toBe(true);
-
-    // Kept in this browser: joining again, the host's camera isn't received from the start.
+    // Previously saved 'off' preference is cleared on reload so remote cameras keep showing.
+    await guest.evaluate(() => localStorage.setItem('mirotalk-lk:data-saver:video', 'off'));
     await guest.reload();
     await joinRoom(guest, { name: 'Guest' });
-    await expect(cameraTile(guest, 'Host').locator('.data-saver-note')).toHaveText('Video paused to save data');
-    await expect(cameraTile(guest, 'Host')).not.toHaveClass(/has-video/);
-
-    await openSettings(guest);
-    await expect(guest.locator('#data-saver-video')).toHaveValue('off');
-    await guest.selectOption('#data-saver-video', 'high');
     await expect(cameraTile(guest, 'Host')).toHaveClass(/has-video/);
     await expect(cameraTile(guest, 'Host').locator('.data-saver-note')).toBeHidden();
+    await expect.poll(() => guest.evaluate(() => localStorage.getItem('mirotalk-lk:data-saver:video'))).toBeNull();
     await expect.poll(() => isPlaying(cameraTile(guest, 'Host').locator('video'))).toBe(true);
+
+    await openSettings(guest);
+    await expect(guest.locator('#data-saver-video')).toHaveValue('high');
+    await expect(note).toBeHidden();
 });
 
 test('hiding your own video hides it only from you', async ({ browser }) => {
@@ -89,7 +82,7 @@ test('hiding your own video hides it only from you', async ({ browser }) => {
     await expect(ownTile.locator('.data-saver-note')).toBeHidden();
 });
 
-test('a poor connection offers to turn off video from others, once a meeting', async ({ browser }) => {
+test('a poor connection does not offer to turn off video from others', async ({ browser }) => {
     const { guest } = await joinTwo(browser, uniqueRoom('data-saver-hint'));
     const hint = guest.locator('#data-saver-hint');
     const reportPoorConnection = () =>
@@ -102,13 +95,7 @@ test('a poor connection offers to turn off video from others, once a meeting', a
 
     await expect(hint).toBeHidden();
     await reportPoorConnection();
-    await expect(hint).toBeVisible();
-    await hint.getByRole('button', { name: 'Turn off video' }).click();
     await expect(hint).toBeHidden();
-    await expect(guest.locator('.toast').filter({ hasText: 'Video from others is off' })).toBeVisible();
-    await expect(cameraTile(guest, 'Host').locator('.data-saver-note')).toHaveText('Video paused to save data');
-    await expect(guest.locator('#data-saver-video')).toHaveValue('off');
-
-    await reportPoorConnection();
-    await expect(hint).toBeHidden();
+    await expect(cameraTile(guest, 'Host')).toHaveClass(/has-video/);
+    await expect(cameraTile(guest, 'Host').locator('.data-saver-note')).toBeHidden();
 });

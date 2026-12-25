@@ -81,13 +81,15 @@ export const setLayout = (layout: Layout): void => write(key('layout'), layout =
 export const getSoundsOn = (): boolean => read(key('sounds')) === 'true';
 export const setSoundsOn = (on: boolean): void => write(key('sounds'), on ? 'true' : '');
 
-// Data saver: how you receive other people's cameras, and whether you hide your own video from yourself.
+// Data saver: how you receive other people's cameras ('high' or 'low'; never 'off', so cameras stay visible even
+// on slow connections), and whether you hide your own video from yourself.
 export function getCameraReception(): CameraReception {
     const reception = read(key('data-saver', 'video'));
-    return reception === 'low' || reception === 'off' ? reception : 'high';
+    if (reception === 'off') write(key('data-saver', 'video'), '');
+    return reception === 'low' ? 'low' : 'high';
 }
 export const setCameraReception = (reception: CameraReception): void =>
-    write(key('data-saver', 'video'), reception === 'high' ? '' : reception);
+    write(key('data-saver', 'video'), reception === 'low' ? 'low' : '');
 export const getSelfViewHidden = (): boolean => read(key('data-saver', 'self-view')) === 'hidden';
 export const setSelfViewHidden = (hidden: boolean): void =>
     write(key('data-saver', 'self-view'), hidden ? 'hidden' : '');
